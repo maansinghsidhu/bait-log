@@ -75,7 +75,7 @@ class BaitLogUiTest {
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithTag("tag_pro_active_badge").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithTag("tag_btn_close_settings").performClick()
+        composeRule.onNodeWithTag("tag_btn_close_settings").performScrollTo().performClick()
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithTag("tag_sheet_settings").fetchSemanticsNodes().isEmpty()
         }

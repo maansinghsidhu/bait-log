@@ -1,0 +1,5 @@
+Rilis komersial awal BaitLog v1.0.0:
+- Kalkulator pengenceran tangki EPA offline
+- Peta situs perimeter interaktif dengan pin stasiun
+- Buku catatan kepatuhan EPA dan ekspor CSV
+- BaitLog Pro: OCR label AI &amp; laporan PDF

@@ -1,0 +1,5 @@
+BaitLog v1.0.0 ilk ticari sürümü:
+- Çevrimdışı EPA tank karışım seyreltme hesaplayıcısı
+- İstasyon iğneli interaktif çevre saha haritası
+- EPA uyumluluk günlüğü ve CSV dışa aktarımı
+- BaitLog Pro: AI etiket OCR ve PDF raporları

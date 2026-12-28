@@ -1,0 +1,10 @@
+BaitLog dibuat untuk teknisi pengendali hama yang bekerja di ruang bawah tanah, ruang merangkak, dan perimeter komersial.
+
+ALAT LAPANGAN OFFLINE UTAMA (GRATIS, TANPA LOGIN):
+• Mesin Pengenceran Tangki EPA: Hitung dosis konsentrat dan pengisian air untuk sprayer B&amp;G dan rig daya.
+• Peta Perimeter Spasial: Letakkan pin stasiun umpan tikus bernomor dan siklus status.
+• Buku Catatan Kepatuhan EPA: Catat EPA Reg #, bahan aktif, dan hama sasaran.
+
+BAITLOG PRO:
+• Pemindai Label AI Gemini 2.5 Flash: Ekstrak EPA Reg # dan batas pengenceran dari label galon.
+• Laporan PDF Kepatuhan &amp; Peta Panas Komersial.

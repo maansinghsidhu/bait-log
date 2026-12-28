@@ -1,0 +1,16 @@
+BaitLog è progettato per tecnici di disinfestazione che lavorano in scantinati, vespai, magazzini e perimetri commerciali dove le suite cloud perdono segnale.
+
+STRUMENTI DI CAMPO OFFLINE ESSENZIALI (GRATUITI, NESSUN ACCESSO OBBLIGATORIO):
+• Motore di diluizione miscela EPA: calcola fl oz/mL di concentrato, riempimento acqua in galloni, % di IA finito e conformità all'etichetta su irroratrici B&G da 1 gal, zaini da 4 gal, motopompe da 50/100 gal e trincee antitermiti lineari.
+• Mappa perimetrale interattiva: posiziona pin numerati per stazioni di roditori (S-01, S-02...), cambia lo stato di consumo con un tocco (Intatta, Consumo parziale, Vuota, Danneggiata), segna punti di accesso (E-01) e disegna muri perimetrali.
+• Registro di conformità EPA: registra numero EPA, lotto, % di ingrediente attivo, parassita bersaglio e metodo di applicazione. Esporta log CSV sicuri, mappe di attività e backup JSON senza account.
+• Collegamenti rapidi app: avvia direttamente i preset per trincee antitermiti, Bifentrin perimetrale o gel interno.
+
+BAITLOG PRO (ABBONAMENTO FACOLTATIVO O SBLOCCO A VITA):
+• Scanner IA Gemini 2.5 Flash: estrai numero EPA, % IA e limiti di diluizione da etichette fotografate o analizza prove di parassiti in note di trattamento strutturate.
+• Report PDF di conformità statale: genera report PDF brandizzati con numero di licenza e spazi per firma.
+• Mappe di calore e avvisi inventario: individua zone a pressione elevata e scorte ridotte prima degli interventi.
+• Sincronizzazione cloud opzionale: accesso Google isolato e backup Cloud Firestore tra tecnici.
+
+Informativa sulla privacy: https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#bait-log
+Supporto: maanindersinghsidhu@gmail.com

@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">BaitLog</string>
+    <string name="widget_name">BaitLog Site Summary</string>
+    <string name="widget_description">Live perimeter bait station status counts and active site telemetry.</string>
+
+    <!-- Top Precision Header & Site Switcher -->
+    <string name="header_ai_scan_desc">Scan EPA Label or Evidence</string>
+    <string name="header_logbook_desc">Compliance Logbook &amp; Export</string>
+    <string name="header_settings_desc">Settings &amp; Pro Sync</string>
+    <string name="site_switcher_title">Service Sites</string>
+    <string name="site_add_cta">Add Site</string>
+    <string name="site_name_label">Property / Account Name</string>
+    <string name="site_address_label">Street Address</string>
+    <string name="site_create_confirm">Create Site</string>
+    <string name="site_summary_counts">%1$d stations · %2$d partial · %3$d empty</string>
+
+    <!-- Canvas Modes & Actions -->
+    <string name="canvas_mode_pin">Pin Bait</string>
+    <string name="canvas_mode_cycle">Cycle Status</string>
+    <string name="canvas_mode_entry">Mark Entry</string>
+    <string name="canvas_mode_wall">Draw Wall</string>
+    <string name="canvas_reset_zoom">Reset View</string>
+    <string name="canvas_drop_station_btn">+ Drop Pin</string>
+    <string name="canvas_clear_wall_hint">Tap two points on the blueprint to draw a perimeter wall</string>
+    <string name="canvas_empty_hint">Tap blueprint or + Drop Pin to place rodent bait stations</string>
+    <string name="station_status_intact">Intact</string>
+    <string name="station_status_partial">Partial Feed</string>
+    <string name="station_status_empty">Empty</string>
+    <string name="station_status_damaged">Damaged</string>
+    <string name="station_inspector_title">Station %1$s</string>
+    <string name="station_cycle_cta">Cycle Status</string>
+    <string name="station_delete_cta">Remove Pin</string>
+    <string name="station_notes_label">Inspection Notes</string>
+    <string name="entry_type_foundation_gap">Foundation Gap</string>
+    <string name="entry_type_utility_conduit">Utility Conduit</string>
+    <string name="entry_type_door_sweep">Door Sweep</string>
+    <string name="entry_type_roof_vent">Roof Vent</string>
+    <string name="entry_repaired_label">Exclusion Sealed</string>
+
+    <!-- Sticky EPA Tank-Mix Dose Drawer -->
+    <string name="drawer_handle_title">EPA Tank-Mix Dose Drawer</string>
+    <string name="drawer_expand_desc">Toggle EPA Dose Drawer</string>
+    <string name="preset_label">EPA Formulation Preset</string>
+    <string name="rig_label">Equipment Rig</string>
+    <string name="rig_bg_1gal">1 gal B&amp;G</string>
+    <string name="rig_backpack_4gal">4 gal Backpack</string>
+    <string name="rig_truck_50gal">50 gal Truck</string>
+    <string name="rig_power_100gal">100 gal Power</string>
+    <string name="rig_trench_linear">Trench Linear-Ft</string>
+    <string name="rate_mode_label">Dilution Rate Mode</string>
+    <string name="rate_mode_fl_oz_1000">fl oz / 1,000 sq ft</string>
+    <string name="rate_mode_fl_oz_gal">fl oz / gal</string>
+    <string name="rate_mode_pct_spray" formatted="false">% Finished AI</string>
+    <string name="rate_mode_trench">Linear-Ft Trench</string>
+    <string name="input_tank_gallons">Tank Volume (gal)</string>
+    <string name="input_rate_value">Target Rate</string>
+    <string name="input_linear_feet">Trench Length (linear ft)</string>
+    <string name="input_active_pct" formatted="false">Active Ingredient %</string>
+    <string name="input_epa_reg">EPA Reg #</string>
+    <string name="input_lot_batch">Lot / Batch #</string>
+    <string name="input_target_pest">Target Pest</string>
+    <string name="result_concentrate_label">Concentrate Dose</string>
+    <string name="result_water_fill_label">Water Fill</string>
+    <string name="result_finished_ai_label">Finished AI</string>
+    <string name="result_coverage_label">Coverage</string>
+    <string name="compliance_within_label">WITHIN EPA LABEL</string>
+    <string name="compliance_below_min">BELOW LABEL MIN</string>
+    <string name="compliance_exceeds_max">EXCEEDS MAX LABEL</string>
+    <string name="cta_log_epa_treatment">Log EPA Treatment</string>
+    <string name="toast_treatment_logged">EPA treatment logged to compliance book</string>
+
+    <!-- Compliance Logbook & Export -->
+    <string name="logbook_title">Compliance Logbook &amp; Analytics</string>
+    <string name="logbook_empty_title">No EPA Treatments Logged Yet</string>
+    <string name="logbook_empty_body">Configure a tank mix in the EPA Dose Drawer and tap Log EPA Treatment to record an application.</string>
+    <string name="logbook_share_csv">Share CSV</string>
+    <string name="logbook_share_map">Share Site Map</string>
+    <string name="logbook_export_pdf">PDF Report (Pro)</string>
+    <string name="logbook_backup_json">Export JSON</string>
+    <string name="logbook_restore_json">Import JSON</string>
+    <string name="heatmap_title">Commercial Bait-Consumption Heatmap</string>
+    <string name="inventory_alerts_title">Chemical Inventory Depletion</string>
+    <string name="inventory_low_badge">LOW STOCK</string>
+    <string name="export_pro_locked_msg">Unlock BaitLog Pro in Settings to export State-Compliance PDF reports.</string>
+
+    <!-- AI Label & Pest Evidence Scanner -->
+    <string name="ai_scanner_title">AI EPA Label &amp; Pest Extractor</string>
+    <string name="ai_scanner_subtitle" formatted="false">Extract EPA Reg #, active ingredient %, and dilution limits from jug labels or pest evidence photos using Gemini 2.5 Flash.</string>
+    <string name="ai_take_photo">Take Photo</string>
+    <string name="ai_pick_image">Choose Photo</string>
+    <string name="ai_sample_label">Scan Sample Jug Label</string>
+    <string name="ai_sample_evidence">Analyze Sample Evidence</string>
+    <string name="ai_analyzing">Analyzing with Gemini 2.5 Flash…</string>
+    <string name="ai_apply_to_drawer">Apply to Tank-Mix Drawer</string>
+    <string name="ai_pro_gate_title">Pro Feature: AI EPA Label OCR</string>
+    <string name="ai_pro_gate_body">Upgrade to BaitLog Pro (or enable Pro Preview in Settings) for instant Gemini 2.5 Flash jug-label OCR and pest evidence extraction.</string>
+
+    <!-- Settings, Play Billing Pro & Cloud Sync -->
+    <string name="settings_title">Technician Profile, Pro &amp; Sync</string>
+    <string name="tech_profile_section">Applicator Credentials</string>
+    <string name="tech_name_label">Technician Name</string>
+    <string name="tech_license_label">State Applicator License #</string>
+    <string name="tech_company_label">Pest Control Company</string>
+    <string name="save_profile_cta">Save Credentials</string>
+    <string name="pro_section_title">BaitLog Pro</string>
+    <string name="pro_active_badge">PRO ACTIVE</string>
+    <string name="pro_plan_monthly">Monthly · $5.99/mo</string>
+    <string name="pro_plan_yearly">Annual · $39.99/yr (Best Value)</string>
+    <string name="pro_plan_lifetime">Lifetime · $69.99 One-Time</string>
+    <string name="pro_restore_cta">Restore Purchases</string>
+    <string name="pro_preview_toggle">Test / Debug Pro Preview</string>
+    <string name="pro_preview_hint">Offline E2E preview switch for verifying Pro PDF, heatmap &amp; AI features without Play Store servers.</string>
+    <string name="cloud_sync_section">Optional Multi-Device Cloud Sync</string>
+    <string name="cloud_sign_in_google">Sign in with Google</string>
+    <string name="cloud_sign_out">Sign Out</string>
+    <string name="cloud_sync_now">Sync Records Now</string>
+    <string name="cloud_offline_status">Local Offline Mode (Zero login required)</string>
+    <string name="dynamic_color_toggle">Material You Dynamic Color</string>
+    <string name="privacy_policy_link">Privacy Policy</string>
+    <string name="close_cta">Close</string>
+    <string name="cancel_cta">Cancel</string>
+    <string name="retry_cta">Retry</string>
+
+    <!-- Dynamic App Shortcuts -->
+    <string name="shortcut_termiticide_short">Termiticide</string>
+    <string name="shortcut_termiticide_long">Termiticide Trench Mix</string>
+    <string name="shortcut_bifenthrin_short">Bifenthrin</string>
+    <string name="shortcut_bifenthrin_long">Perimeter Bifenthrin Mix</string>
+    <string name="shortcut_gel_short">Interior Gel</string>
+    <string name="shortcut_gel_long">Interior Gel Bait Log</string>
+</resources>

@@ -1,0 +1,5 @@
+Rilascio iniziale di BaitLog v1.0.0:
+- Calcolatore di diluizione EPA offline (B&G 1 gal, zaino 4 gal, autocarro 50/100 gal, trincea lineare)
+- Mappa perimetrale interattiva con pin numerati per stazioni di esca e marcatori di accesso
+- Registro conformità per numero EPA, lotto e parassita con esportazione CSV e mappa
+- BaitLog Pro: OCR etichette EPA con Gemini 2.5 Flash, report PDF di conformità, mappe di calore e sync cloud

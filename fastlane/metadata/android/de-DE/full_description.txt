@@ -1,0 +1,16 @@
+BaitLog wurde für Schädlingsbekämpfer entwickelt, die in Kellern, Kriechkellern, Lagern und gewerblichen Perimetern arbeiten, wo Cloud-Apps oft keinen Empfang haben.
+
+100% OFFLINE-FELDWERKZEUGE (KOSTENLOS, KEIN ANMELDEZWANG):
+• EPA-Tankmischungs-Berechnung: Berechnen Sie Konzentrat in fl oz / mL, Wassermenge, fertigen Wirkstoff-% und Etikettenkonformität für B&G 1-gal, Rückenspritzen 4-gal, Fahrzeugtanks und Termitizidgräben.
+• Interaktiver Perimeter-Lageplan: Platzieren Sie nummerierte Köderstations-Pins (S-01, S-02...), wechseln Sie den Status mit einem Tipp, markieren Sie Zugangspunkte (E-01) und zeichnen Sie Wände.
+• EPA-Prüfbuch: Protokollieren Sie EPA-Reg.-Nr., Chargennummer, Wirkstoff-%, Zielschädling und Ausbringungsmethode. Exportieren Sie formelsichere CSV-Berichte, Lagepläne und JSON-Backups.
+• Dynamische App-Verknüpfungen: Starten Sie Termitizid-Gräben oder Gel-Köder direkt vom Android-Startbildschirm.
+
+BAITLOG PRO (OPTIONALE ABONNEMENTS ODER DAUERHAFTE FREISCHALTUNG):
+• KI-Etiketten- & Nachweisscanner (Gemini 2.5 Flash): Extrahieren Sie EPA-Reg.-Nr., Wirkstoff-% und Verdünnungsgrenzen aus Etikettenfotos oder analysieren Sie Schädlingsnachweise.
+• Behördliche PDF-Prüfberichte: Generieren Sie professionelle PDF-Berichte mit Techniker-Lizenznummer und Unterschriftsfeld.
+• Kommerzielle Verbrauchs-Heatmaps & Bestandsalarme: Erkennen Sie stark belastete Nagetierzonen und niedrige Bestände vor der Tour.
+• Optionale Cloud-Synchronisierung: Mandantenisoliertes Google-Login und sicheres Cloud Firestore Backup.
+
+Datenschutzbestimmungen: https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#bait-log
+Support: maanindersinghsidhu@gmail.com

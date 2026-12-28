@@ -1,0 +1,16 @@
+BaitLog está diseñado para técnicos de control de plagas que trabajan en sótanos, espacios confinados, almacenes y perímetros comerciales donde las aplicaciones basadas en la nube fallan o pierden señal.
+
+HERRAMIENTAS DE CAMPO 100% OFFLINE (GRATIS, SIN INICIO DE SESIÓN OBLIGATORIO):
+• Motor de dilución de tanques EPA: Calcule concentrado en fl oz / mL, carga de agua, % de ingrediente activo final y cumplimiento de etiqueta en pulverizadores B&G de 1 galón, mochilas de 4 galones, equipos de camioneta de 50/100 galones y zanjas termiticidas lineales.
+• Mapa perimetral con zoom y desplazamiento: Coloque pines numerados de estaciones de roedores (S-01, S-02...), cambie el estado de consumo (Intacta, Consumo parcial, Vacía, Dañada) con un toque, marque puntos de entrada/exclusión (E-01) y dibuje muros perimetrales.
+• Bitácora de cumplimiento EPA: Registre N.º de registro EPA, N.º de lote, % de ingrediente activo, plaga objetivo y método de aplicación. Exporte registros CSV seguros, mapas de actividad y respaldos JSON sin necesidad de cuenta.
+• Accesos directos dinámicos: Salte directamente a zanjas termiticidas, bifentrina perimetral o geles interiores desde su pantalla de inicio de Android.
+
+BAITLOG PRO (SUSCRIPCIÓN OPCIONAL O DESBLOQUEO VITALICIO):
+• Escáner de etiquetas y evidencias con Gemini 2.5 Flash IA: Extraiga números de registro EPA, % de ingredientes activos y límites de dilución de etiquetas fotografiadas o analice evidencias de plagas para notas de tratamiento estructuradas.
+• Reportes PDF de cumplimiento estatal: Genere reportes profesionales en PDF de tratamientos y mapas de estaciones con licencia de aplicador y espacio para firma.
+• Mapas de calor de consumo comercial y alertas de inventario: Detecte zonas de alta presión de roedores y stock químico bajo antes de salir a ruta.
+• Sincronización en la nube opcional: Inicio de sesión con Google aislado por inquilino y respaldo seguro en Cloud Firestore.
+
+Política de privacidad: https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#bait-log
+Soporte: maanindersinghsidhu@gmail.com

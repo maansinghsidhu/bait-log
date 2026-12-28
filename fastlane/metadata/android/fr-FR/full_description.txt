@@ -1,0 +1,16 @@
+BaitLog est conçu pour les techniciens 3D (nuisibles) intervenant en sous-sols, vides sanitaires, entrepôts et périmètres commerciaux où les applications cloud décrochent.
+
+OUTILS DE TERRAIN 100 % HORS LIGNE (GRATUIT, SANS CONNEXION OBLIGATOIRE) :
+• Moteur de dilution EPA : Calculez le concentré en fl oz / mL, la charge d'eau, le % de matière active et la conformité sur pulvérisateurs B&G 1 gal, dos 4 gal, camions 50/100 gal et tranchées termiticides.
+• Plan périmétrique interactif : Placez des repères numérotés de stations d'appât (S-01, S-02...), changez le statut (Intacte, Partielle, Vide, Endommagée) d'un toque, marquez les points d'entrée (E-01) et tracez les murs.
+• Registre de conformité EPA : Enregistrez N° d'enreg. EPA, lot, % de MA, nuisible cible et méthode. Exportez des CSV sécurisés, des plans et des sauvegardes JSON sans compte obligatoire.
+• Raccourcis d'application dynamiques : Lancez directement tranchée termiticide, bifenthrine ou gel intérieur depuis votre écran d'accueil Android.
+
+BAITLOG PRO (ABONNEMENT OPTIONAL OU ACHAT DÉFINITIF) :
+• Scanner IA Gemini 2.5 Flash : Extrayez numéros EPA, % de MA et limites de dilution depuis des photos d'étiquettes ou analysez des preuves de nuisibles.
+• Rapports PDF de conformité : Générez des rapports PDF professionnels avec numéro de licence d'applicateur et bloc de signature.
+• Cartes thermiques et alertes de stock : Repérez les zones à forte pression de rongeurs et les stocks bas avant la tournée.
+• Synchro cloud optionnelle : Connexion Google isolée par locataire et sauvegarde Cloud Firestore sécurisée.
+
+Politique de confidentialité : https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#bait-log
+Support : maanindersinghsidhu@gmail.com

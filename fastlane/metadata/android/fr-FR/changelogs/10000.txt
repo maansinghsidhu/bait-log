@@ -1,0 +1,5 @@
+Première version commerciale de BaitLog v1.0.0 :
+- Calculateur de dilution EPA hors ligne (B&G 1 gal, dos 4 gal, camion 50/100 gal, tranchée)
+- Plan périmétrique interactif avec repères numérotés et points d'entrée
+- Registre EPA avec N° d'enreg., lot et nuisible cible, export CSV et plan
+- BaitLog Pro : OCR d'étiquettes par IA Gemini 2.5 Flash, rapports PDF, cartes thermiques et synchro cloud

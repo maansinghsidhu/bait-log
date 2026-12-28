@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">BaitLog</string>
+    <string name="widget_name">BaitLog साइट सारांश</string>
+    <string name="widget_description">लाइव परिधि कीट चारा स्टेशन स्थिति गणना और सक्रिय साइट टेलीमेट्री।</string>
+
+    <!-- Top Precision Header & Site Switcher -->
+    <string name="header_ai_scan_desc">EPA लेबल या साक्ष्य स्कैन करें</string>
+    <string name="header_logbook_desc">अनुपालन लॉगबुक और निर्यात</string>
+    <string name="header_settings_desc">सेटिंग्स और प्रो सिंक</string>
+    <string name="site_switcher_title">सेवा साइटें</string>
+    <string name="site_add_cta">साइट जोड़ें</string>
+    <string name="site_name_label">संपत्ति / खाता नाम</string>
+    <string name="site_address_label">सड़क का पता</string>
+    <string name="site_create_confirm">साइट बनाएं</string>
+    <string name="site_summary_counts">%1$d स्टेशन · %2$d आंशिक · %3$d खाली</string>
+
+    <!-- Canvas Modes & Actions -->
+    <string name="canvas_mode_pin">चारा पिन करें</string>
+    <string name="canvas_mode_cycle">स्थिति चक्र</string>
+    <string name="canvas_mode_entry">प्रवेश चिह्नित करें</string>
+    <string name="canvas_mode_wall">दीवार बनाएं</string>
+    <string name="canvas_reset_zoom">दृश्य रीसेट करें</string>
+    <string name="canvas_drop_station_btn">+ पिन गिराएं</string>
+    <string name="canvas_clear_wall_hint">परिधि की दीवार खींचने के लिए ब्लूप्रिंट पर दो बिंदु टैप करें</string>
+    <string name="canvas_empty_hint">चूहे के चारे के स्टेशन रखने के लिए ब्लूप्रिंट या + पिन गिराएं टैप करें</string>
+    <string name="station_status_intact">अक्षुण्ण</string>
+    <string name="station_status_partial">आंशिक आहार</string>
+    <string name="station_status_empty">खाली</string>
+    <string name="station_status_damaged">क्षतिग्रस्त</string>
+    <string name="station_inspector_title">स्टेशन %1$s</string>
+    <string name="station_cycle_cta">स्थिति चक्र</string>
+    <string name="station_delete_cta">पिन हटाएं</string>
+    <string name="station_notes_label">निरीक्षण नोट्स</string>
+    <string name="entry_type_foundation_gap">नींव का अंतर</string>
+    <string name="entry_type_utility_conduit">यूटिलिटी कॉड्युट</string>
+    <string name="entry_type_door_sweep">डोर स्वीप</string>
+    <string name="entry_type_roof_vent">छत का वेंट</string>
+    <string name="entry_repaired_label">बचाव सील किया गया</string>
+
+    <!-- Sticky EPA Tank-Mix Dose Drawer -->
+    <string name="drawer_handle_title">EPA टैंक-मिक्स खुराक दराज</string>
+    <string name="drawer_expand_desc">EPA खुराक दराज टॉगल करें</string>
+    <string name="preset_label">EPA फॉर्मूलेशन प्रीसेट</string>
+    <string name="rig_label">उपकरण रिग</string>
+    <string name="rig_bg_1gal">1 गैलन B&amp;G</string>
+    <string name="rig_backpack_4gal">4 गैलन बैकपैक</string>
+    <string name="rig_truck_50gal">50 गैलन ट्रक</string>
+    <string name="rig_power_100gal">100 गैलन पावर</string>
+    <string name="rig_trench_linear">खाई रैखिक-फीट</string>
+    <string name="rate_mode_label">तनुकरण दर मोड</string>
+    <string name="rate_mode_fl_oz_1000">fl oz / 1,000 sq ft</string>
+    <string name="rate_mode_fl_oz_gal">fl oz / gal</string>
+    <string name="rate_mode_pct_spray" formatted="false">% Finished AI</string>
+    <string name="rate_mode_trench">रैखिक-फीट खाई</string>
+    <string name="input_tank_gallons">टैंक वॉल्यूम (गैलन)</string>
+    <string name="input_rate_value">लक्षित दर</string>
+    <string name="input_linear_feet">खाई की लंबाई (रैखिक फीट)</string>
+    <string name="input_active_pct" formatted="false">सक्रिय घटक %</string>
+    <string name="input_epa_reg">EPA Reg #</string>
+    <string name="input_lot_batch">लॉट / बैच #</string>
+    <string name="input_target_pest">लक्षित कीट</string>
+    <string name="result_concentrate_label">सांद्रता खुराक</string>
+    <string name="result_water_fill_label">पानी भरना</string>
+    <string name="result_finished_ai_label">तैयार AI</string>
+    <string name="result_coverage_label">कवर</string>
+    <string name="compliance_within_label">EPA लेबल के भीतर</string>
+    <string name="compliance_below_min">लेबल न्यूनतम से नीचे</string>
+    <string name="compliance_exceeds_max">अधिकतम EPA लेबल से अधिक</string>
+    <string name="cta_log_epa_treatment">EPA उपचार लॉग करें</string>
+    <string name="toast_treatment_logged">EPA उपचार अनुपालन पुस्तक में लॉग किया गया</string>
+
+    <!-- Compliance Logbook & Export -->
+    <string name="logbook_title">अनुपालन लॉगबुक और विश्लेषण</string>
+    <string name="logbook_empty_title">अभी तक कोई EPA उपचार लॉग नहीं किया गया</string>
+    <string name="logbook_empty_body">EPA खुराक दराज में टैंक-मिक्स कॉन्फ़िगर करें और एप्लिकेशन रिकॉर्ड करने के लिए EPA उपचार लॉग करें टैप करें।</string>
+    <string name="logbook_share_csv">CSV साझा करें</string>
+    <string name="logbook_share_map">साइट मानचित्र साझा करें</string>
+    <string name="logbook_export_pdf">PDF रिपोर्ट (प्रो)</string>
+    <string name="logbook_backup_json">JSON निर्यात करें</string>
+    <string name="logbook_restore_json">JSON आयात करें</string>
+    <string name="heatmap_title">वाणिज्यिक चारा-खपत हीटमैप</string>
+    <string name="inventory_alerts_title">रासायनिक इन्वेंट्री की कमी</string>
+    <string name="inventory_low_badge">कम स्टॉक</string>
+    <string name="export_pro_locked_msg">राज्य-अनुपालन PDF रिपोर्ट निर्यात करने के लिए सेटिंग्स में BaitLog प्रो अनलॉक करें।</string>
+
+    <!-- AI Label & Pest Evidence Scanner -->
+    <string name="ai_scanner_title">AI EPA लेबल और कीट एक्सट्रैक्टर</string>
+    <string name="ai_scanner_subtitle" formatted="false">Gemini 2.5 Flash का उपयोग करके जग लेबल या कीट साक्ष्य फ़ोटो से EPA Reg #, सक्रिय घटक % और तनुकरण सीमाएँ निकालें।</string>
+    <string name="ai_take_photo">फ़ोटो लें</string>
+    <string name="ai_pick_image">फ़ोटो चुनें</string>
+    <string name="ai_sample_label">नमूना जग लेबल स्कैन करें</string>
+    <string name="ai_sample_evidence">नमूना साक्ष्य विश्लेषण करें</string>
+    <string name="ai_analyzing">Gemini 2.5 Flash के साथ विश्लेषण हो रहा है…</string>
+    <string name="ai_apply_to_drawer">टैंक-मिक्स दराज पर लागू करें</string>
+    <string name="ai_pro_gate_title">प्रो सुविधा: AI EPA लेबल OCR</string>
+    <string name="ai_pro_gate_body">तत्काल Gemini 2.5 Flash जग-लेबल OCR और कीट साक्ष्य निष्कर्षण के लिए BaitLog प्रो में अपग्रेड करें (या सेटिंग्स में प्रो पूर्वावलोकन सक्षम करें)।</string>
+
+    <!-- Settings, Play Billing Pro & Cloud Sync -->
+    <string name="settings_title">तकनीशियन प्रोफ़ाइल, प्रो और सिंक</string>
+    <string name="tech_profile_section">आवेदक क्रेडेंशियल</string>
+    <string name="tech_name_label">तकनीशियन का नाम</string>
+    <string name="tech_license_label">राज्य आवेदक लाइसेंस #</string>
+    <string name="tech_company_label">कीट नियंत्रण कंपनी</string>
+    <string name="save_profile_cta">क्रेडेंशियल सहेजें</string>
+    <string name="pro_section_title">BaitLog प्रो</string>
+    <string name="pro_active_badge">प्रो सक्रिय</string>
+    <string name="pro_plan_monthly">मासिक · $5.99/माह</string>
+    <string name="pro_plan_yearly">वार्षिक · $39.99/वर्ष (सर्वोत्तम मूल्य)</string>
+    <string name="pro_plan_lifetime">आजीवन · $69.99 एक बार</string>
+    <string name="pro_restore_cta">खरीदारी पुनर्स्थापित करें</string>
+    <string name="pro_preview_toggle">परीक्षण / डिबग प्रो पूर्वावलोकन</string>
+    <string name="pro_preview_hint">प्ले स्टोर सर्वर के बिना प्रो PDF, हीटमैप और AI सुविधाओं को सत्यापित करने के लिए ऑफ़लाइन E2E पूर्वावलोकन स्विच।</string>
+    <string name="cloud_sync_section">वैकल्पिक बहु-डिवाइस क्लाउड सिंक</string>
+    <string name="cloud_sign_in_google">Google से साइन इन करें</string>
+    <string name="cloud_sign_out">साइन आउट करें</string>
+    <string name="cloud_sync_now">रिकॉर्ड अभी सिंक करें</string>
+    <string name="cloud_offline_status">स्थानीय ऑफ़लाइन मोड (शून्य लॉगिन आवश्यक)</string>
+    <string name="dynamic_color_toggle">मटेरियल यू डायनेमिक कलर</string>
+    <string name="privacy_policy_link">गोपनीयता नीति</string>
+    <string name="close_cta">बंद करें</string>
+    <string name="cancel_cta">रद्द करें</string>
+    <string name="retry_cta">पुनः प्रयास करें</string>
+
+    <!-- Dynamic App Shortcuts -->
+    <string name="shortcut_termiticide_short">दीमकनाशक</string>
+    <string name="shortcut_termiticide_long">दीमकनाशक खाई मिश्रण</string>
+    <string name="shortcut_bifenthrin_short">बिफेंथ्रिन</string>
+    <string name="shortcut_bifenthrin_long">परिधि बिफेंथ्रिन मिश्रण</string>
+    <string name="shortcut_gel_short">आंतरिक जेल</string>
+    <string name="shortcut_gel_long">आंतरिक जेल चारा लॉग</string>
+</resources>

@@ -1,0 +1,16 @@
+BaitLog is built for pest control technicians working in basements, crawlspaces, warehouses, and commercial perimeters where cloud-only suites stall or lose signal.
+
+CORE OFFLINE FIELD TOOLS (FREE, ZERO FORCED LOGIN):
+• EPA Tank-Mix Dilution Engine: Calculate concentrate fl oz / mL, water fill gallons, finished % AI, and label compliance across 1-gal B&G sprayers, 4-gal backpacks, 50-gal / 100-gal truck power rigs, and linear-ft termiticide trenches.
+• Spatial Pan/Zoom Perimeter Site Map: Drop numbered rodent bait-station pins (S-01, S-02...), cycle consumption status (Intact, Partial Feed, Empty, Damaged) with one tap, mark entry/exclusion points (E-01), and sketch perimeter walls.
+• EPA Compliance Logbook: Record EPA Reg #, lot/batch #, active ingredient %, target pest, and application method. Export formula-safe CSV logs, site activity maps, and JSON backups with zero account wall.
+• Dynamic App Shortcuts: Jump straight into Termiticide Trench, Perimeter Bifenthrin, or Interior Gel presets from your Android home screen.
+
+BAITLOG PRO (OPTIONAL SUBSCRIPTION OR LIFETIME UNLOCK):
+• Gemini 2.5 Flash AI Label & Evidence Scanner: Extract EPA Reg #, active ingredient %, and min/max dilution limits from photographed jug labels or inspect pest evidence photos into structured treatment notes.
+• State-Compliance PDF Reports: Generate branded PDF Pest Treatment & Bait Station Map reports with technician license # and signature lines.
+• Commercial Consumption Heatmaps & Inventory Depletion Alerts: Spot high-pressure rodent zones and low chemical stock before rolling out.
+• Optional Multi-Device Cloud Sync: Tenant-isolated Google Sign-In and Cloud Firestore backup across route technicians.
+
+Privacy Policy: https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#bait-log
+Support: maanindersinghsidhu@gmail.com

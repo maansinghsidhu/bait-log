@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_name">BaitLog 站点摘要</string>
+    <string name="widget_description">实时 perimeter 饵站状态计数与活动站点遥测。</string>
+
+    <!-- Top Precision Header & Site Switcher -->
+    <string name="header_ai_scan_desc">扫描 EPA 标签或虫害证据</string>
+    <string name="header_logbook_desc">合规日志与导出</string>
+    <string name="header_settings_desc">设置与 Pro 同步</string>
+    <string name="site_switcher_title">服务站点</string>
+    <string name="site_add_cta">添加站点</string>
+    <string name="site_name_label">物业 / 账户名称</string>
+    <string name="site_address_label">街道地址</string>
+    <string name="site_create_confirm">创建站点</string>
+    <string name="site_summary_counts">%1$d 个站点 · %2$d 个部分取食 · %3$d 个空站</string>
+
+    <!-- Canvas Modes & Actions -->
+    <string name="canvas_mode_pin">放置诱饵</string>
+    <string name="canvas_mode_cycle">循环状态</string>
+    <string name="canvas_mode_entry">标记入侵点</string>
+    <string name="canvas_mode_wall">绘制围墙</string>
+    <string name="canvas_reset_zoom">重置视图</string>
+    <string name="canvas_drop_station_btn">+ 放置图钉</string>
+    <string name="canvas_clear_wall_hint">点击蓝图上的两点以绘制外围墙壁</string>
+    <string name="canvas_empty_hint">点击蓝图或 [+ 放置图钉] 来放置啮齿动物诱饵站</string>
+    <string name="station_status_intact">完好</string>
+    <string name="station_status_partial">部分取食</string>
+    <string name="station_status_empty">空站</string>
+    <string name="station_status_damaged">损坏</string>
+    <string name="station_inspector_title">站点 %1$s</string>
+    <string name="station_cycle_cta">循环状态</string>
+    <string name="station_delete_cta">移除图钉</string>
+    <string name="station_notes_label">检查备注</string>
+    <string name="entry_type_foundation_gap">地基缝隙</string>
+    <string name="entry_type_utility_conduit">管线穿墙孔</string>
+    <string name="entry_type_door_sweep">门底密封条</string>
+    <string name="entry_type_roof_vent">屋顶通风口</string>
+    <string name="entry_repaired_label">封堵已完成</string>
+
+    <!-- Sticky EPA Tank-Mix Dose Drawer -->
+    <string name="drawer_handle_title">EPA 药箱混配剂量抽屉</string>
+    <string name="drawer_expand_desc">切换 EPA 剂量抽屉</string>
+    <string name="preset_label">EPA 配方预设</string>
+    <string name="rig_label">喷洒设备</string>
+    <string name="rig_bg_1gal">1 加仑 B&amp;G 喷雾器</string>
+    <string name="rig_backpack_4gal">4 加仑 背负式喷雾器</string>
+    <string name="rig_truck_50gal">50 加仑 车载喷雾机</string>
+    <string name="rig_power_100gal">100 加仑动力喷雾机</string>
+    <string name="rig_trench_linear">线性英尺沟槽</string>
+    <string name="rate_mode_label">稀释率模式</string>
+    <string name="rate_mode_fl_oz_1000">fl oz / 1,000 平方英尺</string>
+    <string name="rate_mode_fl_oz_gal">fl oz / 加仑</string>
+    <string name="rate_mode_pct_spray" formatted="false">% 成品有效成分</string>
+    <string name="rate_mode_trench">线性英尺沟槽</string>
+    <string name="input_tank_gallons">药箱容量 (gal)</string>
+    <string name="input_rate_value">目标施药率</string>
+    <string name="input_linear_feet">沟槽长度 (线性 ft)</string>
+    <string name="input_active_pct" formatted="false">有效成分 %</string>
+    <string name="input_epa_reg">EPA 登记号</string>
+    <string name="input_lot_batch">批次号 / Lot #</string>
+    <string name="input_target_pest">目标害虫</string>
+    <string name="result_concentrate_label">浓缩液剂量</string>
+    <string name="result_water_fill_label">加水量</string>
+    <string name="result_finished_ai_label">混合液有效成分</string>
+    <string name="result_coverage_label">覆盖面积</string>
+    <string name="compliance_within_label">符合 EPA 标签范围</string>
+    <string name="compliance_below_min">低于标签最低值</string>
+    <string name="compliance_exceeds_max">超过标签最高值</string>
+    <string name="cta_log_epa_treatment">记录 EPA 施药</string>
+    <string name="toast_treatment_logged">EPA 施药已记录至合规台账</string>
+
+    <!-- Compliance Logbook & Export -->
+    <string name="logbook_title">合规台账与分析</string>
+    <string name="logbook_empty_title">尚无 EPA 施药记录</string>
+    <string name="logbook_empty_body">在 EPA 剂量抽屉中配置药液，然后点击 [记录 EPA 施药] 来记录一次作业。</string>
+    <string name="logbook_share_csv">分享 CSV</string>
+    <string name="logbook_share_map">分享站点地图</string>
+    <string name="logbook_export_pdf">PDF 报告 (Pro)</string>
+    <string name="logbook_backup_json">导出 JSON</string>
+    <string name="logbook_restore_json">导入 JSON</string>
+    <string name="heatmap_title">商业诱饵消耗热力图</string>
+    <string name="inventory_alerts_title">化学品库存耗尽预警</string>
+    <string name="inventory_low_badge">库存不足</string>
+    <string name="export_pro_locked_msg">在设置中解锁 BaitLog Pro 以导出州合规 PDF 报告。</string>
+
+    <!-- AI Label & Pest Evidence Scanner -->
+    <string name="ai_scanner_title">AI EPA 标签与害虫证据提取器</string>
+    <string name="ai_scanner_subtitle" formatted="false">使用 Gemini 2.5 Flash 从药桶标签或虫害证据照片中提取 EPA 登记号、有效成分百分比及稀释限量。</string>
+    <string name="ai_take_photo">拍照</string>
+    <string name="ai_pick_image">选择相册照片</string>
+    <string name="ai_sample_label">扫描样品药桶标签</string>
+    <string name="ai_sample_evidence">分析样品证据</string>
+    <string name="ai_analyzing">正在使用 Gemini 2.5 Flash 分析…</string>
+    <string name="ai_apply_to_drawer">应用至混配抽屉</string>
+    <string name="ai_pro_gate_title">Pro 功能: AI EPA 标签 OCR</string>
+    <string name="ai_pro_gate_body">升级至 BaitLog Pro（或在设置中启用 Pro 预览）以获得即时的 Gemini 2.5 Flash 药桶标签 OCR 与虫害证据提取功能。</string>
+
+    <!-- Settings, Play Billing Pro & Cloud Sync -->
+    <string name="settings_title">技术员档案、Pro 与同步</string>
+    <string name="tech_profile_section">施药员资质凭证</string>
+    <string name="tech_name_label">技术员姓名</string>
+    <string name="tech_license_label">州施药员执照号</string>
+    <string name="tech_company_label">Pest Control 公司名称</string>
+    <string name="save_profile_cta">保存资质</string>
+    <string name="pro_section_title">BaitLog Pro</string>
+    <string name="pro_active_badge">PRO 已激活</string>
+    <string name="pro_plan_monthly">月付 · $5.99/月</string>
+    <string name="pro_plan_yearly">年付 · $39.99/年 (超值)</string>
+    <string name="pro_plan_lifetime">买断 · $69.99 一次性付费</string>
+    <string name="pro_restore_cta">恢复购买</string>
+    <string name="pro_preview_toggle">测试 / 调试 Pro 预览</string>
+    <string name="pro_preview_hint">无需 Play 商店服务器即可离线验证 Pro PDF、热力图和 AI 功能的 E2E 预览开关。</string>
+    <string name="cloud_sync_section">可选多设备云端同步</string>
+    <string name="cloud_sign_in_google">使用 Google 账号登录</string>
+    <string name="cloud_sign_out">退出登录</string>
+    <string name="cloud_sync_now">立即同步记录</string>
+    <string name="cloud_offline_status">本地离线模式 (无需登录)</string>
+    <string name="dynamic_color_toggle">Material You 动态取色</string>
+    <string name="privacy_policy_link">隐私政策</string>
+    <string name="close_cta">关闭</string>
+    <string name="cancel_cta">取消</string>
+    <string name="retry_cta">重试</string>
+
+    <!-- Dynamic App Shortcuts -->
+    <string name="shortcut_termiticide_short">白蚁防治</string>
+    <string name="shortcut_termiticide_long">白蚁沟槽混配</string>
+    <string name="shortcut_bifenthrin_short">联苯菊酯</string>
+    <string name="shortcut_bifenthrin_long">外围联苯菊酯混配</string>
+    <string name="shortcut_gel_short">室内凝胶饵剂</string>
+    <string name="shortcut_gel_long">室内凝胶饵剂日志</string>
+</resources>

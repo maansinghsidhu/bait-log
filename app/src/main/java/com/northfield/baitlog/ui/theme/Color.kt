@@ -38,11 +38,23 @@ object BaitLogStatusColors {
     val PartialFeed = BaitLogColors.BrandAmber
     val Empty = BaitLogColors.AlertCrimsonLight
     val Damaged = BaitLogColors.DamagedSlate
+
+    fun intact(isDark: Boolean): Color =
+        if (isDark) BaitLogColors.BrandFieldGreenDark else BaitLogColors.BrandFieldGreen
+
+    fun partialFeed(isDark: Boolean): Color =
+        if (isDark) BaitLogColors.BrandAmberDarkPrimary else BaitLogColors.BrandAmberAccessibleLightText
+
+    fun empty(isDark: Boolean): Color =
+        if (isDark) BaitLogColors.AlertCrimsonDark else BaitLogColors.AlertCrimsonLight
+
+    fun damaged(isDark: Boolean): Color =
+        if (isDark) BaitLogColors.DamagedSlateDark else BaitLogColors.DamagedSlate
 }
 
 val BaitLogLightColorScheme = lightColorScheme(
-    primary = BaitLogColors.BrandAmber,
-    onPrimary = BaitLogColors.LightOnSurface,
+    primary = BaitLogColors.BrandAmberAccessibleLightText,
+    onPrimary = Color(0xFFFFFFFF),
     primaryContainer = Color(0xFFFDE68A),
     onPrimaryContainer = BaitLogColors.LightOnSurface,
     secondary = BaitLogColors.BrandFieldGreen,

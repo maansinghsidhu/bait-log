@@ -3,6 +3,7 @@ package com.northfield.baitlog.ui.screens
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -18,6 +19,7 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Assignment
 import androidx.compose.material.icons.filled.AddLocationAlt
@@ -71,7 +73,7 @@ import com.northfield.baitlog.ui.BaitLogUiState
 import com.northfield.baitlog.ui.BaitLogViewModel
 import com.northfield.baitlog.ui.components.SitePerimeterCanvas
 import com.northfield.baitlog.ui.components.StickyEpaDoseDrawer
-import com.northfield.baitlog.ui.theme.BaitLogColors
+import com.northfield.baitlog.ui.theme.BaitLogStatusColors
 import com.northfield.baitlog.ui.theme.MonoTabularStyle
 
 @Composable
@@ -153,33 +155,77 @@ private fun WorkspaceBody(
         CanvasModeToolbar(
             currentMode = uiState.canvasMode,
             onSelectMode = viewModel::setCanvasMode,
-            onDropPin = viewModel::dropStationQuickButton,
-            onResetZoom = onResetZoom,
         )
 
-        SitePerimeterCanvas(
-            stations = uiState.stations,
-            markers = uiState.markers,
-            walls = uiState.walls,
-            selectedStationId = uiState.selectedStationId,
-            selectedMarkerId = uiState.selectedMarkerId,
-            pendingWallStart = uiState.pendingWallStart,
-            editMode = uiState.canvasMode,
-            zoomResetTrigger = zoomResetTrigger,
-            onCanvasTap = viewModel::onCanvasTapped,
-            onStationTap = { station ->
-                if (uiState.canvasMode == CanvasEditMode.CYCLE_STATUS) {
-                    viewModel.cycleStationStatus(station)
-                } else {
-                    viewModel.selectStation(station.id)
-                }
-            },
-            onMarkerTap = { marker -> viewModel.selectMarker(marker.id) },
+        Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .weight(1f)
                 .padding(horizontal = 10.dp),
-        )
+        ) {
+            SitePerimeterCanvas(
+                stations = uiState.stations,
+                markers = uiState.markers,
+                walls = uiState.walls,
+                selectedStationId = uiState.selectedStationId,
+                selectedMarkerId = uiState.selectedMarkerId,
+                pendingWallStart = uiState.pendingWallStart,
+                editMode = uiState.canvasMode,
+                zoomResetTrigger = zoomResetTrigger,
+                onCanvasTap = viewModel::onCanvasTapped,
+                onStationTap = { station ->
+                    if (uiState.canvasMode == CanvasEditMode.CYCLE_STATUS) {
+                        viewModel.cycleStationStatus(station)
+                    } else {
+                        viewModel.selectStation(station.id)
+                    }
+                },
+                onMarkerTap = { marker -> viewModel.selectMarker(marker.id) },
+                modifier = Modifier.fillMaxSize(),
+            )
+
+            Row(
+                modifier = Modifier
+                    .align(Alignment.BottomEnd)
+                    .padding(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Surface(
+                    color = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.94f),
+                    shape = MaterialTheme.shapes.small,
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        TextButton(
+                            onClick = viewModel::dropStationQuickButton,
+                            modifier = Modifier
+                                .heightIn(min = 48.dp)
+                                .testTag("tag_btn_drop_pin"),
+                        ) {
+                            Icon(
+                                imageVector = Icons.Filled.AddLocationAlt,
+                                contentDescription = null,
+                                modifier = Modifier.size(16.dp),
+                            )
+                            Spacer(modifier = Modifier.width(4.dp))
+                            Text(text = stringResource(R.string.canvas_drop_station_btn), maxLines = 1)
+                        }
+                        IconButton(
+                            onClick = onResetZoom,
+                            modifier = Modifier
+                                .size(48.dp)
+                                .testTag("tag_btn_reset_zoom"),
+                        ) {
+                            Icon(
+                                imageVector = Icons.Filled.CenterFocusStrong,
+                                contentDescription = stringResource(R.string.canvas_reset_zoom),
+                            )
+                        }
+                    }
+                }
+            }
+        }
 
         val selectedStation = uiState.stations.firstOrNull { it.id == uiState.selectedStationId }
         val selectedMarker = uiState.markers.firstOrNull { it.id == uiState.selectedMarkerId }
@@ -218,8 +264,6 @@ private fun WorkspaceBody(
 private fun CanvasModeToolbar(
     currentMode: CanvasEditMode,
     onSelectMode: (CanvasEditMode) -> Unit,
-    onDropPin: () -> Unit,
-    onResetZoom: () -> Unit,
 ) {
     Row(
         modifier = Modifier
@@ -253,31 +297,6 @@ private fun CanvasModeToolbar(
             tag = "tag_mode_wall",
             onClick = { onSelectMode(CanvasEditMode.DRAW_WALL) },
         )
-        OutlinedButton(
-            onClick = onDropPin,
-            modifier = Modifier
-                .heightIn(min = 48.dp)
-                .testTag("tag_btn_drop_pin"),
-        ) {
-            Icon(
-                imageVector = Icons.Filled.AddLocationAlt,
-                contentDescription = null,
-                modifier = Modifier.size(16.dp),
-            )
-            Spacer(modifier = Modifier.width(4.dp))
-            Text(text = stringResource(R.string.canvas_drop_station_btn), maxLines = 1)
-        }
-        IconButton(
-            onClick = onResetZoom,
-            modifier = Modifier
-                .size(48.dp)
-                .testTag("tag_btn_reset_zoom"),
-        ) {
-            Icon(
-                imageVector = Icons.Filled.CenterFocusStrong,
-                contentDescription = stringResource(R.string.canvas_reset_zoom),
-            )
-        }
     }
 }
 
@@ -333,6 +352,7 @@ private fun PrecisionHeaderBar(
                                     style = MaterialTheme.typography.titleMedium,
                                     maxLines = 1,
                                     overflow = TextOverflow.Ellipsis,
+                                    modifier = Modifier.weight(1f, fill = false),
                                 )
                                 if (isPro) {
                                     Surface(
@@ -437,6 +457,7 @@ private fun StationQuickPillStrip(
     selectedStationId: String?,
     onSelectOrCycle: (BaitStationEntity) -> Unit,
 ) {
+    val isDark = isSystemInDarkTheme()
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -447,10 +468,10 @@ private fun StationQuickPillStrip(
         stations.forEach { station ->
             val status = runCatching { StationStatus.valueOf(station.status) }.getOrDefault(StationStatus.INTACT)
             val dotColor = when (status) {
-                StationStatus.INTACT -> BaitLogColors.BrandFieldGreen
-                StationStatus.PARTIAL_FEED -> BaitLogColors.BrandAmber
-                StationStatus.EMPTY -> BaitLogColors.AlertCrimsonLight
-                StationStatus.DAMAGED -> BaitLogColors.DamagedSlate
+                StationStatus.INTACT -> BaitLogStatusColors.intact(isDark)
+                StationStatus.PARTIAL_FEED -> BaitLogStatusColors.partialFeed(isDark)
+                StationStatus.EMPTY -> BaitLogStatusColors.empty(isDark)
+                StationStatus.DAMAGED -> BaitLogStatusColors.damaged(isDark)
             }
             val selected = station.id == selectedStationId
             Surface(
@@ -528,7 +549,11 @@ private fun SelectedStationBar(
                 Text(
                     text = "${stringResource(R.string.station_inspector_title, station.code)} · $statusLabel",
                     style = MaterialTheme.typography.titleSmall,
-                    modifier = Modifier.testTag("tag_selected_station_status"),
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier
+                        .weight(1f)
+                        .testTag("tag_selected_station_status"),
                 )
                 Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                     OutlinedButton(
@@ -590,20 +615,35 @@ private fun SelectedMarkerBar(
             .fillMaxWidth()
             .padding(horizontal = 10.dp, vertical = 4.dp),
     ) {
-        Row(
+        Column(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(10.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
+            verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
-            Column(modifier = Modifier.weight(1f)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
                 Text(
                     text = "${marker.code} · ${stringResource(typeRes)}",
                     style = MaterialTheme.typography.titleSmall,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f),
                 )
+                IconButton(
+                    onClick = onDelete,
+                    modifier = Modifier.size(48.dp),
+                ) {
+                    Icon(Icons.Filled.DeleteOutline, contentDescription = stringResource(R.string.station_delete_cta))
+                }
             }
-            Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
                 TextButton(
                     onClick = onCycleType,
                     modifier = Modifier.heightIn(min = 48.dp),
@@ -615,12 +655,6 @@ private fun SelectedMarkerBar(
                     modifier = Modifier.heightIn(min = 48.dp),
                 ) {
                     Text(stringResource(R.string.entry_repaired_label))
-                }
-                IconButton(
-                    onClick = onDelete,
-                    modifier = Modifier.size(48.dp),
-                ) {
-                    Icon(Icons.Filled.DeleteOutline, contentDescription = stringResource(R.string.station_delete_cta))
                 }
             }
         }
@@ -644,6 +678,8 @@ fun SiteSwitcherDialog(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
+                    .heightIn(max = 360.dp)
+                    .verticalScroll(rememberScrollState())
                     .semantics { testTagsAsResourceId = true },
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
@@ -707,6 +743,7 @@ fun SiteSwitcherDialog(
                 },
                 modifier = Modifier
                     .heightIn(min = 48.dp)
+                    .semantics { testTagsAsResourceId = true }
                     .testTag("tag_btn_create_site"),
             ) {
                 Text(stringResource(R.string.site_create_confirm))
@@ -715,7 +752,9 @@ fun SiteSwitcherDialog(
         dismissButton = {
             TextButton(
                 onClick = onDismiss,
-                modifier = Modifier.heightIn(min = 48.dp),
+                modifier = Modifier
+                    .heightIn(min = 48.dp)
+                    .semantics { testTagsAsResourceId = true },
             ) {
                 Text(stringResource(R.string.close_cta))
             }

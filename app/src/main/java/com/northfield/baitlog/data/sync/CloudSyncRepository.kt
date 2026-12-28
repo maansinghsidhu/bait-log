@@ -198,6 +198,47 @@ class CloudSyncRepository(
         }
     }
 
+    suspend fun deleteAccountAndCloudData(): Result<Unit> = withContext(Dispatchers.IO) {
+        if (!isFirebaseReady()) {
+            return@withContext Result.failure(IllegalStateException("Firebase not initialized"))
+        }
+        val auth = getTenantAuth()
+        val user = auth?.currentUser
+            ?: return@withContext Result.failure(IllegalStateException("No signed-in cloud account"))
+
+        _state.update { it.copy(isSyncing = true, statusMessage = null) }
+        return@withContext runCatching {
+            val db = FirebaseFirestore.getInstance(
+                FirebaseApp.getInstance(),
+                BuildConfig.FIRESTORE_DATABASE_ID,
+            )
+            val userRoot = db.collection("users").document(user.uid)
+            listOf("pest_accounts", "epa_spray_logs").forEach { recordGroup ->
+                val docs = userRoot.collection("records").document(recordGroup).collection("items").get().await()
+                docs.documents.forEach { doc -> doc.reference.delete().await() }
+                runCatching { userRoot.collection("records").document(recordGroup).delete().await() }
+            }
+            runCatching { userRoot.delete().await() }
+            user.delete().await()
+            _state.update {
+                it.copy(
+                    isSyncing = false,
+                    signedInEmail = null,
+                    uid = null,
+                    statusMessage = "Cloud account & synced records deleted. Local device DB preserved.",
+                )
+            }
+            Unit
+        }.onFailure { err ->
+            _state.update {
+                it.copy(
+                    isSyncing = false,
+                    statusMessage = err.localizedMessage ?: "Re-sign in recently required before deleting account.",
+                )
+            }
+        }
+    }
+
     private fun isFirebaseReady(): Boolean =
         runCatching { FirebaseApp.getApps(appContext).isNotEmpty() }.getOrDefault(false)
 

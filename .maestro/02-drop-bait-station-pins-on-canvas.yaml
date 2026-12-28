@@ -1,0 +1,28 @@
+appId: com.northfield.baitlog
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "tag_perimeter_canvas"
+    timeout: 15000
+- tapOn:
+    id: "tag_btn_drop_pin"
+- extendedWaitUntil:
+    visible:
+      id: "tag_station_pill_S-05"
+    timeout: 5000
+- assertVisible:
+    id: "tag_selected_station_status"
+- tapOn:
+    id: "tag_btn_cycle_selected_station"
+- extendedWaitUntil:
+    visible: ".*Partial Feed.*"
+    timeout: 5000
+- tapOn:
+    id: "tag_mode_entry"
+- tapOn:
+    point: "50%,55%"
+- tapOn:
+    id: "tag_btn_reset_zoom"
+- takeScreenshot: "02_perimeter_canvas_stations"

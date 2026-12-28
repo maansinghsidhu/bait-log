@@ -25,7 +25,7 @@ class BaitLogUiTest {
     @Test
     fun dropPinAndCycleStationStatusPersistsOnWorkspace() {
         composeRule.waitUntil(timeoutMillis = 5_000) {
-            composeRule.onAllNodesWithTag("tag_site_chip").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllNodesWithTag("tag_station_pill_S-04").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithTag("tag_site_chip").assertIsDisplayed()
         composeRule.onNodeWithTag("tag_perimeter_canvas").assertIsDisplayed()
@@ -44,7 +44,8 @@ class BaitLogUiTest {
     @Test
     fun calculateTankMixAndLogEpaTreatmentAppearsInLogbook() {
         composeRule.waitUntil(timeoutMillis = 5_000) {
-            composeRule.onAllNodesWithTag("tag_dose_drawer_handle").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllNodesWithText("Oakridge Warehouse").fetchSemanticsNodes().isNotEmpty() &&
+                composeRule.onAllNodesWithTag("tag_dose_drawer_handle").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithTag("tag_dose_drawer_handle").performClick()
         composeRule.waitUntil(timeoutMillis = 5_000) {

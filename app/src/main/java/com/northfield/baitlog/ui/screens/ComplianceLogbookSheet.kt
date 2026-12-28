@@ -1,5 +1,6 @@
 package com.northfield.baitlog.ui.screens
 
+import android.content.ClipData
 import android.content.Context
 import android.content.Intent
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -7,6 +8,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -40,6 +42,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
 import com.northfield.baitlog.R
@@ -48,7 +51,7 @@ import com.northfield.baitlog.data.local.EpaSprayLogEntity
 import com.northfield.baitlog.domain.CompliancePdfExporter
 import com.northfield.baitlog.ui.BaitLogUiState
 import com.northfield.baitlog.ui.BaitLogViewModel
-import com.northfield.baitlog.ui.theme.BaitLogColors
+import com.northfield.baitlog.ui.theme.BaitLogStatusColors
 import com.northfield.baitlog.ui.theme.MonoTabularStyle
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -100,13 +103,16 @@ fun ComplianceLogbookSheet(
 
             LogbookExportActionsRow(
                 onShareCsv = {
-                    shareTextOrFile(
-                        context = context,
-                        subject = "BaitLog EPA Compliance CSV",
-                        body = viewModel.buildLogsCsvText(),
-                        fileName = "baitlog_epa_logs.csv",
-                        mimeType = "text/csv",
-                    )
+                    scope.launch {
+                        val csvText = withContext(Dispatchers.Default) { viewModel.buildLogsCsvText() }
+                        shareTextOrFile(
+                            context = context,
+                            subject = "BaitLog EPA Compliance CSV",
+                            body = csvText,
+                            fileName = "baitlog_epa_logs.csv",
+                            mimeType = "text/csv",
+                        )
+                    }
                 },
                 onShareMap = {
                     val sendIntent = Intent(Intent.ACTION_SEND).apply {
@@ -164,8 +170,12 @@ fun ComplianceLogbookSheet(
                     }
                 }
 
-                item { BaitHeatmapCard(uiState = uiState) }
-                item { InventoryAlertsCard(uiState = uiState) }
+                if (uiState.appTier == AppTier.PRO) {
+                    item { BaitHeatmapCard(uiState = uiState) }
+                    item { InventoryAlertsCard(uiState = uiState) }
+                } else {
+                    item { ProAnalyticsLockedCard(onUnlockPro = onOpenSettingsForPro) }
+                }
             }
         }
     }
@@ -181,6 +191,9 @@ private fun LogbookHeaderRow(onDismiss: () -> Unit) {
         Text(
             text = stringResource(R.string.logbook_title),
             style = MaterialTheme.typography.titleLarge,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f),
         )
         TextButton(
             onClick = onDismiss,
@@ -273,9 +286,42 @@ private fun EmptySprayLogsCard() {
 }
 
 @Composable
+private fun ProAnalyticsLockedCard(onUnlockPro: () -> Unit) {
+    Surface(
+        color = MaterialTheme.colorScheme.surfaceContainer,
+        shape = MaterialTheme.shapes.medium,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
+        ) {
+            Text(
+                text = "${stringResource(R.string.heatmap_title)} · ${stringResource(R.string.inventory_alerts_title)}",
+                style = MaterialTheme.typography.titleSmall,
+            )
+            Text(
+                text = stringResource(R.string.export_pro_locked_msg),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            OutlinedButton(
+                onClick = onUnlockPro,
+                modifier = Modifier.heightIn(min = 48.dp),
+            ) {
+                Text(stringResource(R.string.pro_section_title))
+            }
+        }
+    }
+}
+
+@Composable
 private fun BaitHeatmapCard(uiState: BaitLogUiState) {
     val stats = uiState.siteStats
     val total = stats.totalStations.coerceAtLeast(1)
+    val isDark = isSystemInDarkTheme()
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainer,
         shape = MaterialTheme.shapes.medium,
@@ -294,6 +340,7 @@ private fun BaitHeatmapCard(uiState: BaitLogUiState) {
                 Text(
                     text = stringResource(R.string.heatmap_title),
                     style = MaterialTheme.typography.titleSmall,
+                    modifier = Modifier.weight(1f),
                 )
                 Text(
                     text = "${stats.pressureIndexPct}%",
@@ -311,7 +358,7 @@ private fun BaitHeatmapCard(uiState: BaitLogUiState) {
                         modifier = Modifier
                             .weight(stats.intactCount.toFloat() / total)
                             .height(10.dp)
-                            .background(BaitLogColors.BrandFieldGreen),
+                            .background(BaitLogStatusColors.intact(isDark)),
                     )
                 }
                 if (stats.partialCount > 0) {
@@ -319,7 +366,7 @@ private fun BaitHeatmapCard(uiState: BaitLogUiState) {
                         modifier = Modifier
                             .weight(stats.partialCount.toFloat() / total)
                             .height(10.dp)
-                            .background(BaitLogColors.BrandAmber),
+                            .background(BaitLogStatusColors.partialFeed(isDark)),
                     )
                 }
                 if (stats.emptyCount > 0) {
@@ -327,7 +374,7 @@ private fun BaitHeatmapCard(uiState: BaitLogUiState) {
                         modifier = Modifier
                             .weight(stats.emptyCount.toFloat() / total)
                             .height(10.dp)
-                            .background(BaitLogColors.AlertCrimsonLight),
+                            .background(BaitLogStatusColors.empty(isDark)),
                     )
                 }
                 if (stats.damagedCount > 0) {
@@ -335,7 +382,7 @@ private fun BaitHeatmapCard(uiState: BaitLogUiState) {
                         modifier = Modifier
                             .weight(stats.damagedCount.toFloat() / total)
                             .height(10.dp)
-                            .background(BaitLogColors.DamagedSlate),
+                            .background(BaitLogStatusColors.damaged(isDark)),
                     )
                 }
             }
@@ -425,7 +472,15 @@ private fun SprayLogCard(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
             ) {
-                Text(log.chemicalName, style = MaterialTheme.typography.titleSmall)
+                Text(
+                    text = log.chemicalName,
+                    style = MaterialTheme.typography.titleSmall,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier
+                        .weight(1f)
+                        .padding(end = 8.dp),
+                )
                 Text(
                     text = dateStr,
                     style = MonoTabularStyle.copy(
@@ -468,27 +523,31 @@ private fun sharePdfFile(
     val sendIntent = Intent(Intent.ACTION_SEND).apply {
         type = "application/pdf"
         putExtra(Intent.EXTRA_STREAM, uri)
+        clipData = ClipData.newRawUri("Compliance PDF", uri)
         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
     }
     context.startActivity(Intent.createChooser(sendIntent, null))
 }
 
-private fun shareTextOrFile(
+private suspend fun shareTextOrFile(
     context: Context,
     subject: String,
     body: String,
     fileName: String,
     mimeType: String,
 ) {
-    val dir = File(context.cacheDir, "exports").apply { mkdirs() }
-    val outFile = File(dir, fileName)
-    outFile.writeText(body)
-    val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", outFile)
+    val uri = withContext(Dispatchers.IO) {
+        val dir = File(context.cacheDir, "exports").apply { mkdirs() }
+        val outFile = File(dir, fileName)
+        outFile.writeText(body)
+        FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", outFile)
+    }
     val sendIntent = Intent(Intent.ACTION_SEND).apply {
         type = mimeType
         putExtra(Intent.EXTRA_SUBJECT, subject)
         putExtra(Intent.EXTRA_TEXT, body)
         putExtra(Intent.EXTRA_STREAM, uri)
+        clipData = ClipData.newRawUri(subject, uri)
         addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
     }
     context.startActivity(Intent.createChooser(sendIntent, null))

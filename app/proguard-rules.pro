@@ -28,3 +28,9 @@
 
 # Jetpack Glance AppWidget
 -keep class com.northfield.baitlog.widget.** { *; }
+
+# AndroidViewModel Constructors (R8 Full Mode)
+-keepclassmembers class * extends androidx.lifecycle.AndroidViewModel {
+    public <init>(android.app.Application);
+    public <init>(android.app.Application, androidx.lifecycle.SavedStateHandle);
+}

@@ -1,0 +1,28 @@
+appId: com.northfield.baitlog
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "tag_site_chip"
+    timeout: 15000
+- assertVisible:
+    id: "tag_perimeter_canvas"
+- takeScreenshot: "01_workspace_initial"
+- tapOn:
+    id: "tag_dose_drawer_handle"
+- extendedWaitUntil:
+    visible:
+      id: "tag_preset_termiticide_trench"
+    timeout: 5000
+- tapOn:
+    id: "tag_preset_termiticide_trench"
+- assertVisible:
+    id: "tag_compliance_badge"
+- assertVisible:
+    id: "tag_result_concentrate"
+- assertVisible:
+    id: "tag_result_water"
+- assertVisible:
+    id: "tag_result_finished_ai"
+- takeScreenshot: "01_dose_drawer_calculated"

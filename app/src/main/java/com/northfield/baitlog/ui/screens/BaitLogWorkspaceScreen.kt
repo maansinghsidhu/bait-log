@@ -226,48 +226,54 @@ private fun CanvasModeToolbar(
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .horizontalScroll(rememberScrollState())
             .padding(horizontal = 10.dp, vertical = 6.dp),
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        CanvasModeChip(
-            selected = currentMode == CanvasEditMode.PIN_BAIT,
-            label = stringResource(R.string.canvas_mode_pin),
-            tag = "tag_mode_pin",
-            onClick = { onSelectMode(CanvasEditMode.PIN_BAIT) },
-        )
-        CanvasModeChip(
-            selected = currentMode == CanvasEditMode.CYCLE_STATUS,
-            label = stringResource(R.string.canvas_mode_cycle),
-            tag = "tag_mode_cycle",
-            onClick = { onSelectMode(CanvasEditMode.CYCLE_STATUS) },
-        )
-        CanvasModeChip(
-            selected = currentMode == CanvasEditMode.MARK_ENTRY,
-            label = stringResource(R.string.canvas_mode_entry),
-            tag = "tag_mode_entry",
-            onClick = { onSelectMode(CanvasEditMode.MARK_ENTRY) },
-        )
-        CanvasModeChip(
-            selected = currentMode == CanvasEditMode.DRAW_WALL,
-            label = stringResource(R.string.canvas_mode_wall),
-            tag = "tag_mode_wall",
-            onClick = { onSelectMode(CanvasEditMode.DRAW_WALL) },
-        )
-        OutlinedButton(
-            onClick = onDropPin,
+        Row(
             modifier = Modifier
-                .heightIn(min = 48.dp)
-                .testTag("tag_btn_drop_pin"),
+                .weight(1f)
+                .horizontalScroll(rememberScrollState()),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(
-                imageVector = Icons.Filled.AddLocationAlt,
-                contentDescription = null,
-                modifier = Modifier.size(16.dp),
+            CanvasModeChip(
+                selected = currentMode == CanvasEditMode.PIN_BAIT,
+                label = stringResource(R.string.canvas_mode_pin),
+                tag = "tag_mode_pin",
+                onClick = { onSelectMode(CanvasEditMode.PIN_BAIT) },
             )
-            Spacer(modifier = Modifier.width(4.dp))
-            Text(text = stringResource(R.string.canvas_drop_station_btn), maxLines = 1)
+            CanvasModeChip(
+                selected = currentMode == CanvasEditMode.CYCLE_STATUS,
+                label = stringResource(R.string.canvas_mode_cycle),
+                tag = "tag_mode_cycle",
+                onClick = { onSelectMode(CanvasEditMode.CYCLE_STATUS) },
+            )
+            CanvasModeChip(
+                selected = currentMode == CanvasEditMode.MARK_ENTRY,
+                label = stringResource(R.string.canvas_mode_entry),
+                tag = "tag_mode_entry",
+                onClick = { onSelectMode(CanvasEditMode.MARK_ENTRY) },
+            )
+            CanvasModeChip(
+                selected = currentMode == CanvasEditMode.DRAW_WALL,
+                label = stringResource(R.string.canvas_mode_wall),
+                tag = "tag_mode_wall",
+                onClick = { onSelectMode(CanvasEditMode.DRAW_WALL) },
+            )
+            OutlinedButton(
+                onClick = onDropPin,
+                modifier = Modifier
+                    .heightIn(min = 48.dp)
+                    .testTag("tag_btn_drop_pin"),
+            ) {
+                Icon(
+                    imageVector = Icons.Filled.AddLocationAlt,
+                    contentDescription = null,
+                    modifier = Modifier.size(16.dp),
+                )
+                Spacer(modifier = Modifier.width(4.dp))
+                Text(text = stringResource(R.string.canvas_drop_station_btn), maxLines = 1)
+            }
         }
         IconButton(
             onClick = onResetZoom,

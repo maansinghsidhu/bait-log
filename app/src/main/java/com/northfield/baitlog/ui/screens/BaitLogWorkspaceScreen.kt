@@ -155,33 +155,77 @@ private fun WorkspaceBody(
         CanvasModeToolbar(
             currentMode = uiState.canvasMode,
             onSelectMode = viewModel::setCanvasMode,
-            onDropPin = viewModel::dropStationQuickButton,
-            onResetZoom = onResetZoom,
         )
 
-        SitePerimeterCanvas(
-            stations = uiState.stations,
-            markers = uiState.markers,
-            walls = uiState.walls,
-            selectedStationId = uiState.selectedStationId,
-            selectedMarkerId = uiState.selectedMarkerId,
-            pendingWallStart = uiState.pendingWallStart,
-            editMode = uiState.canvasMode,
-            zoomResetTrigger = zoomResetTrigger,
-            onCanvasTap = viewModel::onCanvasTapped,
-            onStationTap = { station ->
-                if (uiState.canvasMode == CanvasEditMode.CYCLE_STATUS) {
-                    viewModel.cycleStationStatus(station)
-                } else {
-                    viewModel.selectStation(station.id)
-                }
-            },
-            onMarkerTap = { marker -> viewModel.selectMarker(marker.id) },
+        Box(
             modifier = Modifier
                 .fillMaxWidth()
                 .weight(1f)
                 .padding(horizontal = 10.dp),
-        )
+        ) {
+            SitePerimeterCanvas(
+                stations = uiState.stations,
+                markers = uiState.markers,
+                walls = uiState.walls,
+                selectedStationId = uiState.selectedStationId,
+                selectedMarkerId = uiState.selectedMarkerId,
+                pendingWallStart = uiState.pendingWallStart,
+                editMode = uiState.canvasMode,
+                zoomResetTrigger = zoomResetTrigger,
+                onCanvasTap = viewModel::onCanvasTapped,
+                onStationTap = { station ->
+                    if (uiState.canvasMode == CanvasEditMode.CYCLE_STATUS) {
+                        viewModel.cycleStationStatus(station)
+                    } else {
+                        viewModel.selectStation(station.id)
+                    }
+                },
+                onMarkerTap = { marker -> viewModel.selectMarker(marker.id) },
+                modifier = Modifier.fillMaxSize(),
+            )
+
+            Row(
+                modifier = Modifier
+                    .align(Alignment.BottomEnd)
+                    .padding(8.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Surface(
+                    color = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.94f),
+                    shape = MaterialTheme.shapes.small,
+                    border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        TextButton(
+                            onClick = viewModel::dropStationQuickButton,
+                            modifier = Modifier
+                                .heightIn(min = 48.dp)
+                                .testTag("tag_btn_drop_pin"),
+                        ) {
+                            Icon(
+                                imageVector = Icons.Filled.AddLocationAlt,
+                                contentDescription = null,
+                                modifier = Modifier.size(16.dp),
+                            )
+                            Spacer(modifier = Modifier.width(4.dp))
+                            Text(text = stringResource(R.string.canvas_drop_station_btn), maxLines = 1)
+                        }
+                        IconButton(
+                            onClick = onResetZoom,
+                            modifier = Modifier
+                                .size(48.dp)
+                                .testTag("tag_btn_reset_zoom"),
+                        ) {
+                            Icon(
+                                imageVector = Icons.Filled.CenterFocusStrong,
+                                contentDescription = stringResource(R.string.canvas_reset_zoom),
+                            )
+                        }
+                    }
+                }
+            }
+        }
 
         val selectedStation = uiState.stations.firstOrNull { it.id == uiState.selectedStationId }
         val selectedMarker = uiState.markers.firstOrNull { it.id == uiState.selectedMarkerId }
@@ -220,72 +264,39 @@ private fun WorkspaceBody(
 private fun CanvasModeToolbar(
     currentMode: CanvasEditMode,
     onSelectMode: (CanvasEditMode) -> Unit,
-    onDropPin: () -> Unit,
-    onResetZoom: () -> Unit,
 ) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
+            .horizontalScroll(rememberScrollState())
             .padding(horizontal = 10.dp, vertical = 6.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Row(
-            modifier = Modifier
-                .weight(1f)
-                .horizontalScroll(rememberScrollState()),
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            CanvasModeChip(
-                selected = currentMode == CanvasEditMode.PIN_BAIT,
-                label = stringResource(R.string.canvas_mode_pin),
-                tag = "tag_mode_pin",
-                onClick = { onSelectMode(CanvasEditMode.PIN_BAIT) },
-            )
-            CanvasModeChip(
-                selected = currentMode == CanvasEditMode.CYCLE_STATUS,
-                label = stringResource(R.string.canvas_mode_cycle),
-                tag = "tag_mode_cycle",
-                onClick = { onSelectMode(CanvasEditMode.CYCLE_STATUS) },
-            )
-            CanvasModeChip(
-                selected = currentMode == CanvasEditMode.MARK_ENTRY,
-                label = stringResource(R.string.canvas_mode_entry),
-                tag = "tag_mode_entry",
-                onClick = { onSelectMode(CanvasEditMode.MARK_ENTRY) },
-            )
-            CanvasModeChip(
-                selected = currentMode == CanvasEditMode.DRAW_WALL,
-                label = stringResource(R.string.canvas_mode_wall),
-                tag = "tag_mode_wall",
-                onClick = { onSelectMode(CanvasEditMode.DRAW_WALL) },
-            )
-            OutlinedButton(
-                onClick = onDropPin,
-                modifier = Modifier
-                    .heightIn(min = 48.dp)
-                    .testTag("tag_btn_drop_pin"),
-            ) {
-                Icon(
-                    imageVector = Icons.Filled.AddLocationAlt,
-                    contentDescription = null,
-                    modifier = Modifier.size(16.dp),
-                )
-                Spacer(modifier = Modifier.width(4.dp))
-                Text(text = stringResource(R.string.canvas_drop_station_btn), maxLines = 1)
-            }
-        }
-        IconButton(
-            onClick = onResetZoom,
-            modifier = Modifier
-                .size(48.dp)
-                .testTag("tag_btn_reset_zoom"),
-        ) {
-            Icon(
-                imageVector = Icons.Filled.CenterFocusStrong,
-                contentDescription = stringResource(R.string.canvas_reset_zoom),
-            )
-        }
+        CanvasModeChip(
+            selected = currentMode == CanvasEditMode.PIN_BAIT,
+            label = stringResource(R.string.canvas_mode_pin),
+            tag = "tag_mode_pin",
+            onClick = { onSelectMode(CanvasEditMode.PIN_BAIT) },
+        )
+        CanvasModeChip(
+            selected = currentMode == CanvasEditMode.CYCLE_STATUS,
+            label = stringResource(R.string.canvas_mode_cycle),
+            tag = "tag_mode_cycle",
+            onClick = { onSelectMode(CanvasEditMode.CYCLE_STATUS) },
+        )
+        CanvasModeChip(
+            selected = currentMode == CanvasEditMode.MARK_ENTRY,
+            label = stringResource(R.string.canvas_mode_entry),
+            tag = "tag_mode_entry",
+            onClick = { onSelectMode(CanvasEditMode.MARK_ENTRY) },
+        )
+        CanvasModeChip(
+            selected = currentMode == CanvasEditMode.DRAW_WALL,
+            label = stringResource(R.string.canvas_mode_wall),
+            tag = "tag_mode_wall",
+            onClick = { onSelectMode(CanvasEditMode.DRAW_WALL) },
+        )
     }
 }
 

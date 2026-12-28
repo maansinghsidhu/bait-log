@@ -67,21 +67,28 @@ class BaitLogUiTest {
             composeRule.onAllNodesWithTag("tag_btn_settings").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithTag("tag_btn_settings").performClick()
+        composeRule.mainClock.advanceTimeBy(600)
         composeRule.waitForIdle()
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithTag("tag_switch_pro_preview").fetchSemanticsNodes().isNotEmpty()
         }
+        composeRule.mainClock.advanceTimeBy(600)
+        composeRule.waitForIdle()
         composeRule.onNodeWithTag("tag_switch_pro_preview").performScrollTo().performClick()
+        composeRule.mainClock.advanceTimeBy(300)
+        composeRule.waitForIdle()
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithTag("tag_pro_active_badge").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithTag("tag_btn_close_settings").performScrollTo().performClick()
+        composeRule.mainClock.advanceTimeBy(600)
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithTag("tag_sheet_settings").fetchSemanticsNodes().isEmpty()
         }
         composeRule.waitForIdle()
 
         composeRule.onNodeWithTag("tag_btn_ai_scan").performClick()
+        composeRule.mainClock.advanceTimeBy(600)
         composeRule.waitForIdle()
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithTag("tag_sheet_ai_scanner").fetchSemanticsNodes().isNotEmpty()

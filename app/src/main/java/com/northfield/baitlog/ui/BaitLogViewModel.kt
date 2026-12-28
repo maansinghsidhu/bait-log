@@ -133,6 +133,7 @@ class BaitLogViewModel(
     private val selectedMarkerIdFlow = MutableStateFlow<String?>(null)
     private val pendingWallStartFlow = MutableStateFlow<Pair<Float, Float>?>(null)
     private val drawerExpandedFlow = MutableStateFlow(false)
+    private val debugProOverrideFlow = MutableStateFlow<Boolean?>(null)
     private val doseDraftFlow = MutableStateFlow(DoseDraftState())
     private val aiStateFlow = MutableStateFlow(AiScanUiState())
     private val snackbarFlow = MutableStateFlow<String?>(null)
@@ -178,10 +179,16 @@ class BaitLogViewModel(
 
     private val externalInfraFlow = combine(
         prefsStore.preferencesFlow,
+        debugProOverrideFlow,
         billingRepository.state,
         syncRepository.state,
-    ) { prefs, billing, sync ->
-        Triple(prefs, billing, sync)
+    ) { prefs, debugOverride, billing, sync ->
+        val effectivePrefs = if (debugOverride != null) {
+            prefs.copy(debugProPreview = debugOverride)
+        } else {
+            prefs
+        }
+        Triple(effectivePrefs, billing, sync)
     }
 
     private val uiInteractionFlow = combine(
@@ -621,6 +628,7 @@ class BaitLogViewModel(
     }
 
     fun toggleDebugProPreview(enabled: Boolean) {
+        debugProOverrideFlow.value = enabled
         viewModelScope.launch { prefsStore.setDebugProPreview(enabled) }
     }
 

@@ -90,16 +90,10 @@ fun SettingsAndProSheet(
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .verticalScroll(rememberScrollState()),
+                    .verticalScroll(rememberScrollState())
+                    .padding(bottom = 24.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                TechProfileCard(
-                    initialName = uiState.preferences.techName,
-                    initialLicense = uiState.preferences.licenseNumber,
-                    initialCompany = uiState.preferences.companyName,
-                    onSave = viewModel::saveTechProfile,
-                )
-
                 ProBillingCard(
                     uiState = uiState,
                     onBuyProduct = { productId ->
@@ -107,6 +101,13 @@ fun SettingsAndProSheet(
                     },
                     onRestore = { viewModel.billingRepository.refreshPurchases() },
                     onTogglePreview = viewModel::toggleDebugProPreview,
+                )
+
+                TechProfileCard(
+                    initialName = uiState.preferences.techName,
+                    initialLicense = uiState.preferences.licenseNumber,
+                    initialCompany = uiState.preferences.companyName,
+                    onSave = viewModel::saveTechProfile,
                 )
 
                 CloudSyncCard(

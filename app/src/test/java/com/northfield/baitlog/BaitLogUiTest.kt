@@ -12,8 +12,10 @@ import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
+@Config(qualifiers = "w411dp-h891dp")
 class BaitLogUiTest {
 
     @get:Rule
@@ -49,8 +51,13 @@ class BaitLogUiTest {
         }
         composeRule.onNodeWithTag("tag_preset_termiticide_trench").performScrollTo().performClick()
         composeRule.onNodeWithTag("tag_btn_log_treatment").performScrollTo().performClick()
+        composeRule.onNodeWithTag("tag_dose_drawer_handle").performClick()
+        composeRule.waitForIdle()
 
         composeRule.onNodeWithTag("tag_btn_logbook").performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithTag("tag_sheet_logbook").fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithTag("tag_log_item_0").fetchSemanticsNodes().isNotEmpty()
         }
@@ -74,8 +81,12 @@ class BaitLogUiTest {
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithTag("tag_sheet_settings").fetchSemanticsNodes().isEmpty()
         }
+        composeRule.waitForIdle()
 
         composeRule.onNodeWithTag("tag_btn_ai_scan").performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithTag("tag_sheet_ai_scanner").fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithTag("tag_btn_sample_label").fetchSemanticsNodes().isNotEmpty()
         }

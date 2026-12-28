@@ -183,7 +183,7 @@ private fun DrawerExpandedBody(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .heightIn(max = 430.dp)
+            .heightIn(max = 290.dp)
             .verticalScroll(rememberScrollState())
             .padding(horizontal = 14.dp, vertical = 12.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp),

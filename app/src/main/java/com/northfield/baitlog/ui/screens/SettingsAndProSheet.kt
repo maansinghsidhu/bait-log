@@ -65,9 +65,8 @@ fun SettingsAndProSheet(
                 .fillMaxWidth()
                 .semantics { testTagsAsResourceId = true }
                 .testTag("tag_sheet_settings")
-                .verticalScroll(rememberScrollState())
                 .padding(horizontal = 16.dp, vertical = 10.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Row(
                 modifier = Modifier.fillMaxWidth(),
@@ -88,57 +87,66 @@ fun SettingsAndProSheet(
                 }
             }
 
-            TechProfileCard(
-                initialName = uiState.preferences.techName,
-                initialLicense = uiState.preferences.licenseNumber,
-                initialCompany = uiState.preferences.companyName,
-                onSave = viewModel::saveTechProfile,
-            )
-
-            ProBillingCard(
-                uiState = uiState,
-                onBuyProduct = { productId ->
-                    activity?.let { viewModel.billingRepository.launchPurchase(it, productId) }
-                },
-                onRestore = { viewModel.billingRepository.refreshPurchases() },
-                onTogglePreview = viewModel::toggleDebugProPreview,
-            )
-
-            CloudSyncCard(
-                uiState = uiState,
-                onSignIn = { viewModel.signInWithGoogle(context) },
-                onSyncNow = viewModel::syncNow,
-                onSignOut = viewModel::signOut,
-            )
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = stringResource(R.string.dynamic_color_toggle),
-                    style = MaterialTheme.typography.bodyLarge,
-                )
-                Switch(
-                    checked = uiState.preferences.useDynamicColor,
-                    onCheckedChange = viewModel::toggleDynamicColor,
-                )
-            }
-
-            TextButton(
-                onClick = {
-                    val intent = Intent(
-                        Intent.ACTION_VIEW,
-                        Uri.parse("https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#bait-log"),
-                    )
-                    runCatching { context.startActivity(intent) }
-                },
+            Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .heightIn(min = 48.dp),
+                    .verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                Text(stringResource(R.string.privacy_policy_link))
+                TechProfileCard(
+                    initialName = uiState.preferences.techName,
+                    initialLicense = uiState.preferences.licenseNumber,
+                    initialCompany = uiState.preferences.companyName,
+                    onSave = viewModel::saveTechProfile,
+                )
+
+                ProBillingCard(
+                    uiState = uiState,
+                    onBuyProduct = { productId ->
+                        activity?.let { viewModel.billingRepository.launchPurchase(it, productId) }
+                    },
+                    onRestore = { viewModel.billingRepository.refreshPurchases() },
+                    onTogglePreview = viewModel::toggleDebugProPreview,
+                )
+
+                CloudSyncCard(
+                    uiState = uiState,
+                    onSignIn = { viewModel.signInWithGoogle(context) },
+                    onSyncNow = viewModel::syncNow,
+                    onSignOut = viewModel::signOut,
+                )
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        text = stringResource(R.string.dynamic_color_toggle),
+                        style = MaterialTheme.typography.bodyLarge,
+                    )
+                    Switch(
+                        checked = uiState.preferences.useDynamicColor,
+                        onCheckedChange = viewModel::toggleDynamicColor,
+                    )
+                }
+
+                TextButton(
+                    onClick = {
+                        val intent = Intent(
+                            Intent.ACTION_VIEW,
+                            Uri.parse(
+                                "https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#bait-log",
+                            ),
+                        )
+                        runCatching { context.startActivity(intent) }
+                    },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 48.dp),
+                ) {
+                    Text(stringResource(R.string.privacy_policy_link))
+                }
             }
         }
     }

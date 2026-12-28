@@ -33,6 +33,13 @@ object BaitLogColors {
     val DamagedSlateDark = Color(0xFF94A3B8)
 }
 
+object BaitLogStatusColors {
+    val Intact = BaitLogColors.BrandFieldGreen
+    val PartialFeed = BaitLogColors.BrandAmber
+    val Empty = BaitLogColors.AlertCrimsonLight
+    val Damaged = BaitLogColors.DamagedSlate
+}
+
 val BaitLogLightColorScheme = lightColorScheme(
     primary = BaitLogColors.BrandAmber,
     onPrimary = BaitLogColors.LightOnSurface,

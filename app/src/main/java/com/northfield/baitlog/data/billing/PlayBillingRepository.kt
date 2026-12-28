@@ -297,26 +297,29 @@ class PlayBillingRepository(
     ) {
         purchases.forEach { purchase ->
             when (purchase.purchaseState) {
-                Purchase.PurchaseState.PURCHASED -> {
-                    val hasValidSku = purchase.products.any {
-                        it == ProProductIds.MONTHLY ||
-                            it == ProProductIds.YEARLY ||
-                            it == ProProductIds.LIFETIME
-                    }
-                    if (hasValidSku) {
-                        activeOut.addAll(purchase.products)
-                        if (!purchase.isAcknowledged) {
-                            val ackParams = AcknowledgePurchaseParams.newBuilder()
-                                .setPurchaseToken(purchase.purchaseToken)
-                                .build()
-                            billingClient.acknowledgePurchase(ackParams) { }
-                        }
-                    }
-                }
-
+                Purchase.PurchaseState.PURCHASED -> handlePurchasedItem(purchase, activeOut)
                 Purchase.PurchaseState.PENDING -> onPending(true)
                 else -> Unit
             }
+        }
+    }
+
+    private fun handlePurchasedItem(
+        purchase: Purchase,
+        activeOut: MutableSet<String>,
+    ) {
+        val validProducts = setOf(
+            ProProductIds.MONTHLY,
+            ProProductIds.YEARLY,
+            ProProductIds.LIFETIME,
+        )
+        if (purchase.products.none { it in validProducts }) return
+        activeOut.addAll(purchase.products)
+        if (!purchase.isAcknowledged) {
+            val ackParams = AcknowledgePurchaseParams.newBuilder()
+                .setPurchaseToken(purchase.purchaseToken)
+                .build()
+            billingClient.acknowledgePurchase(ackParams) { }
         }
     }
 

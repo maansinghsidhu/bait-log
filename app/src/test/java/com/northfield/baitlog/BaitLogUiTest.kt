@@ -1,10 +1,11 @@
 package com.northfield.baitlog
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.isOn
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
-import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
 import org.junit.Rule
@@ -32,7 +33,9 @@ class BaitLogUiTest {
         }
         composeRule.onNodeWithTag("tag_station_pill_S-05").assertIsDisplayed()
         composeRule.onNodeWithTag("tag_btn_cycle_selected_station").performClick()
-        composeRule.onNodeWithText("Station S-05 · Partial Feed").assertIsDisplayed()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithText("Station S-05 · Partial Feed").fetchSemanticsNodes().isNotEmpty()
+        }
     }
 
     @Test
@@ -64,7 +67,13 @@ class BaitLogUiTest {
             composeRule.onAllNodesWithTag("tag_switch_pro_preview").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithTag("tag_switch_pro_preview").performScrollTo().performClick()
-        composeRule.onNodeWithText("Close").performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodes(isOn()).fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("tag_btn_close_settings").performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithTag("tag_sheet_settings").fetchSemanticsNodes().isEmpty()
+        }
 
         composeRule.onNodeWithTag("tag_btn_ai_scan").performClick()
         composeRule.waitUntil(timeoutMillis = 5_000) {

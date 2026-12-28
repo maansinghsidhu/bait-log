@@ -84,280 +84,349 @@ fun StickyEpaDoseDrawer(
         border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
-            // Persistent Anchored Handle Bar
-            Surface(
-                onClick = onToggleExpanded,
-                color = MaterialTheme.colorScheme.surfaceContainerHigh,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 56.dp)
-                    .testTag("tag_dose_drawer_handle"),
-            ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 14.dp, vertical = 10.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                ) {
-                    Row(
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
-                        modifier = Modifier.weight(1f),
-                    ) {
-                        Icon(
-                            imageVector = Icons.Filled.Science,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.tertiary,
-                        )
-                        Column {
-                            Text(
-                                text = stringResource(R.string.drawer_handle_title),
-                                style = MaterialTheme.typography.titleSmall,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                            Text(
-                                text = "${draft.chemicalName} · ${String.format(Locale.US, "%.2f", calculation.concentrateFlOz)} fl oz",
-                                style = MonoTabularStyle.copy(
-                                    fontSize = MaterialTheme.typography.labelMedium.fontSize,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                ),
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                            )
-                        }
-                    }
-                    IconButton(
-                        onClick = onToggleExpanded,
-                        modifier = Modifier.testTag("tag_drawer_toggle_btn"),
-                    ) {
-                        Icon(
-                            imageVector = if (expanded) Icons.Filled.ExpandMore else Icons.Filled.ExpandLess,
-                            contentDescription = stringResource(R.string.drawer_expand_desc),
-                        )
-                    }
-                }
-            }
+            DrawerHandleBar(
+                expanded = expanded,
+                chemicalName = draft.chemicalName,
+                concentrateFlOz = calculation.concentrateFlOz,
+                onToggleExpanded = onToggleExpanded,
+            )
 
             AnimatedVisibility(visible = expanded) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(max = 430.dp)
-                        .verticalScroll(rememberScrollState())
-                        .padding(horizontal = 14.dp, vertical = 12.dp),
-                    verticalArrangement = Arrangement.spacedBy(10.dp),
-                ) {
-                    // 1. Live Calculation Telemetry Output Card
-                    DoseTelemetryOutputCard(
-                        calculation = calculation,
-                        rateMode = draft.rateMode,
-                    )
-
-                    // 2. Formulation Presets
-                    Text(
-                        text = stringResource(R.string.preset_label),
-                        style = MaterialTheme.typography.labelLarge,
-                    )
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .horizontalScroll(rememberScrollState()),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        ChemicalCatalog.presets.forEach { preset ->
-                            FilterChip(
-                                selected = draft.presetId == preset.id,
-                                onClick = { onSelectPreset(preset) },
-                                label = {
-                                    Text(
-                                        text = preset.productName,
-                                        maxLines = 1,
-                                    )
-                                },
-                                modifier = Modifier
-                                    .heightIn(min = 48.dp)
-                                    .testTag("tag_preset_${preset.id}"),
-                            )
-                        }
-                    }
-
-                    // 3. Equipment Rig Selector
-                    Text(
-                        text = stringResource(R.string.rig_label),
-                        style = MaterialTheme.typography.labelLarge,
-                    )
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .horizontalScroll(rememberScrollState()),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        EquipmentRig.entries.forEach { rig ->
-                            val labelRes = when (rig) {
-                                EquipmentRig.BG_1GAL -> R.string.rig_bg_1gal
-                                EquipmentRig.BACKPACK_4GAL -> R.string.rig_backpack_4gal
-                                EquipmentRig.TRUCK_50GAL -> R.string.rig_truck_50gal
-                                EquipmentRig.POWER_100GAL -> R.string.rig_power_100gal
-                                EquipmentRig.TRENCH_LINEAR -> R.string.rig_trench_linear
-                            }
-                            FilterChip(
-                                selected = draft.rig == rig,
-                                onClick = { onSelectRig(rig) },
-                                label = { Text(stringResource(labelRes), maxLines = 1) },
-                                modifier = Modifier
-                                    .heightIn(min = 48.dp)
-                                    .testTag("tag_rig_${rig.id}"),
-                            )
-                        }
-                    }
-
-                    // 4. Dilution Rate Mode Selector
-                    Text(
-                        text = stringResource(R.string.rate_mode_label),
-                        style = MaterialTheme.typography.labelLarge,
-                    )
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .horizontalScroll(rememberScrollState()),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        DilutionRateMode.entries.forEach { mode ->
-                            val modeRes = when (mode) {
-                                DilutionRateMode.FL_OZ_PER_1000_SQ_FT -> R.string.rate_mode_fl_oz_1000
-                                DilutionRateMode.FL_OZ_PER_GAL -> R.string.rate_mode_fl_oz_gal
-                                DilutionRateMode.PERCENT_FINISHED_SPRAY -> R.string.rate_mode_pct_spray
-                                DilutionRateMode.LINEAR_FT_TRENCH -> R.string.rate_mode_trench
-                            }
-                            FilterChip(
-                                selected = draft.rateMode == mode,
-                                onClick = { onSelectRateMode(mode) },
-                                label = { Text(stringResource(modeRes), maxLines = 1) },
-                                modifier = Modifier
-                                    .heightIn(min = 48.dp)
-                                    .testTag("tag_rate_mode_${mode.name}"),
-                            )
-                        }
-                    }
-
-                    // 5. Numeric Inputs Row (Tank gal, Target Rate, AI %)
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        OutlinedTextField(
-                            value = draft.tankGallonsText,
-                            onValueChange = { onUpdateFields(it, null, null, null, null, null, null) },
-                            label = { Text(stringResource(R.string.input_tank_gallons)) },
-                            singleLine = true,
-                            textStyle = MonoTabularStyle,
-                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                            modifier = Modifier
-                                .weight(1f)
-                                .testTag("tag_input_tank_gal"),
-                        )
-                        OutlinedTextField(
-                            value = draft.rateValueText,
-                            onValueChange = { onUpdateFields(null, it, null, null, null, null, null) },
-                            label = { Text(stringResource(R.string.input_rate_value)) },
-                            singleLine = true,
-                            textStyle = MonoTabularStyle,
-                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                            modifier = Modifier
-                                .weight(1f)
-                                .testTag("tag_input_rate"),
-                        )
-                    }
-
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        if (draft.rateMode == DilutionRateMode.LINEAR_FT_TRENCH) {
-                            OutlinedTextField(
-                                value = draft.linearFeetText,
-                                onValueChange = { onUpdateFields(null, null, it, null, null, null, null) },
-                                label = { Text(stringResource(R.string.input_linear_feet)) },
-                                singleLine = true,
-                                textStyle = MonoTabularStyle,
-                                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .testTag("tag_input_linear_ft"),
-                            )
-                        }
-                        OutlinedTextField(
-                            value = draft.activeIngredientPctText,
-                            onValueChange = { onUpdateFields(null, null, null, it, null, null, null) },
-                            label = { Text(stringResource(R.string.input_active_pct)) },
-                            singleLine = true,
-                            textStyle = MonoTabularStyle,
-                            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                            modifier = Modifier
-                                .weight(1f)
-                                .testTag("tag_input_ai_pct"),
-                        )
-                    }
-
-                    // 6. EPA Reg #, Lot/Batch, Target Pest
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    ) {
-                        OutlinedTextField(
-                            value = draft.epaRegNumber,
-                            onValueChange = { onUpdateFields(null, null, null, null, it, null, null) },
-                            label = { Text(stringResource(R.string.input_epa_reg)) },
-                            singleLine = true,
-                            textStyle = MonoTabularStyle,
-                            modifier = Modifier
-                                .weight(1f)
-                                .testTag("tag_input_epa_reg"),
-                        )
-                        OutlinedTextField(
-                            value = draft.lotBatchNumber,
-                            onValueChange = { onUpdateFields(null, null, null, null, null, it, null) },
-                            label = { Text(stringResource(R.string.input_lot_batch)) },
-                            singleLine = true,
-                            textStyle = MonoTabularStyle,
-                            modifier = Modifier
-                                .weight(1f)
-                                .testTag("tag_input_lot_batch"),
-                        )
-                    }
-
-                    OutlinedTextField(
-                        value = draft.targetPest,
-                        onValueChange = { onUpdateFields(null, null, null, null, null, null, it) },
-                        label = { Text(stringResource(R.string.input_target_pest)) },
-                        singleLine = true,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .testTag("tag_input_target_pest"),
-                    )
-
-                    Button(
-                        onClick = onLogTreatment,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .heightIn(min = 50.dp)
-                            .testTag("tag_btn_log_treatment"),
-                        colors = ButtonDefaults.buttonColors(
-                            containerColor = MaterialTheme.colorScheme.secondary,
-                            contentColor = MaterialTheme.colorScheme.onSecondary,
-                        ),
-                    ) {
-                        Text(
-                            text = stringResource(R.string.cta_log_epa_treatment),
-                            style = MaterialTheme.typography.labelLarge,
-                        )
-                    }
-                }
+                DrawerExpandedBody(
+                    draft = draft,
+                    calculation = calculation,
+                    onSelectPreset = onSelectPreset,
+                    onSelectRig = onSelectRig,
+                    onSelectRateMode = onSelectRateMode,
+                    onUpdateFields = onUpdateFields,
+                    onLogTreatment = onLogTreatment,
+                )
             }
         }
     }
+}
+
+@Composable
+private fun DrawerHandleBar(
+    expanded: Boolean,
+    chemicalName: String,
+    concentrateFlOz: Double,
+    onToggleExpanded: () -> Unit,
+) {
+    Surface(
+        onClick = onToggleExpanded,
+        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 56.dp)
+            .testTag("tag_dose_drawer_handle"),
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(horizontal = 14.dp, vertical = 10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                modifier = Modifier.weight(1f),
+            ) {
+                Icon(
+                    imageVector = Icons.Filled.Science,
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.tertiary,
+                )
+                Column {
+                    Text(
+                        text = stringResource(R.string.drawer_handle_title),
+                        style = MaterialTheme.typography.titleSmall,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                    val summaryOz = String.format(Locale.US, "%.2f", concentrateFlOz)
+                    Text(
+                        text = "$chemicalName · $summaryOz fl oz",
+                        style = MonoTabularStyle.copy(
+                            fontSize = MaterialTheme.typography.labelMedium.fontSize,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        ),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                    )
+                }
+            }
+            IconButton(
+                onClick = onToggleExpanded,
+                modifier = Modifier.testTag("tag_drawer_toggle_btn"),
+            ) {
+                Icon(
+                    imageVector = if (expanded) Icons.Filled.ExpandMore else Icons.Filled.ExpandLess,
+                    contentDescription = stringResource(R.string.drawer_expand_desc),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun DrawerExpandedBody(
+    draft: DoseDraftState,
+    calculation: TankMixCalculation,
+    onSelectPreset: (ChemicalPreset) -> Unit,
+    onSelectRig: (EquipmentRig) -> Unit,
+    onSelectRateMode: (DilutionRateMode) -> Unit,
+    onUpdateFields: (String?, String?, String?, String?, String?, String?, String?) -> Unit,
+    onLogTreatment: () -> Unit,
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(max = 430.dp)
+            .verticalScroll(rememberScrollState())
+            .padding(horizontal = 14.dp, vertical = 12.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+    ) {
+        DoseTelemetryOutputCard(
+            calculation = calculation,
+            rateMode = draft.rateMode,
+        )
+
+        DosePresetRow(
+            selectedPresetId = draft.presetId,
+            onSelectPreset = onSelectPreset,
+        )
+
+        DoseRigRow(
+            selectedRig = draft.rig,
+            onSelectRig = onSelectRig,
+        )
+
+        DoseRateModeRow(
+            selectedRateMode = draft.rateMode,
+            onSelectRateMode = onSelectRateMode,
+        )
+
+        DoseInputFields(
+            draft = draft,
+            onUpdateFields = onUpdateFields,
+        )
+
+        Button(
+            onClick = onLogTreatment,
+            modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 50.dp)
+                .testTag("tag_btn_log_treatment"),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = MaterialTheme.colorScheme.secondary,
+                contentColor = MaterialTheme.colorScheme.onSecondary,
+            ),
+        ) {
+            Text(
+                text = stringResource(R.string.cta_log_epa_treatment),
+                style = MaterialTheme.typography.labelLarge,
+            )
+        }
+    }
+}
+
+@Composable
+private fun DosePresetRow(
+    selectedPresetId: String,
+    onSelectPreset: (ChemicalPreset) -> Unit,
+) {
+    Text(
+        text = stringResource(R.string.preset_label),
+        style = MaterialTheme.typography.labelLarge,
+    )
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        ChemicalCatalog.presets.forEach { preset ->
+            FilterChip(
+                selected = selectedPresetId == preset.id,
+                onClick = { onSelectPreset(preset) },
+                label = { Text(text = preset.productName, maxLines = 1) },
+                modifier = Modifier
+                    .heightIn(min = 48.dp)
+                    .testTag("tag_preset_${preset.id}"),
+            )
+        }
+    }
+}
+
+@Composable
+private fun DoseRigRow(
+    selectedRig: EquipmentRig,
+    onSelectRig: (EquipmentRig) -> Unit,
+) {
+    Text(
+        text = stringResource(R.string.rig_label),
+        style = MaterialTheme.typography.labelLarge,
+    )
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        EquipmentRig.entries.forEach { rig ->
+            val labelRes = when (rig) {
+                EquipmentRig.BG_1GAL -> R.string.rig_bg_1gal
+                EquipmentRig.BACKPACK_4GAL -> R.string.rig_backpack_4gal
+                EquipmentRig.TRUCK_50GAL -> R.string.rig_truck_50gal
+                EquipmentRig.POWER_100GAL -> R.string.rig_power_100gal
+                EquipmentRig.TRENCH_LINEAR -> R.string.rig_trench_linear
+            }
+            FilterChip(
+                selected = selectedRig == rig,
+                onClick = { onSelectRig(rig) },
+                label = { Text(stringResource(labelRes), maxLines = 1) },
+                modifier = Modifier
+                    .heightIn(min = 48.dp)
+                    .testTag("tag_rig_${rig.id}"),
+            )
+        }
+    }
+}
+
+@Composable
+private fun DoseRateModeRow(
+    selectedRateMode: DilutionRateMode,
+    onSelectRateMode: (DilutionRateMode) -> Unit,
+) {
+    Text(
+        text = stringResource(R.string.rate_mode_label),
+        style = MaterialTheme.typography.labelLarge,
+    )
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        DilutionRateMode.entries.forEach { mode ->
+            val modeRes = when (mode) {
+                DilutionRateMode.FL_OZ_PER_1000_SQ_FT -> R.string.rate_mode_fl_oz_1000
+                DilutionRateMode.FL_OZ_PER_GAL -> R.string.rate_mode_fl_oz_gal
+                DilutionRateMode.PERCENT_FINISHED_SPRAY -> R.string.rate_mode_pct_spray
+                DilutionRateMode.LINEAR_FT_TRENCH -> R.string.rate_mode_trench
+            }
+            FilterChip(
+                selected = selectedRateMode == mode,
+                onClick = { onSelectRateMode(mode) },
+                label = { Text(stringResource(modeRes), maxLines = 1) },
+                modifier = Modifier
+                    .heightIn(min = 48.dp)
+                    .testTag("tag_rate_mode_${mode.name}"),
+            )
+        }
+    }
+}
+
+@Composable
+private fun DoseInputFields(
+    draft: DoseDraftState,
+    onUpdateFields: (String?, String?, String?, String?, String?, String?, String?) -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        OutlinedTextField(
+            value = draft.tankGallonsText,
+            onValueChange = { onUpdateFields(it, null, null, null, null, null, null) },
+            label = { Text(stringResource(R.string.input_tank_gallons)) },
+            singleLine = true,
+            textStyle = MonoTabularStyle,
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+            modifier = Modifier
+                .weight(1f)
+                .testTag("tag_input_tank_gal"),
+        )
+        OutlinedTextField(
+            value = draft.rateValueText,
+            onValueChange = { onUpdateFields(null, it, null, null, null, null, null) },
+            label = { Text(stringResource(R.string.input_rate_value)) },
+            singleLine = true,
+            textStyle = MonoTabularStyle,
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+            modifier = Modifier
+                .weight(1f)
+                .testTag("tag_input_rate"),
+        )
+    }
+
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        if (draft.rateMode == DilutionRateMode.LINEAR_FT_TRENCH) {
+            OutlinedTextField(
+                value = draft.linearFeetText,
+                onValueChange = { onUpdateFields(null, null, it, null, null, null, null) },
+                label = { Text(stringResource(R.string.input_linear_feet)) },
+                singleLine = true,
+                textStyle = MonoTabularStyle,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                modifier = Modifier
+                    .weight(1f)
+                    .testTag("tag_input_linear_ft"),
+            )
+        }
+        OutlinedTextField(
+            value = draft.activeIngredientPctText,
+            onValueChange = { onUpdateFields(null, null, null, it, null, null, null) },
+            label = { Text(stringResource(R.string.input_active_pct)) },
+            singleLine = true,
+            textStyle = MonoTabularStyle,
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+            modifier = Modifier
+                .weight(1f)
+                .testTag("tag_input_ai_pct"),
+        )
+    }
+
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        OutlinedTextField(
+            value = draft.epaRegNumber,
+            onValueChange = { onUpdateFields(null, null, null, null, it, null, null) },
+            label = { Text(stringResource(R.string.input_epa_reg)) },
+            singleLine = true,
+            textStyle = MonoTabularStyle,
+            modifier = Modifier
+                .weight(1f)
+                .testTag("tag_input_epa_reg"),
+        )
+        OutlinedTextField(
+            value = draft.lotBatchNumber,
+            onValueChange = { onUpdateFields(null, null, null, null, null, it, null) },
+            label = { Text(stringResource(R.string.input_lot_batch)) },
+            singleLine = true,
+            textStyle = MonoTabularStyle,
+            modifier = Modifier
+                .weight(1f)
+                .testTag("tag_input_lot_batch"),
+        )
+    }
+
+    OutlinedTextField(
+        value = draft.targetPest,
+        onValueChange = { onUpdateFields(null, null, null, null, null, null, it) },
+        label = { Text(stringResource(R.string.input_target_pest)) },
+        singleLine = true,
+        modifier = Modifier
+            .fillMaxWidth()
+            .testTag("tag_input_target_pest"),
+    )
 }
 
 @Composable

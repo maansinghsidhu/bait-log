@@ -23,6 +23,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -53,19 +54,11 @@ fun SettingsAndProSheet(
 ) {
     val context = LocalContext.current
     val activity = context as? Activity
-
-    var techName by rememberSaveable(uiState.preferences.techName) {
-        mutableStateOf(uiState.preferences.techName)
-    }
-    var licenseNum by rememberSaveable(uiState.preferences.licenseNumber) {
-        mutableStateOf(uiState.preferences.licenseNumber)
-    }
-    var companyName by rememberSaveable(uiState.preferences.companyName) {
-        mutableStateOf(uiState.preferences.companyName)
-    }
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
+        sheetState = sheetState,
     ) {
         Column(
             modifier = Modifier
@@ -87,246 +80,37 @@ fun SettingsAndProSheet(
                 )
                 TextButton(
                     onClick = onDismiss,
-                    modifier = Modifier.heightIn(min = 48.dp),
+                    modifier = Modifier
+                        .heightIn(min = 48.dp)
+                        .testTag("tag_btn_close_settings"),
                 ) {
                     Text(stringResource(R.string.close_cta))
                 }
             }
 
-            // 1. Applicator Credentials
-            Surface(
-                color = MaterialTheme.colorScheme.surfaceContainer,
-                shape = MaterialTheme.shapes.medium,
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-            ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(12.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Text(
-                        text = stringResource(R.string.tech_profile_section),
-                        style = MaterialTheme.typography.titleMedium,
-                    )
-                    OutlinedTextField(
-                        value = techName,
-                        onValueChange = { techName = it },
-                        label = { Text(stringResource(R.string.tech_name_label)) },
-                        singleLine = true,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .testTag("tag_input_tech_name"),
-                    )
-                    OutlinedTextField(
-                        value = licenseNum,
-                        onValueChange = { licenseNum = it },
-                        label = { Text(stringResource(R.string.tech_license_label)) },
-                        singleLine = true,
-                        textStyle = MonoTabularStyle,
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .testTag("tag_input_tech_license"),
-                    )
-                    OutlinedTextField(
-                        value = companyName,
-                        onValueChange = { companyName = it },
-                        label = { Text(stringResource(R.string.tech_company_label)) },
-                        singleLine = true,
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                    Button(
-                        onClick = { viewModel.saveTechProfile(techName, licenseNum, companyName) },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .heightIn(min = 48.dp)
-                            .testTag("tag_btn_save_profile"),
-                    ) {
-                        Text(stringResource(R.string.save_profile_cta))
-                    }
-                }
-            }
+            TechProfileCard(
+                initialName = uiState.preferences.techName,
+                initialLicense = uiState.preferences.licenseNumber,
+                initialCompany = uiState.preferences.companyName,
+                onSave = viewModel::saveTechProfile,
+            )
 
-            // 2. BaitLog Pro & Google Play Billing v8
-            Surface(
-                color = MaterialTheme.colorScheme.surfaceContainer,
-                shape = MaterialTheme.shapes.medium,
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-            ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(12.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Text(
-                            text = stringResource(R.string.pro_section_title),
-                            style = MaterialTheme.typography.titleMedium,
-                        )
-                        if (uiState.appTier == AppTier.PRO) {
-                            Surface(
-                                color = MaterialTheme.colorScheme.secondaryContainer,
-                                shape = MaterialTheme.shapes.small,
-                            ) {
-                                Text(
-                                    text = stringResource(R.string.pro_active_badge),
-                                    style = MaterialTheme.typography.labelSmall,
-                                    fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.onSecondaryContainer,
-                                    modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                                )
-                            }
-                        }
-                    }
+            ProBillingCard(
+                uiState = uiState,
+                onBuyProduct = { productId ->
+                    activity?.let { viewModel.billingRepository.launchPurchase(it, productId) }
+                },
+                onRestore = { viewModel.billingRepository.refreshPurchases() },
+                onTogglePreview = viewModel::toggleDebugProPreview,
+            )
 
-                    uiState.billingState.statusMessage?.let { status ->
-                        Text(
-                            text = status,
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.tertiary,
-                        )
-                    }
+            CloudSyncCard(
+                uiState = uiState,
+                onSignIn = { viewModel.signInWithGoogle(context) },
+                onSyncNow = viewModel::syncNow,
+                onSignOut = viewModel::signOut,
+            )
 
-                    uiState.billingState.offers.forEach { offer ->
-                        val titleText = when (offer.productId) {
-                            ProProductIds.MONTHLY -> stringResource(R.string.pro_plan_monthly)
-                            ProProductIds.YEARLY -> stringResource(R.string.pro_plan_yearly)
-                            else -> stringResource(R.string.pro_plan_lifetime)
-                        }
-                        val testTagName = when (offer.productId) {
-                            ProProductIds.MONTHLY -> "tag_btn_buy_monthly"
-                            ProProductIds.YEARLY -> "tag_btn_buy_yearly"
-                            else -> "tag_btn_buy_lifetime"
-                        }
-                        if (offer.isBestValue) {
-                            Button(
-                                onClick = {
-                                    activity?.let { viewModel.billingRepository.launchPurchase(it, offer.productId) }
-                                },
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .heightIn(min = 48.dp)
-                                    .testTag(testTagName),
-                            ) {
-                                Text(titleText)
-                            }
-                        } else {
-                            OutlinedButton(
-                                onClick = {
-                                    activity?.let { viewModel.billingRepository.launchPurchase(it, offer.productId) }
-                                },
-                                modifier = Modifier
-                                    .fillMaxWidth()
-                                    .heightIn(min = 48.dp)
-                                    .testTag(testTagName),
-                            ) {
-                                Text(titleText)
-                            }
-                        }
-                    }
-
-                    TextButton(
-                        onClick = { viewModel.billingRepository.refreshPurchases() },
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .heightIn(min = 48.dp)
-                            .testTag("tag_btn_restore_purchases"),
-                    ) {
-                        Text(stringResource(R.string.pro_restore_cta))
-                    }
-
-                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = stringResource(R.string.pro_preview_toggle),
-                                style = MaterialTheme.typography.titleSmall,
-                            )
-                            Text(
-                                text = stringResource(R.string.pro_preview_hint),
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                        Switch(
-                            checked = uiState.preferences.debugProPreview,
-                            onCheckedChange = viewModel::toggleDebugProPreview,
-                            modifier = Modifier.testTag("tag_switch_pro_preview"),
-                        )
-                    }
-                }
-            }
-
-            // 3. Optional Multi-Device Cloud Sync (Tenant Auth + Named Firestore)
-            Surface(
-                color = MaterialTheme.colorScheme.surfaceContainer,
-                shape = MaterialTheme.shapes.medium,
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-            ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(12.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Text(
-                        text = stringResource(R.string.cloud_sync_section),
-                        style = MaterialTheme.typography.titleMedium,
-                    )
-                    Text(
-                        text = uiState.syncState.signedInEmail
-                            ?: uiState.syncState.statusMessage
-                            ?: stringResource(R.string.cloud_offline_status),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    if (uiState.syncState.uid == null) {
-                        OutlinedButton(
-                            onClick = { viewModel.signInWithGoogle(context) },
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .heightIn(min = 48.dp)
-                                .testTag("tag_btn_google_signin"),
-                        ) {
-                            Text(stringResource(R.string.cloud_sign_in_google))
-                        }
-                    } else {
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(8.dp),
-                        ) {
-                            Button(
-                                onClick = viewModel::syncNow,
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .heightIn(min = 48.dp),
-                            ) {
-                                Text(stringResource(R.string.cloud_sync_now))
-                            }
-                            OutlinedButton(
-                                onClick = viewModel::signOut,
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .heightIn(min = 48.dp),
-                            ) {
-                                Text(stringResource(R.string.cloud_sign_out))
-                            }
-                        }
-                    }
-                }
-            }
-
-            // 4. Theme & Privacy Policy
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.SpaceBetween,
@@ -355,6 +139,260 @@ fun SettingsAndProSheet(
                     .heightIn(min = 48.dp),
             ) {
                 Text(stringResource(R.string.privacy_policy_link))
+            }
+        }
+    }
+}
+
+@Composable
+private fun TechProfileCard(
+    initialName: String,
+    initialLicense: String,
+    initialCompany: String,
+    onSave: (String, String, String) -> Unit,
+) {
+    var techName by rememberSaveable(initialName) { mutableStateOf(initialName) }
+    var licenseNum by rememberSaveable(initialLicense) { mutableStateOf(initialLicense) }
+    var companyName by rememberSaveable(initialCompany) { mutableStateOf(initialCompany) }
+
+    Surface(
+        color = MaterialTheme.colorScheme.surfaceContainer,
+        shape = MaterialTheme.shapes.medium,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text(
+                text = stringResource(R.string.tech_profile_section),
+                style = MaterialTheme.typography.titleMedium,
+            )
+            OutlinedTextField(
+                value = techName,
+                onValueChange = { techName = it },
+                label = { Text(stringResource(R.string.tech_name_label)) },
+                singleLine = true,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("tag_input_tech_name"),
+            )
+            OutlinedTextField(
+                value = licenseNum,
+                onValueChange = { licenseNum = it },
+                label = { Text(stringResource(R.string.tech_license_label)) },
+                singleLine = true,
+                textStyle = MonoTabularStyle,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .testTag("tag_input_tech_license"),
+            )
+            OutlinedTextField(
+                value = companyName,
+                onValueChange = { companyName = it },
+                label = { Text(stringResource(R.string.tech_company_label)) },
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth(),
+            )
+            Button(
+                onClick = { onSave(techName, licenseNum, companyName) },
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 48.dp)
+                    .testTag("tag_btn_save_profile"),
+            ) {
+                Text(stringResource(R.string.save_profile_cta))
+            }
+        }
+    }
+}
+
+@Composable
+private fun ProBillingCard(
+    uiState: BaitLogUiState,
+    onBuyProduct: (String) -> Unit,
+    onRestore: () -> Unit,
+    onTogglePreview: (Boolean) -> Unit,
+) {
+    Surface(
+        color = MaterialTheme.colorScheme.surfaceContainer,
+        shape = MaterialTheme.shapes.medium,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    text = stringResource(R.string.pro_section_title),
+                    style = MaterialTheme.typography.titleMedium,
+                )
+                if (uiState.appTier == AppTier.PRO) {
+                    Surface(
+                        color = MaterialTheme.colorScheme.secondaryContainer,
+                        shape = MaterialTheme.shapes.small,
+                    ) {
+                        Text(
+                            text = stringResource(R.string.pro_active_badge),
+                            style = MaterialTheme.typography.labelSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSecondaryContainer,
+                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                        )
+                    }
+                }
+            }
+
+            uiState.billingState.statusMessage?.let { status ->
+                Text(
+                    text = status,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.tertiary,
+                )
+            }
+
+            uiState.billingState.offers.forEach { offer ->
+                val titleText = when (offer.productId) {
+                    ProProductIds.MONTHLY -> stringResource(R.string.pro_plan_monthly)
+                    ProProductIds.YEARLY -> stringResource(R.string.pro_plan_yearly)
+                    else -> stringResource(R.string.pro_plan_lifetime)
+                }
+                val testTagName = when (offer.productId) {
+                    ProProductIds.MONTHLY -> "tag_btn_buy_monthly"
+                    ProProductIds.YEARLY -> "tag_btn_buy_yearly"
+                    else -> "tag_btn_buy_lifetime"
+                }
+                if (offer.isBestValue) {
+                    Button(
+                        onClick = { onBuyProduct(offer.productId) },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 48.dp)
+                            .testTag(testTagName),
+                    ) {
+                        Text(titleText)
+                    }
+                } else {
+                    OutlinedButton(
+                        onClick = { onBuyProduct(offer.productId) },
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 48.dp)
+                            .testTag(testTagName),
+                    ) {
+                        Text(titleText)
+                    }
+                }
+            }
+
+            TextButton(
+                onClick = onRestore,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 48.dp)
+                    .testTag("tag_btn_restore_purchases"),
+            ) {
+                Text(stringResource(R.string.pro_restore_cta))
+            }
+
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        text = stringResource(R.string.pro_preview_toggle),
+                        style = MaterialTheme.typography.titleSmall,
+                    )
+                    Text(
+                        text = stringResource(R.string.pro_preview_hint),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                Switch(
+                    checked = uiState.preferences.debugProPreview,
+                    onCheckedChange = onTogglePreview,
+                    modifier = Modifier.testTag("tag_switch_pro_preview"),
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun CloudSyncCard(
+    uiState: BaitLogUiState,
+    onSignIn: () -> Unit,
+    onSyncNow: () -> Unit,
+    onSignOut: () -> Unit,
+) {
+    Surface(
+        color = MaterialTheme.colorScheme.surfaceContainer,
+        shape = MaterialTheme.shapes.medium,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            Text(
+                text = stringResource(R.string.cloud_sync_section),
+                style = MaterialTheme.typography.titleMedium,
+            )
+            Text(
+                text = uiState.syncState.signedInEmail
+                    ?: uiState.syncState.statusMessage
+                    ?: stringResource(R.string.cloud_offline_status),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            if (uiState.syncState.uid == null) {
+                OutlinedButton(
+                    onClick = onSignIn,
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .heightIn(min = 48.dp)
+                        .testTag("tag_btn_google_signin"),
+                ) {
+                    Text(stringResource(R.string.cloud_sign_in_google))
+                }
+            } else {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Button(
+                        onClick = onSyncNow,
+                        modifier = Modifier
+                            .weight(1f)
+                            .heightIn(min = 48.dp),
+                    ) {
+                        Text(stringResource(R.string.cloud_sync_now))
+                    }
+                    OutlinedButton(
+                        onClick = onSignOut,
+                        modifier = Modifier
+                            .weight(1f)
+                            .heightIn(min = 48.dp),
+                    ) {
+                        Text(stringResource(R.string.cloud_sign_out))
+                    }
+                }
             }
         }
     }

@@ -7,6 +7,7 @@ import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectTransformGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -111,38 +112,27 @@ fun SitePerimeterCanvas(
                 }
                 .pointerInput(stations, markers, editMode, scale, panOffset, canvasSize) {
                     detectTapGestures { tapOffset ->
-                        if (canvasSize.width <= 0 || canvasSize.height <= 0) return@detectTapGestures
-                        val worldX = (tapOffset.x - panOffset.x) / scale
-                        val worldY = (tapOffset.y - panOffset.y) / scale
-                        val normX = worldX / canvasSize.width.toFloat()
-                        val normY = worldY / canvasSize.height.toFloat()
-
-                        val hitStation = stations.minByOrNull { st ->
-                            hypot(st.normX * canvasSize.width - worldX, st.normY * canvasSize.height - worldY)
-                        }?.takeIf { st ->
-                            hypot(st.normX * canvasSize.width - worldX, st.normY * canvasSize.height - worldY) < 42f / scale
-                        }
-
-                        if (hitStation != null && editMode != CanvasEditMode.DRAW_WALL) {
-                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                            onStationTap(hitStation)
-                            return@detectTapGestures
-                        }
-
-                        val hitMarker = markers.minByOrNull { mk ->
-                            hypot(mk.normX * canvasSize.width - worldX, mk.normY * canvasSize.height - worldY)
-                        }?.takeIf { mk ->
-                            hypot(mk.normX * canvasSize.width - worldX, mk.normY * canvasSize.height - worldY) < 38f / scale
-                        }
-
-                        if (hitMarker != null && editMode != CanvasEditMode.DRAW_WALL) {
-                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                            onMarkerTap(hitMarker)
-                            return@detectTapGestures
-                        }
-
-                        haptic.performHapticFeedback(HapticFeedbackType.LongPress)
-                        onCanvasTap(normX, normY)
+                        handleCanvasTapGesture(
+                            tapOffset = tapOffset,
+                            canvasSize = canvasSize,
+                            panOffset = panOffset,
+                            scale = scale,
+                            editMode = editMode,
+                            stations = stations,
+                            markers = markers,
+                            onStationHit = { st ->
+                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                onStationTap(st)
+                            },
+                            onMarkerHit = { mk ->
+                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                onMarkerTap(mk)
+                            },
+                            onEmptyHit = { nx, ny ->
+                                haptic.performHapticFeedback(HapticFeedbackType.LongPress)
+                                onCanvasTap(nx, ny)
+                            },
+                        )
                     }
                 },
         ) {
@@ -180,57 +170,109 @@ fun SitePerimeterCanvas(
             }
         }
 
-        // Corner scale readout & mode guidance chip
-        Surface(
-            modifier = Modifier
-                .align(Alignment.TopStart)
-                .padding(8.dp),
-            color = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.92f),
-            shape = MaterialTheme.shapes.small,
-            tonalElevation = 1.dp,
+        CanvasOverlayBadges(
+            scale = scale,
+            editMode = editMode,
+            hasStations = stations.isNotEmpty(),
+        )
+    }
+}
+
+private fun handleCanvasTapGesture(
+    tapOffset: Offset,
+    canvasSize: IntSize,
+    panOffset: Offset,
+    scale: Float,
+    editMode: CanvasEditMode,
+    stations: List<BaitStationEntity>,
+    markers: List<ExclusionMarkerEntity>,
+    onStationHit: (BaitStationEntity) -> Unit,
+    onMarkerHit: (ExclusionMarkerEntity) -> Unit,
+    onEmptyHit: (Float, Float) -> Unit,
+) {
+    if (canvasSize.width <= 0 || canvasSize.height <= 0) return
+    val worldX = (tapOffset.x - panOffset.x) / scale
+    val worldY = (tapOffset.y - panOffset.y) / scale
+    val normX = worldX / canvasSize.width.toFloat()
+    val normY = worldY / canvasSize.height.toFloat()
+
+    val hitStation = stations.minByOrNull { st ->
+        hypot(st.normX * canvasSize.width - worldX, st.normY * canvasSize.height - worldY)
+    }?.takeIf { st ->
+        hypot(st.normX * canvasSize.width - worldX, st.normY * canvasSize.height - worldY) < 42f / scale
+    }
+    if (hitStation != null && editMode != CanvasEditMode.DRAW_WALL) {
+        onStationHit(hitStation)
+        return
+    }
+
+    val hitMarker = markers.minByOrNull { mk ->
+        hypot(mk.normX * canvasSize.width - worldX, mk.normY * canvasSize.height - worldY)
+    }?.takeIf { mk ->
+        hypot(mk.normX * canvasSize.width - worldX, mk.normY * canvasSize.height - worldY) < 38f / scale
+    }
+    if (hitMarker != null && editMode != CanvasEditMode.DRAW_WALL) {
+        onMarkerHit(hitMarker)
+        return
+    }
+
+    onEmptyHit(normX, normY)
+}
+
+@Composable
+private fun BoxScope.CanvasOverlayBadges(
+    scale: Float,
+    editMode: CanvasEditMode,
+    hasStations: Boolean,
+) {
+    Surface(
+        modifier = Modifier
+            .align(Alignment.TopStart)
+            .padding(8.dp),
+        color = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.92f),
+        shape = MaterialTheme.shapes.small,
+        tonalElevation = 1.dp,
+    ) {
+        Row(
+            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically,
         ) {
-            Row(
-                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
+            Text(
+                text = "${(scale * 100).toInt()}%",
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurface,
+            )
+            if (editMode == CanvasEditMode.DRAW_WALL) {
                 Text(
-                    text = "${(scale * 100).toInt()}%",
-                    style = MaterialTheme.typography.labelMedium,
-                    color = MaterialTheme.colorScheme.onSurface,
+                    text = stringResource(R.string.canvas_clear_wall_hint),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.tertiary,
                 )
-                if (editMode == CanvasEditMode.DRAW_WALL) {
-                    Text(
-                        text = stringResource(R.string.canvas_clear_wall_hint),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.tertiary,
-                    )
-                } else if (stations.isEmpty()) {
-                    Text(
-                        text = stringResource(R.string.canvas_empty_hint),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
+            } else if (!hasStations) {
+                Text(
+                    text = stringResource(R.string.canvas_empty_hint),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
             }
         }
+    }
 
-        // Compact legend at top-right
-        Column(
-            modifier = Modifier
-                .align(Alignment.TopEnd)
-                .padding(8.dp)
-                .background(
-                    MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.92f),
-                    MaterialTheme.shapes.small,
-                )
-                .padding(horizontal = 8.dp, vertical = 4.dp),
-            verticalArrangement = Arrangement.spacedBy(2.dp),
-        ) {
-            LegendItem(color = BaitLogColors.BrandFieldGreen, label = stringResource(R.string.station_status_intact))
-            LegendItem(color = BaitLogColors.BrandAmber, label = stringResource(R.string.station_status_partial))
-            LegendItem(color = BaitLogColors.AlertCrimsonLight, label = stringResource(R.string.station_status_empty))
-        }
+    Column(
+        modifier = Modifier
+            .align(Alignment.TopEnd)
+            .padding(8.dp)
+            .background(
+                MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.92f),
+                MaterialTheme.shapes.small,
+            )
+            .padding(horizontal = 8.dp, vertical = 4.dp),
+        verticalArrangement = Arrangement.spacedBy(2.dp),
+    ) {
+        LegendItem(color = BaitLogColors.BrandFieldGreen, label = stringResource(R.string.station_status_intact))
+        LegendItem(color = BaitLogColors.BrandAmber, label = stringResource(R.string.station_status_partial))
+        LegendItem(color = BaitLogColors.AlertCrimsonLight, label = stringResource(R.string.station_status_empty))
     }
 }
 
@@ -280,7 +322,6 @@ private fun DrawScope.drawSwissBlueprintGrid(
         y += step
     }
 
-    // Outer lot perimeter dashed boundary
     val lotMarginX = size.width * 0.08f
     val lotMarginY = size.height * 0.08f
     drawRoundRect(
@@ -413,16 +454,10 @@ private fun DrawScope.drawBaitStationPin(
         )
     }
 
-    drawCircle(
-        color = colorSurface,
-        radius = radius,
-        center = center,
-    )
+    drawCircle(color = colorSurface, radius = radius, center = center)
 
     when (status) {
-        StationStatus.INTACT -> {
-            drawCircle(color = pinColor, radius = radius * 0.72f, center = center)
-        }
+        StationStatus.INTACT -> drawCircle(color = pinColor, radius = radius * 0.72f, center = center)
         StationStatus.PARTIAL_FEED -> {
             drawArc(
                 color = pinColor,
@@ -434,17 +469,15 @@ private fun DrawScope.drawBaitStationPin(
             )
             drawCircle(color = pinColor, radius = radius, center = center, style = Stroke(2.5.dp.toPx()))
         }
-        StationStatus.EMPTY -> {
-            drawCircle(
-                color = pinColor,
-                radius = radius,
-                center = center,
-                style = Stroke(
-                    width = 2.5.dp.toPx(),
-                    pathEffect = PathEffect.dashPathEffect(floatArrayOf(8f, 6f), 0f),
-                ),
-            )
-        }
+        StationStatus.EMPTY -> drawCircle(
+            color = pinColor,
+            radius = radius,
+            center = center,
+            style = Stroke(
+                width = 2.5.dp.toPx(),
+                pathEffect = PathEffect.dashPathEffect(floatArrayOf(8f, 6f), 0f),
+            ),
+        )
         StationStatus.DAMAGED -> {
             drawCircle(color = pinColor, radius = radius, center = center, style = Stroke(2.5.dp.toPx()))
             drawLine(

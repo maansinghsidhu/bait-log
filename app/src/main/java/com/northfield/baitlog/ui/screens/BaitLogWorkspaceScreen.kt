@@ -6,6 +6,7 @@ import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -126,131 +127,155 @@ fun BaitLogWorkspaceScreen(
             )
         },
     ) { innerPadding ->
-        Column(
+        WorkspaceBody(
+            innerPadding = innerPadding,
+            uiState = uiState,
+            viewModel = viewModel,
+            zoomResetTrigger = zoomResetTrigger,
+            onResetZoom = { zoomResetTrigger++ },
+        )
+    }
+}
+
+@Composable
+private fun WorkspaceBody(
+    innerPadding: PaddingValues,
+    uiState: BaitLogUiState,
+    viewModel: BaitLogViewModel,
+    zoomResetTrigger: Int,
+    onResetZoom: () -> Unit,
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(innerPadding),
+    ) {
+        CanvasModeToolbar(
+            currentMode = uiState.canvasMode,
+            onSelectMode = viewModel::setCanvasMode,
+            onDropPin = viewModel::dropStationQuickButton,
+            onResetZoom = onResetZoom,
+        )
+
+        SitePerimeterCanvas(
+            stations = uiState.stations,
+            markers = uiState.markers,
+            walls = uiState.walls,
+            selectedStationId = uiState.selectedStationId,
+            selectedMarkerId = uiState.selectedMarkerId,
+            pendingWallStart = uiState.pendingWallStart,
+            editMode = uiState.canvasMode,
+            zoomResetTrigger = zoomResetTrigger,
+            onCanvasTap = viewModel::onCanvasTapped,
+            onStationTap = { station ->
+                if (uiState.canvasMode == CanvasEditMode.CYCLE_STATUS) {
+                    viewModel.cycleStationStatus(station)
+                } else {
+                    viewModel.selectStation(station.id)
+                }
+            },
+            onMarkerTap = { marker -> viewModel.selectMarker(marker.id) },
             modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding),
-        ) {
-            // Canvas Mode Toolbar
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .horizontalScroll(rememberScrollState())
-                    .padding(horizontal = 10.dp, vertical = 6.dp),
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                CanvasModeChip(
-                    selected = uiState.canvasMode == CanvasEditMode.PIN_BAIT,
-                    label = stringResource(R.string.canvas_mode_pin),
-                    tag = "tag_mode_pin",
-                    onClick = { viewModel.setCanvasMode(CanvasEditMode.PIN_BAIT) },
-                )
-                CanvasModeChip(
-                    selected = uiState.canvasMode == CanvasEditMode.CYCLE_STATUS,
-                    label = stringResource(R.string.canvas_mode_cycle),
-                    tag = "tag_mode_cycle",
-                    onClick = { viewModel.setCanvasMode(CanvasEditMode.CYCLE_STATUS) },
-                )
-                CanvasModeChip(
-                    selected = uiState.canvasMode == CanvasEditMode.MARK_ENTRY,
-                    label = stringResource(R.string.canvas_mode_entry),
-                    tag = "tag_mode_entry",
-                    onClick = { viewModel.setCanvasMode(CanvasEditMode.MARK_ENTRY) },
-                )
-                CanvasModeChip(
-                    selected = uiState.canvasMode == CanvasEditMode.DRAW_WALL,
-                    label = stringResource(R.string.canvas_mode_wall),
-                    tag = "tag_mode_wall",
-                    onClick = { viewModel.setCanvasMode(CanvasEditMode.DRAW_WALL) },
-                )
-                OutlinedButton(
-                    onClick = { viewModel.dropStationQuickButton() },
-                    modifier = Modifier
-                        .heightIn(min = 48.dp)
-                        .testTag("tag_btn_drop_pin"),
-                ) {
-                    Icon(
-                        imageVector = Icons.Filled.AddLocationAlt,
-                        contentDescription = null,
-                        modifier = Modifier.size(16.dp),
-                    )
-                    Spacer(modifier = Modifier.width(4.dp))
-                    Text(
-                        text = stringResource(R.string.canvas_drop_station_btn),
-                        maxLines = 1,
-                    )
-                }
-                IconButton(
-                    onClick = { zoomResetTrigger++ },
-                    modifier = Modifier
-                        .size(48.dp)
-                        .testTag("tag_btn_reset_zoom"),
-                ) {
-                    Icon(
-                        imageVector = Icons.Filled.CenterFocusStrong,
-                        contentDescription = stringResource(R.string.canvas_reset_zoom),
-                    )
-                }
-            }
+                .fillMaxWidth()
+                .weight(1f)
+                .padding(horizontal = 10.dp),
+        )
 
-            // Primary Spatial Pan/Zoom Site Perimeter Canvas
-            SitePerimeterCanvas(
-                stations = uiState.stations,
-                markers = uiState.markers,
-                walls = uiState.walls,
-                selectedStationId = uiState.selectedStationId,
-                selectedMarkerId = uiState.selectedMarkerId,
-                pendingWallStart = uiState.pendingWallStart,
-                editMode = uiState.canvasMode,
-                zoomResetTrigger = zoomResetTrigger,
-                onCanvasTap = viewModel::onCanvasTapped,
-                onStationTap = { station ->
-                    if (uiState.canvasMode == CanvasEditMode.CYCLE_STATUS) {
-                        viewModel.cycleStationStatus(station)
-                    } else {
-                        viewModel.selectStation(station.id)
-                    }
-                },
-                onMarkerTap = { marker ->
-                    viewModel.selectMarker(marker.id)
-                },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .weight(1f)
-                    .padding(horizontal = 10.dp),
+        val selectedStation = uiState.stations.firstOrNull { it.id == uiState.selectedStationId }
+        val selectedMarker = uiState.markers.firstOrNull { it.id == uiState.selectedMarkerId }
+
+        if (selectedStation != null) {
+            SelectedStationBar(
+                station = selectedStation,
+                onCycleStatus = { viewModel.cycleStationStatus(selectedStation) },
+                onUpdateNotes = { notes -> viewModel.updateStationNotes(selectedStation, notes) },
+                onDelete = { viewModel.deleteStation(selectedStation.id) },
             )
+        } else if (selectedMarker != null) {
+            SelectedMarkerBar(
+                marker = selectedMarker,
+                onCycleType = { viewModel.cycleMarkerType(selectedMarker) },
+                onToggleRepaired = { viewModel.toggleMarkerRepaired(selectedMarker) },
+                onDelete = { viewModel.deleteMarker(selectedMarker.id) },
+            )
+        }
 
-            // Station Quick-Strip & Selected Station/Marker Inspector
-            val selectedStation = uiState.stations.firstOrNull { it.id == uiState.selectedStationId }
-            val selectedMarker = uiState.markers.firstOrNull { it.id == uiState.selectedMarkerId }
+        StationQuickPillStrip(
+            stations = uiState.stations,
+            selectedStationId = uiState.selectedStationId,
+            onSelectOrCycle = { station ->
+                if (uiState.selectedStationId == station.id) {
+                    viewModel.cycleStationStatus(station)
+                } else {
+                    viewModel.selectStation(station.id)
+                }
+            },
+        )
+    }
+}
 
-            if (selectedStation != null) {
-                SelectedStationBar(
-                    station = selectedStation,
-                    onCycleStatus = { viewModel.cycleStationStatus(selectedStation) },
-                    onUpdateNotes = { notes -> viewModel.updateStationNotes(selectedStation, notes) },
-                    onDelete = { viewModel.deleteStation(selectedStation.id) },
-                )
-            } else if (selectedMarker != null) {
-                SelectedMarkerBar(
-                    marker = selectedMarker,
-                    onCycleType = { viewModel.cycleMarkerType(selectedMarker) },
-                    onToggleRepaired = { viewModel.toggleMarkerRepaired(selectedMarker) },
-                    onDelete = { viewModel.deleteMarker(selectedMarker.id) },
-                )
-            }
-
-            StationQuickPillStrip(
-                stations = uiState.stations,
-                selectedStationId = uiState.selectedStationId,
-                onSelectOrCycle = { station ->
-                    if (uiState.selectedStationId == station.id) {
-                        viewModel.cycleStationStatus(station)
-                    } else {
-                        viewModel.selectStation(station.id)
-                    }
-                },
+@Composable
+private fun CanvasModeToolbar(
+    currentMode: CanvasEditMode,
+    onSelectMode: (CanvasEditMode) -> Unit,
+    onDropPin: () -> Unit,
+    onResetZoom: () -> Unit,
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .horizontalScroll(rememberScrollState())
+            .padding(horizontal = 10.dp, vertical = 6.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        CanvasModeChip(
+            selected = currentMode == CanvasEditMode.PIN_BAIT,
+            label = stringResource(R.string.canvas_mode_pin),
+            tag = "tag_mode_pin",
+            onClick = { onSelectMode(CanvasEditMode.PIN_BAIT) },
+        )
+        CanvasModeChip(
+            selected = currentMode == CanvasEditMode.CYCLE_STATUS,
+            label = stringResource(R.string.canvas_mode_cycle),
+            tag = "tag_mode_cycle",
+            onClick = { onSelectMode(CanvasEditMode.CYCLE_STATUS) },
+        )
+        CanvasModeChip(
+            selected = currentMode == CanvasEditMode.MARK_ENTRY,
+            label = stringResource(R.string.canvas_mode_entry),
+            tag = "tag_mode_entry",
+            onClick = { onSelectMode(CanvasEditMode.MARK_ENTRY) },
+        )
+        CanvasModeChip(
+            selected = currentMode == CanvasEditMode.DRAW_WALL,
+            label = stringResource(R.string.canvas_mode_wall),
+            tag = "tag_mode_wall",
+            onClick = { onSelectMode(CanvasEditMode.DRAW_WALL) },
+        )
+        OutlinedButton(
+            onClick = onDropPin,
+            modifier = Modifier
+                .heightIn(min = 48.dp)
+                .testTag("tag_btn_drop_pin"),
+        ) {
+            Icon(
+                imageVector = Icons.Filled.AddLocationAlt,
+                contentDescription = null,
+                modifier = Modifier.size(16.dp),
+            )
+            Spacer(modifier = Modifier.width(4.dp))
+            Text(text = stringResource(R.string.canvas_drop_station_btn), maxLines = 1)
+        }
+        IconButton(
+            onClick = onResetZoom,
+            modifier = Modifier
+                .size(48.dp)
+                .testTag("tag_btn_reset_zoom"),
+        ) {
+            Icon(
+                imageVector = Icons.Filled.CenterFocusStrong,
+                contentDescription = stringResource(R.string.canvas_reset_zoom),
             )
         }
     }

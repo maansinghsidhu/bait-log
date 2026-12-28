@@ -1,5 +1,6 @@
 package com.northfield.baitlog.ui.screens
 
+import android.content.Context
 import android.content.Intent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -28,6 +29,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
@@ -66,6 +68,7 @@ fun ComplianceLogbookSheet(
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val proLockedMsg = stringResource(R.string.export_pro_locked_msg)
 
     val importLauncher = rememberLauncherForActivityResult(
@@ -83,6 +86,7 @@ fun ComplianceLogbookSheet(
 
     ModalBottomSheet(
         onDismissRequest = onDismiss,
+        sheetState = sheetState,
     ) {
         Column(
             modifier = Modifier
@@ -92,164 +96,65 @@ fun ComplianceLogbookSheet(
                 .padding(horizontal = 16.dp, vertical = 8.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = stringResource(R.string.logbook_title),
-                    style = MaterialTheme.typography.titleLarge,
-                )
-                TextButton(
-                    onClick = onDismiss,
-                    modifier = Modifier.heightIn(min = 48.dp),
-                ) {
-                    Text(stringResource(R.string.close_cta))
-                }
-            }
+            LogbookHeaderRow(onDismiss = onDismiss)
 
-            // Export Actions Row
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .horizontalScroll(rememberScrollState()),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                Button(
-                    onClick = {
-                        val csv = viewModel.buildLogsCsvText()
+            LogbookExportActionsRow(
+                onShareCsv = {
+                    shareTextOrFile(
+                        context = context,
+                        subject = "BaitLog EPA Compliance CSV",
+                        body = viewModel.buildLogsCsvText(),
+                        fileName = "baitlog_epa_logs.csv",
+                        mimeType = "text/csv",
+                    )
+                },
+                onShareMap = {
+                    val sendIntent = Intent(Intent.ACTION_SEND).apply {
+                        type = "text/plain"
+                        putExtra(Intent.EXTRA_SUBJECT, "BaitLog Site Activity Map")
+                        putExtra(Intent.EXTRA_TEXT, viewModel.buildSiteMapShareText())
+                    }
+                    context.startActivity(Intent.createChooser(sendIntent, null))
+                },
+                onExportPdf = {
+                    if (uiState.appTier != AppTier.PRO) {
+                        viewModel.showMessage(proLockedMsg)
+                        onOpenSettingsForPro()
+                    } else {
+                        scope.launch {
+                            val pdfFile = withContext(Dispatchers.IO) {
+                                CompliancePdfExporter.generateCompliancePdf(
+                                    context = context,
+                                    input = viewModel.buildPdfInput(),
+                                )
+                            }
+                            sharePdfFile(context, pdfFile)
+                        }
+                    }
+                },
+                onBackupJson = {
+                    scope.launch {
+                        val jsonText = viewModel.exportBackupJsonString()
                         shareTextOrFile(
                             context = context,
-                            subject = "BaitLog EPA Compliance CSV",
-                            body = csv,
-                            fileName = "baitlog_epa_logs.csv",
-                            mimeType = "text/csv",
+                            subject = "BaitLog Backup JSON",
+                            body = jsonText,
+                            fileName = "baitlog_backup.json",
+                            mimeType = "application/json",
                         )
-                    },
-                    modifier = Modifier
-                        .heightIn(min = 48.dp)
-                        .testTag("tag_btn_share_csv"),
-                ) {
-                    Text(stringResource(R.string.logbook_share_csv))
-                }
-                OutlinedButton(
-                    onClick = {
-                        val mapText = viewModel.buildSiteMapShareText()
-                        val sendIntent = Intent(Intent.ACTION_SEND).apply {
-                            type = "text/plain"
-                            putExtra(Intent.EXTRA_SUBJECT, "BaitLog Site Activity Map")
-                            putExtra(Intent.EXTRA_TEXT, mapText)
-                        }
-                        context.startActivity(Intent.createChooser(sendIntent, null))
-                    },
-                    modifier = Modifier
-                        .heightIn(min = 48.dp)
-                        .testTag("tag_btn_share_map"),
-                ) {
-                    Text(stringResource(R.string.logbook_share_map))
-                }
-                OutlinedButton(
-                    onClick = {
-                        if (uiState.appTier != AppTier.PRO) {
-                            viewModel.showMessage(proLockedMsg)
-                            onOpenSettingsForPro()
-                        } else {
-                            scope.launch {
-                                val pdfFile = withContext(Dispatchers.IO) {
-                                    CompliancePdfExporter.generateCompliancePdf(
-                                        context = context,
-                                        input = viewModel.buildPdfInput(),
-                                    )
-                                }
-                                val uri = FileProvider.getUriForFile(
-                                    context,
-                                    "${context.packageName}.fileprovider",
-                                    pdfFile,
-                                )
-                                val sendIntent = Intent(Intent.ACTION_SEND).apply {
-                                    type = "application/pdf"
-                                    putExtra(Intent.EXTRA_STREAM, uri)
-                                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                                }
-                                context.startActivity(Intent.createChooser(sendIntent, null))
-                            }
-                        }
-                    },
-                    modifier = Modifier
-                        .heightIn(min = 48.dp)
-                        .testTag("tag_btn_export_pdf"),
-                ) {
-                    Text(stringResource(R.string.logbook_export_pdf))
-                }
-                OutlinedButton(
-                    onClick = {
-                        scope.launch {
-                            val jsonText = viewModel.exportBackupJsonString()
-                            shareTextOrFile(
-                                context = context,
-                                subject = "BaitLog Backup JSON",
-                                body = jsonText,
-                                fileName = "baitlog_backup.json",
-                                mimeType = "application/json",
-                            )
-                        }
-                    },
-                    modifier = Modifier
-                        .heightIn(min = 48.dp)
-                        .testTag("tag_btn_backup_json"),
-                ) {
-                    Text(stringResource(R.string.logbook_backup_json))
-                }
-                OutlinedButton(
-                    onClick = { importLauncher.launch(arrayOf("application/json", "text/*")) },
-                    modifier = Modifier
-                        .heightIn(min = 48.dp)
-                        .testTag("tag_btn_restore_json"),
-                ) {
-                    Text(stringResource(R.string.logbook_restore_json))
-                }
-            }
+                    }
+                },
+                onRestoreJson = { importLauncher.launch(arrayOf("application/json", "text/*")) },
+            )
 
             LazyColumn(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .heightIn(max = 420.dp),
+                    .heightIn(max = 460.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
-                // Commercial Bait-Consumption Heatmap Card
-                item {
-                    BaitHeatmapCard(uiState = uiState)
-                }
-
-                // Chemical Inventory Depletion Alerts Card
-                item {
-                    InventoryAlertsCard(uiState = uiState)
-                }
-
                 if (uiState.sprayLogs.isEmpty()) {
-                    item {
-                        Surface(
-                            color = MaterialTheme.colorScheme.surfaceContainer,
-                            shape = MaterialTheme.shapes.medium,
-                            modifier = Modifier.fillMaxWidth(),
-                        ) {
-                            Column(
-                                modifier = Modifier.padding(16.dp),
-                                verticalArrangement = Arrangement.spacedBy(4.dp),
-                            ) {
-                                Text(
-                                    text = stringResource(R.string.logbook_empty_title),
-                                    style = MaterialTheme.typography.titleMedium,
-                                )
-                                Text(
-                                    text = stringResource(R.string.logbook_empty_body),
-                                    style = MaterialTheme.typography.bodyMedium,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                            }
-                        }
-                    }
+                    item { EmptySprayLogsCard() }
                 } else {
                     itemsIndexed(uiState.sprayLogs, key = { _, item -> item.id }) { idx, log ->
                         SprayLogCard(
@@ -258,7 +163,111 @@ fun ComplianceLogbookSheet(
                         )
                     }
                 }
+
+                item { BaitHeatmapCard(uiState = uiState) }
+                item { InventoryAlertsCard(uiState = uiState) }
             }
+        }
+    }
+}
+
+@Composable
+private fun LogbookHeaderRow(onDismiss: () -> Unit) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = stringResource(R.string.logbook_title),
+            style = MaterialTheme.typography.titleLarge,
+        )
+        TextButton(
+            onClick = onDismiss,
+            modifier = Modifier.heightIn(min = 48.dp),
+        ) {
+            Text(stringResource(R.string.close_cta))
+        }
+    }
+}
+
+@Composable
+private fun LogbookExportActionsRow(
+    onShareCsv: () -> Unit,
+    onShareMap: () -> Unit,
+    onExportPdf: () -> Unit,
+    onBackupJson: () -> Unit,
+    onRestoreJson: () -> Unit,
+) {
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .horizontalScroll(rememberScrollState()),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Button(
+            onClick = onShareCsv,
+            modifier = Modifier
+                .heightIn(min = 48.dp)
+                .testTag("tag_btn_share_csv"),
+        ) {
+            Text(stringResource(R.string.logbook_share_csv))
+        }
+        OutlinedButton(
+            onClick = onShareMap,
+            modifier = Modifier
+                .heightIn(min = 48.dp)
+                .testTag("tag_btn_share_map"),
+        ) {
+            Text(stringResource(R.string.logbook_share_map))
+        }
+        OutlinedButton(
+            onClick = onExportPdf,
+            modifier = Modifier
+                .heightIn(min = 48.dp)
+                .testTag("tag_btn_export_pdf"),
+        ) {
+            Text(stringResource(R.string.logbook_export_pdf))
+        }
+        OutlinedButton(
+            onClick = onBackupJson,
+            modifier = Modifier
+                .heightIn(min = 48.dp)
+                .testTag("tag_btn_backup_json"),
+        ) {
+            Text(stringResource(R.string.logbook_backup_json))
+        }
+        OutlinedButton(
+            onClick = onRestoreJson,
+            modifier = Modifier
+                .heightIn(min = 48.dp)
+                .testTag("tag_btn_restore_json"),
+        ) {
+            Text(stringResource(R.string.logbook_restore_json))
+        }
+    }
+}
+
+@Composable
+private fun EmptySprayLogsCard() {
+    Surface(
+        color = MaterialTheme.colorScheme.surfaceContainer,
+        shape = MaterialTheme.shapes.medium,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(
+            modifier = Modifier.padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            Text(
+                text = stringResource(R.string.logbook_empty_title),
+                style = MaterialTheme.typography.titleMedium,
+            )
+            Text(
+                text = stringResource(R.string.logbook_empty_body),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
     }
 }
@@ -330,8 +339,10 @@ private fun BaitHeatmapCard(uiState: BaitLogUiState) {
                     )
                 }
             }
+            val summary = "Intact ${stats.intactCount} · Partial ${stats.partialCount} · " +
+                "Empty ${stats.emptyCount} · Damaged ${stats.damagedCount}"
             Text(
-                text = "Intact ${stats.intactCount} · Partial ${stats.partialCount} · Empty ${stats.emptyCount} · Damaged ${stats.damagedCount}",
+                text = summary,
                 style = MonoTabularStyle.copy(
                     fontSize = MaterialTheme.typography.labelSmall.fontSize,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -449,8 +460,21 @@ private fun SprayLogCard(
     }
 }
 
+private fun sharePdfFile(
+    context: Context,
+    pdfFile: File,
+) {
+    val uri = FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", pdfFile)
+    val sendIntent = Intent(Intent.ACTION_SEND).apply {
+        type = "application/pdf"
+        putExtra(Intent.EXTRA_STREAM, uri)
+        addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+    }
+    context.startActivity(Intent.createChooser(sendIntent, null))
+}
+
 private fun shareTextOrFile(
-    context: android.content.Context,
+    context: Context,
     subject: String,
     body: String,
     fileName: String,

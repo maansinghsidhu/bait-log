@@ -64,7 +64,10 @@ class FirebaseAiLabelRepository(
                     },
                 )
             } else {
-                append("Extract EPA label registration #, active ingredient %, min/max dilution fl oz/gal, or identify pest droppings/damage into treatment notes.")
+                append(
+                    "Extract EPA label registration #, active ingredient %, min/max dilution fl oz/gal, " +
+                        "or identify pest droppings/damage into treatment notes.",
+                )
             }
         }
 
@@ -122,7 +125,8 @@ class FirebaseAiLabelRepository(
                 maxRateFlOzPerGal = 1.0,
                 targetPests = "Norway Rat / Perimeter Invaders",
                 applicationMethod = "Bait Station Service + 3ft Band",
-                treatmentNotes = "Evidence indicates active rodent/harborage traffic along perimeter foundation gap. Inspect S-02/S-03 stations and seal door sweep.",
+                treatmentNotes = "Evidence indicates active rodent/harborage traffic along perimeter " +
+                    "foundation gap. Inspect S-02/S-03 stations and seal door sweep.",
                 sourceMode = "OFFLINE_PREVIEW",
             )
         }

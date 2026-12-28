@@ -18,22 +18,17 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
@@ -43,9 +38,9 @@ import com.northfield.baitlog.data.ai.SampleScanMode
 import com.northfield.baitlog.data.billing.AppTier
 import com.northfield.baitlog.ui.BaitLogUiState
 import com.northfield.baitlog.ui.BaitLogViewModel
+import com.northfield.baitlog.ui.components.SwissSheetContainer
 import com.northfield.baitlog.ui.theme.MonoTabularStyle
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AiLabelScannerSheet(
     uiState: BaitLogUiState,
@@ -54,7 +49,6 @@ fun AiLabelScannerSheet(
     onDismiss: () -> Unit,
 ) {
     val context = LocalContext.current
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
     val cameraLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.TakePicturePreview(),
@@ -85,17 +79,15 @@ fun AiLabelScannerSheet(
         }
     }
 
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = sheetState,
+    SwissSheetContainer(
+        onDismiss = onDismiss,
+        modifier = Modifier.testTag("tag_sheet_ai_scanner"),
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .semantics { testTagsAsResourceId = true }
-                .testTag("tag_sheet_ai_scanner")
                 .verticalScroll(rememberScrollState())
-                .padding(horizontal = 16.dp, vertical = 10.dp),
+                .padding(horizontal = 16.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             Row(

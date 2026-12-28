@@ -21,15 +21,12 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.Button
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
@@ -37,8 +34,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.core.content.FileProvider
@@ -48,6 +43,7 @@ import com.northfield.baitlog.data.local.EpaSprayLogEntity
 import com.northfield.baitlog.domain.CompliancePdfExporter
 import com.northfield.baitlog.ui.BaitLogUiState
 import com.northfield.baitlog.ui.BaitLogViewModel
+import com.northfield.baitlog.ui.components.SwissSheetContainer
 import com.northfield.baitlog.ui.theme.BaitLogColors
 import com.northfield.baitlog.ui.theme.MonoTabularStyle
 import kotlinx.coroutines.Dispatchers
@@ -58,7 +54,6 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ComplianceLogbookSheet(
     uiState: BaitLogUiState,
@@ -68,7 +63,6 @@ fun ComplianceLogbookSheet(
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     val proLockedMsg = stringResource(R.string.export_pro_locked_msg)
 
     val importLauncher = rememberLauncherForActivityResult(
@@ -84,16 +78,14 @@ fun ComplianceLogbookSheet(
         }
     }
 
-    ModalBottomSheet(
-        onDismissRequest = onDismiss,
-        sheetState = sheetState,
+    SwissSheetContainer(
+        onDismiss = onDismiss,
+        modifier = Modifier.testTag("tag_sheet_logbook"),
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .semantics { testTagsAsResourceId = true }
-                .testTag("tag_sheet_logbook")
-                .padding(horizontal = 16.dp, vertical = 8.dp),
+                .padding(horizontal = 16.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             LogbookHeaderRow(onDismiss = onDismiss)

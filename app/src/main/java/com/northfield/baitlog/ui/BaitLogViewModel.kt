@@ -22,11 +22,7 @@ import com.northfield.baitlog.data.local.WallSegmentEntity
 import com.northfield.baitlog.data.sync.CloudSyncRepository
 import com.northfield.baitlog.data.sync.CloudSyncState
 import com.northfield.baitlog.domain.ApplicationMethod
-import com.northfield.baitlog.domain.BackupImportResult
-import com.northfield.baitlog.domain.BackupSiteRecord
-import com.northfield.baitlog.domain.BackupSprayLogRecord
-import com.northfield.baitlog.domain.BackupStationRecord
-import com.northfield.baitlog.domain.BaitLogBackupBundle
+import com.northfield.baitlog.domain.BaitLogBackupCoordinator
 import com.northfield.baitlog.domain.CanvasEditMode
 import com.northfield.baitlog.domain.ChemicalCatalog
 import com.northfield.baitlog.domain.ChemicalPreset
@@ -34,7 +30,6 @@ import com.northfield.baitlog.domain.DilutionRateMode
 import com.northfield.baitlog.domain.EntryPointType
 import com.northfield.baitlog.domain.EpaComplianceStatus
 import com.northfield.baitlog.domain.EquipmentRig
-import com.northfield.baitlog.domain.ExportSanitizer
 import com.northfield.baitlog.domain.PdfComplianceReportInput
 import com.northfield.baitlog.domain.PerimeterMapCalculator
 import com.northfield.baitlog.domain.SiteSummaryStats
@@ -127,6 +122,7 @@ class BaitLogViewModel(
     val billingRepository = PlayBillingRepository(application)
     private val aiRepository = FirebaseAiLabelRepository(application)
     private val syncRepository = CloudSyncRepository(application)
+    private val backupCoordinator = BaitLogBackupCoordinator(dao)
 
     private val canvasModeFlow = MutableStateFlow(CanvasEditMode.PIN_BAIT)
     private val selectedStationIdFlow = MutableStateFlow<String?>(null)
@@ -653,98 +649,19 @@ class BaitLogViewModel(
         }
     }
 
-    fun buildLogsCsvText(): String {
-        val records = uiState.value.sprayLogs.map { it.toBackupRecord() }
-        return ExportSanitizer.buildLogsCsv(records)
-    }
+    fun buildLogsCsvText(): String = backupCoordinator.buildLogsCsvText(uiState.value.sprayLogs)
 
-    fun buildSiteMapShareText(): String {
-        val snap = uiState.value
-        val site = snap.activeSite
-        return ExportSanitizer.buildSiteMapShareSummary(
-            siteName = site?.name ?: "Service Site",
-            siteAddress = site?.address.orEmpty(),
-            stations = snap.stations.map { it.toBackupRecord() },
-            entryCount = snap.markers.count { !it.repaired },
-            latestLog = snap.sprayLogs.firstOrNull { it.siteId == site?.id }?.toBackupRecord(),
-        )
-    }
+    fun buildSiteMapShareText(): String = backupCoordinator.buildSiteMapShareText(uiState.value)
 
-    suspend fun exportBackupJsonString(): String = withContext(Dispatchers.IO) {
-        val bundle = BaitLogBackupBundle(
-            exportedAtEpochMs = System.currentTimeMillis(),
-            sites = dao.getAllSites().map {
-                BackupSiteRecord(it.id, it.name, it.address, it.perimeterWidthFt, it.perimeterDepthFt)
-            },
-            stations = dao.getAllStations().map { it.toBackupRecord() },
-            sprayLogs = dao.getAllSprayLogs().map { it.toBackupRecord() },
-        )
-        ExportSanitizer.encodeBackupJson(bundle)
-    }
+    suspend fun exportBackupJsonString(): String = backupCoordinator.exportBackupJsonString()
 
     fun importBackupJsonBytes(bytes: ByteArray) {
-        viewModelScope.launch(Dispatchers.IO) {
-            when (val res = ExportSanitizer.parseBackupJson(bytes)) {
-                is BackupImportResult.Error -> {
-                    snackbarFlow.value = res.reason
-                }
-                is BackupImportResult.Success -> {
-                    val b = res.bundle
-                    val now = System.currentTimeMillis()
-                    dao.upsertSites(
-                        b.sites.map {
-                            SitePropertyEntity(it.id, it.name, it.address, it.perimeterWidthFt, it.perimeterDepthFt, now)
-                        },
-                    )
-                    dao.upsertStations(
-                        b.stations.map {
-                            BaitStationEntity(it.id, it.siteId, it.code, it.normX, it.normY, it.status, it.notes, now)
-                        },
-                    )
-                    dao.upsertSprayLogs(
-                        b.sprayLogs.map {
-                            EpaSprayLogEntity(
-                                id = it.id,
-                                siteId = it.siteId,
-                                siteName = it.siteName,
-                                chemicalName = it.chemicalName,
-                                epaRegNumber = it.epaRegNumber,
-                                activeIngredient = it.activeIngredient,
-                                activeIngredientPct = it.activeIngredientPct,
-                                lotBatchNumber = it.lotBatchNumber,
-                                targetPest = it.targetPest,
-                                applicationMethod = it.applicationMethod,
-                                rigName = it.rigName,
-                                tankGallons = it.tankGallons,
-                                concentrateFlOz = it.concentrateFlOz,
-                                concentrateMl = it.concentrateMl,
-                                finishedPctAi = it.finishedPctAi,
-                                coverageLabel = it.coverageLabel,
-                                compliantWithLabel = it.compliantWithLabel,
-                                loggedAtEpochMs = it.loggedAtEpochMs,
-                            )
-                        },
-                    )
-                    snackbarFlow.value = "Imported ${b.sites.size} site(s), ${b.stations.size} station(s)."
-                }
-            }
+        viewModelScope.launch {
+            snackbarFlow.value = backupCoordinator.importBackupJsonBytes(bytes)
         }
     }
 
-    fun buildPdfInput(): PdfComplianceReportInput {
-        val snap = uiState.value
-        val site = snap.activeSite
-        return PdfComplianceReportInput(
-            siteName = site?.name ?: "Service Account",
-            siteAddress = site?.address.orEmpty(),
-            techName = snap.preferences.techName,
-            techLicense = snap.preferences.licenseNumber,
-            companyName = snap.preferences.companyName,
-            stations = snap.stations.map { it.toBackupRecord() },
-            logs = snap.sprayLogs.map { it.toBackupRecord() },
-            openEntryPoints = snap.markers.count { !it.repaired },
-        )
-    }
+    fun buildPdfInput(): PdfComplianceReportInput = backupCoordinator.buildPdfInput(uiState.value)
 
     fun showMessage(msg: String) {
         snackbarFlow.value = msg
@@ -790,34 +707,3 @@ class BaitLogViewModel(
         val drawerExpanded: Boolean,
     )
 }
-
-private fun BaitStationEntity.toBackupRecord() = BackupStationRecord(
-    id = id,
-    siteId = siteId,
-    code = code,
-    normX = normX,
-    normY = normY,
-    status = status,
-    notes = notes,
-)
-
-private fun EpaSprayLogEntity.toBackupRecord() = BackupSprayLogRecord(
-    id = id,
-    siteId = siteId,
-    siteName = siteName,
-    chemicalName = chemicalName,
-    epaRegNumber = epaRegNumber,
-    activeIngredient = activeIngredient,
-    activeIngredientPct = activeIngredientPct,
-    lotBatchNumber = lotBatchNumber,
-    targetPest = targetPest,
-    applicationMethod = applicationMethod,
-    rigName = rigName,
-    tankGallons = tankGallons,
-    concentrateFlOz = concentrateFlOz,
-    concentrateMl = concentrateMl,
-    finishedPctAi = finishedPctAi,
-    coverageLabel = coverageLabel,
-    compliantWithLabel = compliantWithLabel,
-    loggedAtEpochMs = loggedAtEpochMs,
-)

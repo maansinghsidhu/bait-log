@@ -5,6 +5,7 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -28,7 +29,6 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
@@ -157,9 +157,12 @@ private fun DrawerHandleBar(
                     )
                 }
             }
-            IconButton(
-                onClick = onToggleExpanded,
-                modifier = Modifier.testTag("tag_drawer_toggle_btn"),
+            Box(
+                modifier = Modifier
+                    .heightIn(min = 48.dp)
+                    .width(48.dp)
+                    .testTag("tag_drawer_toggle_btn"),
+                contentAlignment = Alignment.Center,
             ) {
                 Icon(
                     imageVector = if (expanded) Icons.Filled.ExpandMore else Icons.Filled.ExpandLess,
@@ -470,7 +473,9 @@ private fun DoseTelemetryOutputCard(
                 Surface(
                     color = badgeBg,
                     shape = MaterialTheme.shapes.small,
-                    modifier = Modifier.testTag("tag_compliance_badge"),
+                    modifier = Modifier
+                        .weight(1f, fill = false)
+                        .testTag("tag_compliance_badge"),
                 ) {
                     Row(
                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
@@ -488,15 +493,19 @@ private fun DoseTelemetryOutputCard(
                             style = MaterialTheme.typography.labelSmall,
                             fontWeight = FontWeight.Bold,
                             color = badgeFg,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis,
                         )
                     }
                 }
+                Spacer(modifier = Modifier.width(8.dp))
                 Text(
                     text = "${String.format(Locale.US, "%.2f", calculation.effectiveFlOzPerGal)} fl oz/gal",
                     style = MonoTabularStyle.copy(
                         fontSize = MaterialTheme.typography.labelMedium.fontSize,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     ),
+                    maxLines = 1,
                 )
             }
 
@@ -565,6 +574,7 @@ private fun MetricCell(
                     color = MaterialTheme.colorScheme.onSurface,
                 ),
                 maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
             )
         }
         Text(
@@ -574,6 +584,7 @@ private fun MetricCell(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             ),
             maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
         )
     }
 }

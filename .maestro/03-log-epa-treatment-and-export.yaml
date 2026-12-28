@@ -1,0 +1,85 @@
+appId: com.northfield.baitlog
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: "tag_dose_drawer_handle"
+    timeout: 15000
+- tapOn:
+    id: "tag_dose_drawer_handle"
+- extendedWaitUntil:
+    visible:
+      id: "tag_preset_termiticide_trench"
+    timeout: 5000
+- tapOn:
+    id: "tag_preset_termiticide_trench"
+- swipe:
+    start: "50%,86%"
+    end: "50%,66%"
+    duration: 350
+- swipe:
+    start: "50%,86%"
+    end: "50%,66%"
+    duration: 350
+- swipe:
+    start: "50%,86%"
+    end: "50%,66%"
+    duration: 350
+- extendedWaitUntil:
+    visible:
+      id: "tag_btn_log_treatment"
+    timeout: 5000
+- tapOn:
+    id: "tag_btn_log_treatment"
+- tapOn:
+    id: "tag_dose_drawer_handle"
+- tapOn:
+    id: "tag_btn_logbook"
+- extendedWaitUntil:
+    visible:
+      id: "tag_sheet_logbook"
+    timeout: 5000
+- extendedWaitUntil:
+    visible:
+      id: "tag_log_item_0"
+    timeout: 5000
+- assertVisible:
+    id: "tag_btn_share_csv"
+- takeScreenshot: "03_compliance_logbook_free"
+- tapOn: "Close"
+- tapOn:
+    id: "tag_btn_settings"
+- extendedWaitUntil:
+    visible:
+      id: "tag_sheet_settings"
+    timeout: 5000
+- tapOn:
+    id: "tag_switch_pro_preview"
+- extendedWaitUntil:
+    visible:
+      id: "tag_pro_active_badge"
+    timeout: 5000
+- takeScreenshot: "03_settings_pro_unlocked"
+- tapOn:
+    id: "tag_btn_close_settings"
+- tapOn:
+    id: "tag_btn_ai_scan"
+- extendedWaitUntil:
+    visible:
+      id: "tag_sheet_ai_scanner"
+    timeout: 5000
+- tapOn:
+    id: "tag_btn_sample_label"
+- extendedWaitUntil:
+    visible:
+      id: "tag_btn_apply_ai"
+    timeout: 5000
+- scrollUntilVisible:
+    element:
+      id: "tag_btn_apply_ai"
+    direction: DOWN
+    timeout: 5000
+- assertVisible:
+    id: "tag_btn_apply_ai"
+- takeScreenshot: "03_ai_scanner_pro_extracted"

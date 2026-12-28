@@ -19,4 +19,5 @@ BaitLog requests `android.permission.CAMERA` only when you tap **Take Photo** in
 Optional BaitLog Pro subscriptions (`$5.99/mo`, `$39.99/yr`) and the lifetime unlock (`$69.99`) are processed exclusively by Google Play Billing. Northfield Software LTD never receives or stores your payment card details.
 
 ## 5. Data Deletion & Contact
-To request deletion of optional cloud-synced records or ask privacy questions, email **maanindersinghsidhu@gmail.com**.
+- **In-App Cloud & Account Deletion:** If you opted into optional Google Sign-In & Cloud Sync, open **Settings -> Optional Multi-Device Cloud Sync -> Delete Cloud Account & Data** to permanently delete your Firestore records (`users/{uid}/...` in database `bait-log`) and tenant authentication account directly from BaitLog. Local device data can be cleared anytime via Android System Settings or uninstalling the app.
+- **Web Request & Support:** Submit deletion requests online at https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#bait-log or email **maanindersinghsidhu@gmail.com**.

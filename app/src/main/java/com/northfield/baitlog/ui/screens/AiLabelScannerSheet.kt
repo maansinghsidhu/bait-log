@@ -1,9 +1,11 @@
 package com.northfield.baitlog.ui.screens
 
 import android.Manifest
+import android.content.Context
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
+import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
@@ -27,6 +29,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -35,6 +38,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import com.northfield.baitlog.R
@@ -44,6 +48,9 @@ import com.northfield.baitlog.data.billing.AppTier
 import com.northfield.baitlog.ui.BaitLogUiState
 import com.northfield.baitlog.ui.BaitLogViewModel
 import com.northfield.baitlog.ui.theme.MonoTabularStyle
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -54,6 +61,7 @@ fun AiLabelScannerSheet(
     onDismiss: () -> Unit,
 ) {
     val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
     val cameraLauncher = rememberLauncherForActivityResult(
@@ -69,6 +77,8 @@ fun AiLabelScannerSheet(
     ) { granted ->
         if (granted) {
             cameraLauncher.launch(null)
+        } else {
+            viewModel.showMessage("Camera permission denied. Use Choose Photo or Scan Sample instead.")
         }
     }
 
@@ -76,11 +86,15 @@ fun AiLabelScannerSheet(
         contract = ActivityResultContracts.PickVisualMedia(),
     ) { uri ->
         if (uri != null) {
-            val bmp = context.contentResolver.openInputStream(uri)?.use { stream ->
-                BitmapFactory.decodeStream(stream)
-            }
-            if (bmp != null) {
-                viewModel.analyzeWithAi(bmp, SampleScanMode.JUG_LABEL)
+            scope.launch {
+                val bmp = withContext(Dispatchers.IO) {
+                    decodeDownsampledBitmap(context, uri, maxDim = 1280)
+                }
+                if (bmp != null) {
+                    viewModel.analyzeWithAi(bmp, SampleScanMode.JUG_LABEL)
+                } else {
+                    viewModel.showMessage("Could not decode selected image.")
+                }
             }
         }
     }
@@ -106,6 +120,9 @@ fun AiLabelScannerSheet(
                 Text(
                     text = stringResource(R.string.ai_scanner_title),
                     style = MaterialTheme.typography.titleLarge,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                    modifier = Modifier.weight(1f),
                 )
                 TextButton(
                     onClick = onDismiss,
@@ -338,5 +355,25 @@ private fun AiResultCard(
                 Text(stringResource(R.string.ai_apply_to_drawer))
             }
         }
+    }
+}
+
+private fun decodeDownsampledBitmap(
+    context: Context,
+    uri: Uri,
+    maxDim: Int,
+): Bitmap? {
+    val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+    context.contentResolver.openInputStream(uri)?.use { stream ->
+        BitmapFactory.decodeStream(stream, null, bounds)
+    } ?: return null
+    val largest = maxOf(bounds.outWidth, bounds.outHeight).coerceAtLeast(1)
+    var sample = 1
+    while (largest / (sample * 2) >= maxDim) {
+        sample *= 2
+    }
+    val opts = BitmapFactory.Options().apply { inSampleSize = sample }
+    return context.contentResolver.openInputStream(uri)?.use { stream ->
+        BitmapFactory.decodeStream(stream, null, opts)
     }
 }

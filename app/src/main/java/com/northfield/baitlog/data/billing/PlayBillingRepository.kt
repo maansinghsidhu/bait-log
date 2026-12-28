@@ -174,9 +174,14 @@ class PlayBillingRepository(
             .setProductDetails(details)
         if (offer.isSubscription) {
             val offerToken = details.subscriptionOfferDetails?.firstOrNull()?.offerToken
-            if (offerToken != null) {
-                productParamsBuilder.setOfferToken(offerToken)
+            if (offerToken.isNullOrBlank()) {
+                _state.update {
+                    it.copy(statusMessage = "Subscription offer unavailable right now. Tap Restore Purchases.")
+                }
+                queryCatalog()
+                return
             }
+            productParamsBuilder.setOfferToken(offerToken)
         }
         val flowParams = BillingFlowParams.newBuilder()
             .setProductDetailsParamsList(listOf(productParamsBuilder.build()))
@@ -319,7 +324,16 @@ class PlayBillingRepository(
             val ackParams = AcknowledgePurchaseParams.newBuilder()
                 .setPurchaseToken(purchase.purchaseToken)
                 .build()
-            billingClient.acknowledgePurchase(ackParams) { }
+            billingClient.acknowledgePurchase(ackParams) { ackResult ->
+                if (ackResult.responseCode != BillingClient.BillingResponseCode.OK) {
+                    _state.update {
+                        it.copy(
+                            statusMessage = "Purchase acknowledgment delayed (${ackResult.responseCode}). " +
+                                "Tap Restore Purchases if Pro does not stay unlocked.",
+                        )
+                    }
+                }
+            }
         }
     }
 

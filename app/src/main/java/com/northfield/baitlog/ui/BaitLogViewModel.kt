@@ -3,7 +3,9 @@ package com.northfield.baitlog.ui
 import android.app.Application
 import android.graphics.Bitmap
 import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
+import com.northfield.baitlog.BuildConfig
 import com.northfield.baitlog.data.ai.EpaLabelExtractionResult
 import com.northfield.baitlog.data.ai.FirebaseAiLabelRepository
 import com.northfield.baitlog.data.ai.SampleScanMode
@@ -112,8 +114,9 @@ data class BaitLogUiState(
 )
 
 @OptIn(ExperimentalCoroutinesApi::class)
-class BaitLogViewModel(
+class BaitLogViewModel @JvmOverloads constructor(
     application: Application,
+    private val savedStateHandle: SavedStateHandle = SavedStateHandle(),
 ) : AndroidViewModel(application) {
 
     private val db = BaitLogDatabase.getInstance(application)
@@ -124,13 +127,17 @@ class BaitLogViewModel(
     private val syncRepository = CloudSyncRepository(application)
     private val backupCoordinator = BaitLogBackupCoordinator(dao)
 
-    private val canvasModeFlow = MutableStateFlow(CanvasEditMode.PIN_BAIT)
-    private val selectedStationIdFlow = MutableStateFlow<String?>(null)
-    private val selectedMarkerIdFlow = MutableStateFlow<String?>(null)
+    private val canvasModeFlow = MutableStateFlow(
+        savedStateHandle.get<String>(KEY_CANVAS_MODE)?.let {
+            runCatching { CanvasEditMode.valueOf(it) }.getOrNull()
+        } ?: CanvasEditMode.PIN_BAIT,
+    )
+    private val selectedStationIdFlow = MutableStateFlow(savedStateHandle.get<String>(KEY_SELECTED_STATION))
+    private val selectedMarkerIdFlow = MutableStateFlow(savedStateHandle.get<String>(KEY_SELECTED_MARKER))
     private val pendingWallStartFlow = MutableStateFlow<Pair<Float, Float>?>(null)
-    private val drawerExpandedFlow = MutableStateFlow(false)
+    private val drawerExpandedFlow = MutableStateFlow(savedStateHandle[KEY_DRAWER_EXPANDED] ?: false)
     private val debugProOverrideFlow = MutableStateFlow<Boolean?>(null)
-    private val doseDraftFlow = MutableStateFlow(DoseDraftState())
+    private val doseDraftFlow = MutableStateFlow(restoreDoseDraft())
     private val aiStateFlow = MutableStateFlow(AiScanUiState())
     private val snackbarFlow = MutableStateFlow<String?>(null)
 
@@ -205,7 +212,7 @@ class BaitLogViewModel(
         combine(aiStateFlow, snackbarFlow) { ai, msg -> ai to msg },
     ) { core, infra, ui, draft, aiAndMsg ->
         val (prefs, billing, sync) = infra
-        val isPro = billing.hasPlayProEntitlement || prefs.debugProPreview
+        val isPro = billing.hasPlayProEntitlement || (BuildConfig.DEBUG && prefs.debugProPreview)
         val stats = PerimeterMapCalculator.summarize(
             statuses = core.stations.map {
                 runCatching { StationStatus.valueOf(it.status) }.getOrDefault(StationStatus.INTACT)
@@ -256,17 +263,22 @@ class BaitLogViewModel(
 
     fun setCanvasMode(mode: CanvasEditMode) {
         canvasModeFlow.value = mode
+        savedStateHandle[KEY_CANVAS_MODE] = mode.name
         pendingWallStartFlow.value = null
     }
 
     fun selectStation(stationId: String?) {
         selectedStationIdFlow.value = stationId
+        savedStateHandle[KEY_SELECTED_STATION] = stationId
         selectedMarkerIdFlow.value = null
+        savedStateHandle[KEY_SELECTED_MARKER] = null
     }
 
     fun selectMarker(markerId: String?) {
         selectedMarkerIdFlow.value = markerId
+        savedStateHandle[KEY_SELECTED_MARKER] = markerId
         selectedStationIdFlow.value = null
+        savedStateHandle[KEY_SELECTED_STATION] = null
     }
 
     fun onCanvasTapped(
@@ -449,10 +461,11 @@ class BaitLogViewModel(
 
     fun setDoseDrawerExpanded(expanded: Boolean) {
         drawerExpandedFlow.value = expanded
+        savedStateHandle[KEY_DRAWER_EXPANDED] = expanded
     }
 
     fun applyPreset(preset: ChemicalPreset) {
-        doseDraftFlow.value = DoseDraftState(
+        val next = DoseDraftState(
             presetId = preset.id,
             chemicalName = preset.productName,
             epaRegNumber = preset.epaRegNumber,
@@ -469,12 +482,14 @@ class BaitLogViewModel(
             labelMinFlOzPerGal = preset.labelMinFlOzPerGal,
             labelMaxFlOzPerGal = preset.labelMaxFlOzPerGal,
         )
+        doseDraftFlow.value = next
+        persistDoseDraft(next)
     }
 
     fun applyShortcutPreset(presetId: String) {
         val preset = ChemicalCatalog.byIdOrDefault(presetId)
         applyPreset(preset)
-        drawerExpandedFlow.value = true
+        setDoseDrawerExpanded(true)
     }
 
     fun selectRig(rig: EquipmentRig) {
@@ -490,12 +505,12 @@ class BaitLogViewModel(
                 rig = rig,
                 rateMode = nextMode,
                 tankGallonsText = rig.defaultGallons.toString(),
-            )
+            ).also(::persistDoseDraft)
         }
     }
 
     fun selectRateMode(mode: DilutionRateMode) {
-        doseDraftFlow.update { it.copy(rateMode = mode) }
+        doseDraftFlow.update { it.copy(rateMode = mode).also(::persistDoseDraft) }
     }
 
     fun updateDoseFields(
@@ -516,7 +531,7 @@ class BaitLogViewModel(
                 epaRegNumber = epaReg ?: cur.epaRegNumber,
                 lotBatchNumber = lotBatch ?: cur.lotBatchNumber,
                 targetPest = targetPest ?: cur.targetPest,
-            )
+            ).also(::persistDoseDraft)
         }
     }
 
@@ -602,9 +617,9 @@ class BaitLogViewModel(
                 rateMode = DilutionRateMode.FL_OZ_PER_GAL,
                 labelMinFlOzPerGal = ext.minRateFlOzPerGal,
                 labelMaxFlOzPerGal = ext.maxRateFlOzPerGal.coerceAtLeast(ext.minRateFlOzPerGal),
-            )
+            ).also(::persistDoseDraft)
         }
-        drawerExpandedFlow.value = true
+        setDoseDrawerExpanded(true)
         snackbarFlow.value = "Applied ${ext.productName} (EPA ${ext.epaRegNumber}) to Dose Drawer."
     }
 
@@ -624,6 +639,7 @@ class BaitLogViewModel(
     }
 
     fun toggleDebugProPreview(enabled: Boolean) {
+        if (!BuildConfig.DEBUG) return
         debugProOverrideFlow.value = enabled
         viewModelScope.launch { prefsStore.setDebugProPreview(enabled) }
     }
@@ -638,7 +654,23 @@ class BaitLogViewModel(
         syncRepository.signOut()
     }
 
+    fun deleteAccountAndCloudData() {
+        viewModelScope.launch {
+            val res = syncRepository.deleteAccountAndCloudData()
+            res.onSuccess {
+                prefsStore.setLastSyncedEpochMs(0L)
+                snackbarFlow.value = "Cloud account & synced records deleted."
+            }.onFailure { err ->
+                snackbarFlow.value = err.localizedMessage ?: "Unable to delete cloud account offline."
+            }
+        }
+    }
+
     fun syncNow() {
+        if (uiState.value.appTier != AppTier.PRO) {
+            snackbarFlow.value = "BaitLog Pro required for Cloud Sync."
+            return
+        }
         viewModelScope.launch {
             val sites = withContext(Dispatchers.IO) { dao.getAllSites() }
             val logs = withContext(Dispatchers.IO) { dao.getAllSprayLogs() }
@@ -699,6 +731,32 @@ class BaitLogViewModel(
         val inventory: List<ChemicalInventoryEntity>,
     )
 
+    private fun restoreDoseDraft(): DoseDraftState {
+        val base = DoseDraftState()
+        val presetId = savedStateHandle.get<String>(KEY_DRAFT_PRESET) ?: return base
+        return base.copy(
+            presetId = presetId,
+            chemicalName = savedStateHandle[KEY_DRAFT_CHEM] ?: base.chemicalName,
+            epaRegNumber = savedStateHandle[KEY_DRAFT_EPA] ?: base.epaRegNumber,
+            tankGallonsText = savedStateHandle[KEY_DRAFT_TANK] ?: base.tankGallonsText,
+            rateValueText = savedStateHandle[KEY_DRAFT_RATE] ?: base.rateValueText,
+            linearFeetText = savedStateHandle[KEY_DRAFT_LINEAR] ?: base.linearFeetText,
+            lotBatchNumber = savedStateHandle[KEY_DRAFT_LOT] ?: base.lotBatchNumber,
+            targetPest = savedStateHandle[KEY_DRAFT_PEST] ?: base.targetPest,
+        )
+    }
+
+    private fun persistDoseDraft(draft: DoseDraftState) {
+        savedStateHandle[KEY_DRAFT_PRESET] = draft.presetId
+        savedStateHandle[KEY_DRAFT_CHEM] = draft.chemicalName
+        savedStateHandle[KEY_DRAFT_EPA] = draft.epaRegNumber
+        savedStateHandle[KEY_DRAFT_TANK] = draft.tankGallonsText
+        savedStateHandle[KEY_DRAFT_RATE] = draft.rateValueText
+        savedStateHandle[KEY_DRAFT_LINEAR] = draft.linearFeetText
+        savedStateHandle[KEY_DRAFT_LOT] = draft.lotBatchNumber
+        savedStateHandle[KEY_DRAFT_PEST] = draft.targetPest
+    }
+
     private data class UiInteractionSnapshot(
         val mode: CanvasEditMode,
         val selectedStationId: String?,
@@ -706,4 +764,19 @@ class BaitLogViewModel(
         val pendingWallStart: Pair<Float, Float>?,
         val drawerExpanded: Boolean,
     )
+
+    private companion object {
+        const val KEY_CANVAS_MODE = "canvas_mode"
+        const val KEY_SELECTED_STATION = "selected_station"
+        const val KEY_SELECTED_MARKER = "selected_marker"
+        const val KEY_DRAWER_EXPANDED = "drawer_expanded"
+        const val KEY_DRAFT_PRESET = "draft_preset"
+        const val KEY_DRAFT_CHEM = "draft_chem"
+        const val KEY_DRAFT_EPA = "draft_epa"
+        const val KEY_DRAFT_TANK = "draft_tank"
+        const val KEY_DRAFT_RATE = "draft_rate"
+        const val KEY_DRAFT_LINEAR = "draft_linear"
+        const val KEY_DRAFT_LOT = "draft_lot"
+        const val KEY_DRAFT_PEST = "draft_pest"
+    }
 }

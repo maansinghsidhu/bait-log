@@ -5,13 +5,16 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.gestures.detectTransformGestures
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -20,6 +23,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -34,9 +38,12 @@ import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextMeasurer
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
@@ -51,7 +58,7 @@ import com.northfield.baitlog.data.local.ExclusionMarkerEntity
 import com.northfield.baitlog.data.local.WallSegmentEntity
 import com.northfield.baitlog.domain.CanvasEditMode
 import com.northfield.baitlog.domain.StationStatus
-import com.northfield.baitlog.ui.theme.BaitLogColors
+import com.northfield.baitlog.ui.theme.BaitLogStatusColors
 import com.northfield.baitlog.ui.theme.RobotoMonoFontFamily
 import kotlin.math.hypot
 
@@ -72,9 +79,13 @@ fun SitePerimeterCanvas(
 ) {
     val haptic = LocalHapticFeedback.current
     val textMeasurer = rememberTextMeasurer()
+    val isDark = isSystemInDarkTheme()
+    val hitRadiusPx = with(LocalDensity.current) { 24.dp.toPx() }
 
-    var scale by remember(zoomResetTrigger) { mutableFloatStateOf(1f) }
-    var panOffset by remember(zoomResetTrigger) { mutableStateOf(Offset.Zero) }
+    var scale by rememberSaveable(zoomResetTrigger) { mutableFloatStateOf(1f) }
+    var panX by rememberSaveable(zoomResetTrigger) { mutableFloatStateOf(0f) }
+    var panY by rememberSaveable(zoomResetTrigger) { mutableFloatStateOf(0f) }
+    val panOffset = Offset(panX, panY)
     var canvasSize by remember { mutableStateOf(IntSize.Zero) }
 
     val colorSurface = MaterialTheme.colorScheme.surface
@@ -85,6 +96,7 @@ fun SitePerimeterCanvas(
     val colorSecondary = MaterialTheme.colorScheme.secondary
     val colorError = MaterialTheme.colorScheme.error
     val colorWall = MaterialTheme.colorScheme.onSurfaceVariant
+    val canvasA11yDesc = "Site perimeter blueprint with ${stations.size} bait stations and ${markers.size} exclusion markers"
 
     Box(
         modifier = modifier
@@ -94,29 +106,30 @@ fun SitePerimeterCanvas(
         Canvas(
             modifier = Modifier
                 .fillMaxSize()
+                .semantics { contentDescription = canvasA11yDesc }
                 .testTag("tag_perimeter_canvas")
                 .onSizeChanged { canvasSize = it }
                 .pointerInput(Unit) {
                     detectTransformGestures { centroid, pan, zoom, _ ->
                         val newScale = (scale * zoom).coerceIn(0.65f, 3.0f)
                         val scaleChange = newScale / scale
-                        val newPan = (panOffset - centroid) * scaleChange + centroid + pan
+                        val currentPan = Offset(panX, panY)
+                        val newPan = (currentPan - centroid) * scaleChange + centroid + pan
                         val maxOffsetX = size.width * 0.6f * newScale
                         val maxOffsetY = size.height * 0.6f * newScale
                         scale = newScale
-                        panOffset = Offset(
-                            x = newPan.x.coerceIn(-maxOffsetX, maxOffsetX),
-                            y = newPan.y.coerceIn(-maxOffsetY, maxOffsetY),
-                        )
+                        panX = newPan.x.coerceIn(-maxOffsetX, maxOffsetX)
+                        panY = newPan.y.coerceIn(-maxOffsetY, maxOffsetY)
                     }
                 }
-                .pointerInput(stations, markers, editMode, scale, panOffset, canvasSize) {
+                .pointerInput(stations, markers, editMode, scale, panX, panY, canvasSize) {
                     detectTapGestures { tapOffset ->
                         handleCanvasTapGesture(
                             tapOffset = tapOffset,
                             canvasSize = canvasSize,
-                            panOffset = panOffset,
+                            panOffset = Offset(panX, panY),
                             scale = scale,
+                            hitRadiusPx = hitRadiusPx,
                             editMode = editMode,
                             stations = stations,
                             markers = markers,
@@ -162,6 +175,7 @@ fun SitePerimeterCanvas(
                     drawBaitStationPin(
                         station = station,
                         isSelected = station.id == selectedStationId,
+                        isDark = isDark,
                         colorOnSurface = colorOnSurface,
                         colorSurface = colorSurface,
                         textMeasurer = textMeasurer,
@@ -174,6 +188,7 @@ fun SitePerimeterCanvas(
             scale = scale,
             editMode = editMode,
             hasStations = stations.isNotEmpty(),
+            isDark = isDark,
         )
     }
 }
@@ -183,6 +198,7 @@ private fun handleCanvasTapGesture(
     canvasSize: IntSize,
     panOffset: Offset,
     scale: Float,
+    hitRadiusPx: Float,
     editMode: CanvasEditMode,
     stations: List<BaitStationEntity>,
     markers: List<ExclusionMarkerEntity>,
@@ -196,10 +212,11 @@ private fun handleCanvasTapGesture(
     val normX = worldX / canvasSize.width.toFloat()
     val normY = worldY / canvasSize.height.toFloat()
 
+    val scaledHitRadius = hitRadiusPx / scale
     val hitStation = stations.minByOrNull { st ->
         hypot(st.normX * canvasSize.width - worldX, st.normY * canvasSize.height - worldY)
     }?.takeIf { st ->
-        hypot(st.normX * canvasSize.width - worldX, st.normY * canvasSize.height - worldY) < 42f / scale
+        hypot(st.normX * canvasSize.width - worldX, st.normY * canvasSize.height - worldY) < scaledHitRadius
     }
     if (hitStation != null && editMode != CanvasEditMode.DRAW_WALL) {
         onStationHit(hitStation)
@@ -209,7 +226,7 @@ private fun handleCanvasTapGesture(
     val hitMarker = markers.minByOrNull { mk ->
         hypot(mk.normX * canvasSize.width - worldX, mk.normY * canvasSize.height - worldY)
     }?.takeIf { mk ->
-        hypot(mk.normX * canvasSize.width - worldX, mk.normY * canvasSize.height - worldY) < 38f / scale
+        hypot(mk.normX * canvasSize.width - worldX, mk.normY * canvasSize.height - worldY) < scaledHitRadius
     }
     if (hitMarker != null && editMode != CanvasEditMode.DRAW_WALL) {
         onMarkerHit(hitMarker)
@@ -224,55 +241,62 @@ private fun BoxScope.CanvasOverlayBadges(
     scale: Float,
     editMode: CanvasEditMode,
     hasStations: Boolean,
+    isDark: Boolean,
 ) {
-    Surface(
+    Row(
         modifier = Modifier
-            .align(Alignment.TopStart)
+            .align(Alignment.TopCenter)
+            .fillMaxWidth()
             .padding(8.dp),
-        color = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.92f),
-        shape = MaterialTheme.shapes.small,
-        tonalElevation = 1.dp,
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.Top,
     ) {
-        Row(
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalAlignment = Alignment.CenterVertically,
+        Surface(
+            modifier = Modifier.weight(1f, fill = false),
+            color = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.92f),
+            shape = MaterialTheme.shapes.small,
+            tonalElevation = 1.dp,
         ) {
-            Text(
-                text = "${(scale * 100).toInt()}%",
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurface,
-            )
-            if (editMode == CanvasEditMode.DRAW_WALL) {
+            Row(
+                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
                 Text(
-                    text = stringResource(R.string.canvas_clear_wall_hint),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.tertiary,
+                    text = "${(scale * 100).toInt()}%",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurface,
                 )
-            } else if (!hasStations) {
-                Text(
-                    text = stringResource(R.string.canvas_empty_hint),
-                    style = MaterialTheme.typography.labelSmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+                if (editMode == CanvasEditMode.DRAW_WALL) {
+                    Text(
+                        text = stringResource(R.string.canvas_clear_wall_hint),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.tertiary,
+                    )
+                } else if (!hasStations) {
+                    Text(
+                        text = stringResource(R.string.canvas_empty_hint),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
             }
         }
-    }
 
-    Column(
-        modifier = Modifier
-            .align(Alignment.TopEnd)
-            .padding(8.dp)
-            .background(
-                MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.92f),
-                MaterialTheme.shapes.small,
-            )
-            .padding(horizontal = 8.dp, vertical = 4.dp),
-        verticalArrangement = Arrangement.spacedBy(2.dp),
-    ) {
-        LegendItem(color = BaitLogColors.BrandFieldGreen, label = stringResource(R.string.station_status_intact))
-        LegendItem(color = BaitLogColors.BrandAmber, label = stringResource(R.string.station_status_partial))
-        LegendItem(color = BaitLogColors.AlertCrimsonLight, label = stringResource(R.string.station_status_empty))
+        Column(
+            modifier = Modifier
+                .padding(start = 8.dp)
+                .background(
+                    MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.92f),
+                    MaterialTheme.shapes.small,
+                )
+                .padding(horizontal = 8.dp, vertical = 4.dp),
+            verticalArrangement = Arrangement.spacedBy(2.dp),
+        ) {
+            LegendItem(color = BaitLogStatusColors.intact(isDark), label = stringResource(R.string.station_status_intact))
+            LegendItem(color = BaitLogStatusColors.partialFeed(isDark), label = stringResource(R.string.station_status_partial))
+            LegendItem(color = BaitLogStatusColors.empty(isDark), label = stringResource(R.string.station_status_empty))
+        }
     }
 }
 
@@ -283,10 +307,10 @@ private fun LegendItem(
 ) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
     ) {
-        Canvas(modifier = Modifier.padding(end = 2.dp)) {
-            drawCircle(color = color, radius = 4.dp.toPx(), center = Offset(0f, 0f))
+        Canvas(modifier = Modifier.size(8.dp)) {
+            drawCircle(color = color)
         }
         Text(
             text = label,
@@ -431,16 +455,17 @@ private fun DrawScope.drawExclusionMarker(
 private fun DrawScope.drawBaitStationPin(
     station: BaitStationEntity,
     isSelected: Boolean,
+    isDark: Boolean,
     colorOnSurface: Color,
     colorSurface: Color,
     textMeasurer: TextMeasurer,
 ) {
     val status = runCatching { StationStatus.valueOf(station.status) }.getOrDefault(StationStatus.INTACT)
     val pinColor = when (status) {
-        StationStatus.INTACT -> BaitLogColors.BrandFieldGreen
-        StationStatus.PARTIAL_FEED -> BaitLogColors.BrandAmber
-        StationStatus.EMPTY -> BaitLogColors.AlertCrimsonLight
-        StationStatus.DAMAGED -> BaitLogColors.DamagedSlate
+        StationStatus.INTACT -> BaitLogStatusColors.intact(isDark)
+        StationStatus.PARTIAL_FEED -> BaitLogStatusColors.partialFeed(isDark)
+        StationStatus.EMPTY -> BaitLogStatusColors.empty(isDark)
+        StationStatus.DAMAGED -> BaitLogStatusColors.damaged(isDark)
     }
 
     val center = Offset(station.normX * size.width, station.normY * size.height)

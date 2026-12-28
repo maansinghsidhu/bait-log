@@ -114,13 +114,13 @@ class BaitLogWidget : GlanceAppWidget() {
             }
             Spacer(modifier = GlanceModifier.height(8.dp))
             Row(modifier = GlanceModifier.fillMaxWidth()) {
-                StatChip("INTACT", snapshot.intact, 0xFF4ADE80)
+                StatChip("INTACT", snapshot.intact, 0xFF4ADE80, GlanceModifier.defaultWeight())
                 Spacer(modifier = GlanceModifier.width(6.dp))
-                StatChip("PARTIAL", snapshot.partial, 0xFFF59E0B)
+                StatChip("PARTIAL", snapshot.partial, 0xFFF59E0B, GlanceModifier.defaultWeight())
                 Spacer(modifier = GlanceModifier.width(6.dp))
-                StatChip("EMPTY", snapshot.empty, 0xFFFCA5A5)
+                StatChip("EMPTY", snapshot.empty, 0xFFFCA5A5, GlanceModifier.defaultWeight())
                 Spacer(modifier = GlanceModifier.width(6.dp))
-                StatChip("DMG", snapshot.damaged, 0xFF94A3B8)
+                StatChip("DMG", snapshot.damaged, 0xFF94A3B8, GlanceModifier.defaultWeight())
             }
             Spacer(modifier = GlanceModifier.height(6.dp))
             Text(
@@ -138,11 +138,12 @@ class BaitLogWidget : GlanceAppWidget() {
         label: String,
         count: Int,
         colorHex: Long,
+        modifier: GlanceModifier = GlanceModifier,
     ) {
         Column(
-            modifier = GlanceModifier
+            modifier = modifier
                 .background(ColorProvider(androidx.compose.ui.graphics.Color(0xFF1C1F19)))
-                .padding(horizontal = 8.dp, vertical = 4.dp),
+                .padding(horizontal = 6.dp, vertical = 4.dp),
             horizontalAlignment = Alignment.CenterHorizontally,
         ) {
             Text(

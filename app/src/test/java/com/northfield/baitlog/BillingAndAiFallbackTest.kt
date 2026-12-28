@@ -9,18 +9,22 @@ import com.northfield.baitlog.data.billing.PlayBillingRepository
 import com.northfield.baitlog.data.billing.ProProductIds
 import com.northfield.baitlog.domain.CanvasEditMode
 import com.northfield.baitlog.domain.ChemicalCatalog
+import com.northfield.baitlog.ui.BaitLogUiState
 import com.northfield.baitlog.ui.BaitLogViewModel
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.runTest
-import kotlinx.coroutines.withContext
-import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.shadows.ShadowLooper
 
 @RunWith(RobolectricTestRunner::class)
 class BillingAndAiFallbackTest {
@@ -52,8 +56,9 @@ class BillingAndAiFallbackTest {
         assertEquals("OFFLINE_PREVIEW", evidenceRes.sourceMode)
     }
 
+    @OptIn(ExperimentalCoroutinesApi::class)
     @Test
-    fun viewModelRestoresCanvasAndDraftFromSavedStateHandle() = runTest {
+    fun viewModelRestoresCanvasAndDraftFromSavedStateHandle() {
         val app = ApplicationProvider.getApplicationContext<Application>()
         val handle = SavedStateHandle()
         val firstVm = BaitLogViewModel(app, handle)
@@ -62,11 +67,19 @@ class BillingAndAiFallbackTest {
         firstVm.applyPreset(ChemicalCatalog.presets.last())
 
         val restoredVm = BaitLogViewModel(app, handle)
-        val restoredState = withContext(Dispatchers.Default) {
-            withTimeout(5_000) {
-                restoredVm.uiState.first { it.canvasMode == CanvasEditMode.MARK_ENTRY }
-            }
+        val latch = CompletableDeferred<BaitLogUiState>()
+        val collector = CoroutineScope(Dispatchers.Main.immediate).launch {
+            val state = restoredVm.uiState.first { it.canvasMode == CanvasEditMode.MARK_ENTRY }
+            latch.complete(state)
         }
+        val deadline = System.currentTimeMillis() + 5_000
+        while (!latch.isCompleted && System.currentTimeMillis() < deadline) {
+            ShadowLooper.idleMainLooper()
+            Thread.sleep(25)
+        }
+        collector.cancel()
+        assertTrue("Expected restored ViewModel state from SavedStateHandle", latch.isCompleted)
+        val restoredState = latch.getCompleted()
         assertEquals(CanvasEditMode.MARK_ENTRY, restoredState.canvasMode)
         assertTrue(restoredState.doseDrawerExpanded)
         assertEquals(ChemicalCatalog.presets.last().id, restoredState.doseDraft.presetId)

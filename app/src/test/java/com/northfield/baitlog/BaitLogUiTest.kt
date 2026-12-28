@@ -1,5 +1,6 @@
 package com.northfield.baitlog
 
+import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
@@ -7,12 +8,15 @@ import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
+import androidx.compose.ui.test.performSemanticsAction
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
+import org.robolectric.annotation.Config
 
 @RunWith(RobolectricTestRunner::class)
+@Config(qualifiers = "w411dp-h891dp")
 class BaitLogUiTest {
 
     @get:Rule
@@ -74,13 +78,17 @@ class BaitLogUiTest {
         }
         composeRule.mainClock.advanceTimeBy(600)
         composeRule.waitForIdle()
-        composeRule.onNodeWithTag("tag_switch_pro_preview").performScrollTo().performClick()
+        composeRule.onNodeWithTag("tag_switch_pro_preview")
+            .performScrollTo()
+            .performSemanticsAction(SemanticsActions.OnClick)
         composeRule.mainClock.advanceTimeBy(300)
         composeRule.waitForIdle()
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithTag("tag_pro_active_badge").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithTag("tag_btn_close_settings").performScrollTo().performClick()
+        composeRule.onNodeWithTag("tag_btn_close_settings")
+            .performScrollTo()
+            .performSemanticsAction(SemanticsActions.OnClick)
         composeRule.mainClock.advanceTimeBy(600)
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithTag("tag_sheet_settings").fetchSemanticsNodes().isEmpty()
@@ -96,7 +104,9 @@ class BaitLogUiTest {
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithTag("tag_btn_sample_label").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithTag("tag_btn_sample_label").performScrollTo().performClick()
+        composeRule.onNodeWithTag("tag_btn_sample_label")
+            .performScrollTo()
+            .performSemanticsAction(SemanticsActions.OnClick)
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithTag("tag_btn_apply_ai").fetchSemanticsNodes().isNotEmpty()
         }

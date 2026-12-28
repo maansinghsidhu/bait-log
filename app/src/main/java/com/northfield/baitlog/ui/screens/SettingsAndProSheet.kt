@@ -13,14 +13,17 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -31,6 +34,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.northfield.baitlog.R
@@ -38,9 +43,9 @@ import com.northfield.baitlog.data.billing.AppTier
 import com.northfield.baitlog.data.billing.ProProductIds
 import com.northfield.baitlog.ui.BaitLogUiState
 import com.northfield.baitlog.ui.BaitLogViewModel
-import com.northfield.baitlog.ui.components.SwissSheetContainer
 import com.northfield.baitlog.ui.theme.MonoTabularStyle
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsAndProSheet(
     uiState: BaitLogUiState,
@@ -49,15 +54,18 @@ fun SettingsAndProSheet(
 ) {
     val context = LocalContext.current
     val activity = context as? Activity
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
 
-    SwissSheetContainer(
-        onDismiss = onDismiss,
-        modifier = Modifier.testTag("tag_sheet_settings"),
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = sheetState,
     ) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 16.dp, vertical = 12.dp),
+                .semantics { testTagsAsResourceId = true }
+                .testTag("tag_sheet_settings")
+                .padding(horizontal = 16.dp, vertical = 10.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Row(
@@ -254,6 +262,43 @@ private fun ProBillingCard(
                 }
             }
 
+            Surface(
+                onClick = { onTogglePreview(!uiState.preferences.debugProPreview) },
+                color = MaterialTheme.colorScheme.surface,
+                shape = MaterialTheme.shapes.small,
+                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 56.dp)
+                    .testTag("tag_switch_pro_preview"),
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 10.dp, vertical = 8.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = stringResource(R.string.pro_preview_toggle),
+                            style = MaterialTheme.typography.titleSmall,
+                        )
+                        Text(
+                            text = stringResource(R.string.pro_preview_hint),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    Switch(
+                        checked = uiState.preferences.debugProPreview,
+                        onCheckedChange = null,
+                    )
+                }
+            }
+
+            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+
             uiState.billingState.statusMessage?.let { status ->
                 Text(
                     text = status,
@@ -304,43 +349,6 @@ private fun ProBillingCard(
                     .testTag("tag_btn_restore_purchases"),
             ) {
                 Text(stringResource(R.string.pro_restore_cta))
-            }
-
-            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-
-            Surface(
-                onClick = { onTogglePreview(!uiState.preferences.debugProPreview) },
-                color = MaterialTheme.colorScheme.surface,
-                shape = MaterialTheme.shapes.small,
-                border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 56.dp)
-                    .testTag("tag_switch_pro_preview"),
-            ) {
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = 10.dp, vertical = 8.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(
-                            text = stringResource(R.string.pro_preview_toggle),
-                            style = MaterialTheme.typography.titleSmall,
-                        )
-                        Text(
-                            text = stringResource(R.string.pro_preview_hint),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
-                    }
-                    Switch(
-                        checked = uiState.preferences.debugProPreview,
-                        onCheckedChange = null,
-                    )
-                }
             }
         }
     }

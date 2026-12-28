@@ -10,7 +10,11 @@ import com.northfield.baitlog.data.billing.ProProductIds
 import com.northfield.baitlog.domain.CanvasEditMode
 import com.northfield.baitlog.domain.ChemicalCatalog
 import com.northfield.baitlog.ui.BaitLogViewModel
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeout
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
@@ -49,7 +53,7 @@ class BillingAndAiFallbackTest {
     }
 
     @Test
-    fun viewModelRestoresCanvasAndDraftFromSavedStateHandle() {
+    fun viewModelRestoresCanvasAndDraftFromSavedStateHandle() = runTest {
         val app = ApplicationProvider.getApplicationContext<Application>()
         val handle = SavedStateHandle()
         val firstVm = BaitLogViewModel(app, handle)
@@ -58,8 +62,13 @@ class BillingAndAiFallbackTest {
         firstVm.applyPreset(ChemicalCatalog.presets.last())
 
         val restoredVm = BaitLogViewModel(app, handle)
-        assertEquals(CanvasEditMode.MARK_ENTRY, restoredVm.uiState.value.canvasMode)
-        assertTrue(restoredVm.uiState.value.doseDrawerExpanded)
-        assertEquals(ChemicalCatalog.presets.last().id, restoredVm.uiState.value.doseDraft.presetId)
+        val restoredState = withContext(Dispatchers.Default) {
+            withTimeout(5_000) {
+                restoredVm.uiState.first { it.canvasMode == CanvasEditMode.MARK_ENTRY }
+            }
+        }
+        assertEquals(CanvasEditMode.MARK_ENTRY, restoredState.canvasMode)
+        assertTrue(restoredState.doseDrawerExpanded)
+        assertEquals(ChemicalCatalog.presets.last().id, restoredState.doseDraft.presetId)
     }
 }

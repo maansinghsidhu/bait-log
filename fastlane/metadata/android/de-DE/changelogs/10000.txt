@@ -1,0 +1,5 @@
+Erste kommerzielle Version von BaitLog v1.0.0:
+- Offline EPA-Tankmischungsrechner (B&G 1 gal, Rückenspritze 4 gal, Fahrzeugtank, Graben)
+- Interaktiver Perimeter-Lageplan mit nummerierten Stationspins und Zugangspunkten
+- EPA-Prüfbuch mit Reg.-Nr., Charge und Zielschädling, inklusive CSV- und Plan-Export
+- BaitLog Pro: Gemini 2.5 Flash KI-Etiketten-OCR, PDF-Berichte, Heatmaps und Cloud-Sync

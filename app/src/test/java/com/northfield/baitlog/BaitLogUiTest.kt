@@ -1,0 +1,79 @@
+package com.northfield.baitlog
+
+import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.junit4.createAndroidComposeRule
+import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onNodeWithTag
+import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+
+@RunWith(RobolectricTestRunner::class)
+class BaitLogUiTest {
+
+    @get:Rule
+    val composeRule = createAndroidComposeRule<MainActivity>()
+
+    @Test
+    fun dropPinAndCycleStationStatusPersistsOnWorkspace() {
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithTag("tag_site_chip").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("tag_site_chip").assertIsDisplayed()
+        composeRule.onNodeWithTag("tag_perimeter_canvas").assertIsDisplayed()
+
+        composeRule.onNodeWithTag("tag_btn_drop_pin").performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithTag("tag_station_pill_S-05").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("tag_station_pill_S-05").assertIsDisplayed()
+        composeRule.onNodeWithTag("tag_btn_cycle_selected_station").performClick()
+        composeRule.onNodeWithText("Station S-05 · Partial Feed").assertIsDisplayed()
+    }
+
+    @Test
+    fun calculateTankMixAndLogEpaTreatmentAppearsInLogbook() {
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithTag("tag_dose_drawer_handle").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("tag_dose_drawer_handle").performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithTag("tag_btn_log_treatment").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("tag_preset_termiticide_trench").performScrollTo().performClick()
+        composeRule.onNodeWithTag("tag_btn_log_treatment").performScrollTo().performClick()
+
+        composeRule.onNodeWithTag("tag_btn_logbook").performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithTag("tag_log_item_0").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("tag_log_item_0").assertIsDisplayed()
+    }
+
+    @Test
+    fun proPreviewSwitchUnlocksAiScannerSampleExtraction() {
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithTag("tag_btn_settings").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("tag_btn_settings").performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithTag("tag_switch_pro_preview").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("tag_switch_pro_preview").performScrollTo().performClick()
+        composeRule.onNodeWithText("Close").performClick()
+
+        composeRule.onNodeWithTag("tag_btn_ai_scan").performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithTag("tag_btn_sample_label").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("tag_btn_sample_label").performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithTag("tag_btn_apply_ai").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("tag_btn_apply_ai").assertIsDisplayed()
+    }
+}

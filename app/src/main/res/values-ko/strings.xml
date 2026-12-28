@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_name">BaitLog 현장 요약</string>
+    <string name="widget_description">실시간 외곽 미끼 스테이션 상태 건수 및 활성 현장 텔레메트리.</string>
+
+    <!-- Top Precision Header & Site Switcher -->
+    <string name="header_ai_scan_desc">EPA 라벨 또는 흔적 스캔</string>
+    <string name="header_logbook_desc">규정 준수 일지 및 내보내기</string>
+    <string name="header_settings_desc">설정 및 Pro 동기화</string>
+    <string name="site_switcher_title">서비스 현장</string>
+    <string name="site_add_cta">현장 추가</string>
+    <string name="site_name_label">건물 / 계정명</string>
+    <string name="site_address_label">도로명 주소</string>
+    <string name="site_create_confirm">현장 만들기</string>
+    <string name="site_summary_counts">스테이션 %1$d개 · 부분 %2$d개 · 비어있음 %3$d개</string>
+
+    <!-- Canvas Modes & Actions -->
+    <string name="canvas_mode_pin">미끼 핀 꽂기</string>
+    <string name="canvas_mode_cycle">상태 순환</string>
+    <string name="canvas_mode_entry">침입구 표시</string>
+    <string name="canvas_mode_wall">벽 그리기</string>
+    <string name="canvas_reset_zoom">보기 재설정</string>
+    <string name="canvas_drop_station_btn">+ 핀 놓기</string>
+    <string name="canvas_clear_wall_hint">도면의 두 점을 탭하여 외벽을 그리세요</string>
+    <string name="canvas_empty_hint">도면이나 [+ 핀 놓기]를 탭하여 설치류 미끼 스테이션을 배치하세요</string>
+    <string name="station_status_intact">손상 없음</string>
+    <string name="station_status_partial">부분 섭식</string>
+    <string name="station_status_empty">비어 있음</string>
+    <string name="station_status_damaged">파손됨</string>
+    <string name="station_inspector_title">스테이션 %1$s</string>
+    <string name="station_cycle_cta">상태 변경</string>
+    <string name="station_delete_cta">핀 제거</string>
+    <string name="station_notes_label">점검 메모</string>
+    <string name="entry_type_foundation_gap">기초 틈새</string>
+    <string name="entry_type_utility_conduit">유틸리티 배관</string>
+    <string name="entry_type_door_sweep">문 하단 틈새</string>
+    <string name="entry_type_roof_vent">지붕 통풍구</string>
+    <string name="entry_repaired_label">차단 밀폐 완료</string>
+
+    <!-- Sticky EPA Tank-Mix Dose Drawer -->
+    <string name="drawer_handle_title">EPA 탱크 혼합비 용량 서랍</string>
+    <string name="drawer_expand_desc">EPA 용량 서랍 전환</string>
+    <string name="preset_label">EPA 제제 프리셋</string>
+    <string name="rig_label">분무 장비</string>
+    <string name="rig_bg_1gal">1 gal B&amp;G 분무기</string>
+    <string name="rig_backpack_4gal">4 gal 백팩</string>
+    <string name="rig_truck_50gal">50 gal 트럭</string>
+    <string name="rig_power_100gal">100 gal 파워</string>
+    <string name="rig_trench_linear">트렌치 선형 피트</string>
+    <string name="rate_mode_label">희석비 모드</string>
+    <string name="rate_mode_fl_oz_1000">fl oz / 1,000 sq ft</string>
+    <string name="rate_mode_fl_oz_gal">fl oz / gal</string>
+    <string name="rate_mode_pct_spray" formatted="false">완성 혼합액 유효성분(AI) %</string>
+    <string name="rate_mode_trench">선형 피트 트렌치</string>
+    <string name="input_tank_gallons">탱크 용량 (gal)</string>
+    <string name="input_rate_value">목표 희석비</string>
+    <string name="input_linear_feet">트렌치 길이 (선형 ft)</string>
+    <string name="input_active_pct" formatted="false">유효성분 %</string>
+    <string name="input_epa_reg">EPA 등록 번호</string>
+    <string name="input_lot_batch">로트 / 배치 번호</string>
+    <string name="input_target_pest">대상 해충</string>
+    <string name="result_concentrate_label">원액 용량</string>
+    <string name="result_water_fill_label">물 채우기</string>
+    <string name="result_finished_ai_label">혼합액 AI</string>
+    <string name="result_coverage_label">적용 면적</string>
+    <string name="compliance_within_label">EPA 라벨 범위 내</string>
+    <string name="compliance_below_min">라벨 최소값 미달</string>
+    <string name="compliance_exceeds_max">라벨 최대값 초과</string>
+    <string name="cta_log_epa_treatment">EPA 시공 기록</string>
+    <string name="toast_treatment_logged">EPA 시공이 규정 준수 일지에 기록되었습니다</string>
+
+    <!-- Compliance Logbook & Export -->
+    <string name="logbook_title">규정 준수 일지 및 분석</string>
+    <string name="logbook_empty_title">기록된 EPA 시공이 없습니다</string>
+    <string name="logbook_empty_body">EPA 용량 서랍에서 탱크 혼합비를 설정하고 [EPA 시공 기록]을 눌러 적용을 기록하세요.</string>
+    <string name="logbook_share_csv">CSV 공유</string>
+    <string name="logbook_share_map">현장 지도 공유</string>
+    <string name="logbook_export_pdf">PDF 보고서 (Pro)</string>
+    <string name="logbook_backup_json">JSON 내보내기</string>
+    <string name="logbook_restore_json">JSON 가져오기</string>
+    <string name="heatmap_title">상업용 미끼 섭식 히트맵</string>
+    <string name="inventory_alerts_title">화학 약품 재고 부족</string>
+    <string name="inventory_low_badge">재고 부족</string>
+    <string name="export_pro_locked_msg">주(State) 규정 준수 PDF 보고서를 내보내려면 설정에서 BaitLog Pro를 잠금 해제하세요.</string>
+
+    <!-- AI Label & Pest Evidence Scanner -->
+    <string name="ai_scanner_title">AI EPA 라벨 및 해충 흔적 스캐너</string>
+    <string name="ai_scanner_subtitle" formatted="false">Gemini 2.5 Flash를 사용하여 약통 라벨이나 해충 증거 사진에서 EPA 등록 번호, 유효성분 %, 희석 한도를 추출합니다.</string>
+    <string name="ai_take_photo">사진 촬영</string>
+    <string name="ai_pick_image">사진 선택</string>
+    <string name="ai_sample_label">샘플 약통 라벨 스캔</string>
+    <string name="ai_sample_evidence">샘플 흔적 분석</string>
+    <string name="ai_analyzing">Gemini 2.5 Flash로 분석 중…</string>
+    <string name="ai_apply_to_drawer">혼합비 서랍에 적용</string>
+    <string name="ai_pro_gate_title">Pro 기능: AI EPA 라벨 OCR</string>
+    <string name="ai_pro_gate_body">BaitLog Pro로 업그레이드(또는 설정에서 Pro 미리보기 활성화)하여 Gemini 2.5 Flash 약통 라벨 OCR 및 해충 증거 추출 기능을 즉시 이용하세요.</string>
+
+    <!-- Settings, Play Billing Pro & Cloud Sync -->
+    <string name="settings_title">시공자 프로필, Pro 및 동기화</string>
+    <string name="tech_profile_section">시공자 자격 증명</string>
+    <string name="tech_name_label">시공자 성명</string>
+    <string name="tech_license_label">주(State) 시공자 면허 번호</string>
+    <string name="tech_company_label">방역(Pest) 업체명</string>
+    <string name="save_profile_cta">자격 증명 저장</string>
+    <string name="pro_section_title">BaitLog Pro</string>
+    <string name="pro_active_badge">PRO 활성화됨</string>
+    <string name="pro_plan_monthly">월간 · $5.99/월</string>
+    <string name="pro_plan_yearly">연간 · $39.99/년 (최고 가성비)</string>
+    <string name="pro_plan_lifetime">평생 이용 · $69.99 일회성</string>
+    <string name="pro_restore_cta">구매 복원</string>
+    <string name="pro_preview_toggle">Pro 미리보기 테스트 / 디버그</string>
+    <string name="pro_preview_hint">Play 스토어 서버 없이 Pro PDF, 히트맵, AI 기능을 테스트하기 위한 오프라인 E2E 미리보기 스위치.</string>
+    <string name="cloud_sync_section">선택적 멀티 기기 클라우드 동기화</string>
+    <string name="cloud_sign_in_google">Google 계정으로 로그인</string>
+    <string name="cloud_sign_out">로그아웃</string>
+    <string name="cloud_sync_now">지금 기록 동기화</string>
+    <string name="cloud_offline_status">로컬 오프라인 모드 (로그인 불필요)</string>
+    <string name="dynamic_color_toggle">Material You 다이내믹 컬러</string>
+    <string name="privacy_policy_link">개인정보 처리방침</string>
+    <string name="close_cta">닫기</string>
+    <string name="cancel_cta">취소</string>
+    <string name="retry_cta">재시도</string>
+
+    <!-- Dynamic App Shortcuts -->
+    <string name="shortcut_termiticide_short">흰개미 방제</string>
+    <string name="shortcut_termiticide_long">흰개미 트렌치 혼합액</string>
+    <string name="shortcut_bifenthrin_short">비펜트린</string>
+    <string name="shortcut_bifenthrin_long">외곽 비펜트린 혼합액</string>
+    <string name="shortcut_gel_short">실내용 겔</string>
+    <string name="shortcut_gel_long">실내용 겔 미끼 일지</string>
+</resources>

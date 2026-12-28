@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_name">BaitLog サイト概要</string>
+    <string name="widget_description">ベイトステータスの件数とアクティブなサイトのテレメトリーを表示します。</string>
+
+    <!-- Top Precision Header & Site Switcher -->
+    <string name="header_ai_scan_desc">EPAラベルまたは証拠をスキャン</string>
+    <string name="header_logbook_desc">コンプライアンス台帳とエクスポート</string>
+    <string name="header_settings_desc">設定とPro同期</string>
+    <string name="site_switcher_title">サービスサイト</string>
+    <string name="site_add_cta">サイトを追加</string>
+    <string name="site_name_label">物件 / アカウント名</string>
+    <string name="site_address_label">住所</string>
+    <string name="site_create_confirm">サイトを作成</string>
+    <string name="site_summary_counts">%1$d ステーション · %2$d 部分 · %3$d 空</string>
+
+    <!-- Canvas Modes & Actions -->
+    <string name="canvas_mode_pin">ベイト配置</string>
+    <string name="canvas_mode_cycle">状態変更</string>
+    <string name="canvas_mode_entry">侵入口マーク</string>
+    <string name="canvas_mode_wall">壁を描画</string>
+    <string name="canvas_reset_zoom">表示をリセット</string>
+    <string name="canvas_drop_station_btn">+ ピンをドロップ</string>
+    <string name="canvas_clear_wall_hint">青写真上の2点をタップして外壁を描画します</string>
+    <string name="canvas_empty_hint">青写真または [+ ピンをドロップ] をタップして毒餌ステーションを配置します</string>
+    <string name="station_status_intact">正常</string>
+    <string name="station_status_partial">一部消費</string>
+    <string name="station_status_empty">空</string>
+    <string name="station_status_damaged">破損</string>
+    <string name="station_inspector_title">ステーション %1$s</string>
+    <string name="station_cycle_cta">状態を循環</string>
+    <string name="station_delete_cta">ピンを削除</string>
+    <string name="station_notes_label">点検メモ</string>
+    <string name="entry_type_foundation_gap">基礎の隙間</string>
+    <string name="entry_type_utility_conduit">配管・配線ダクト</string>
+    <string name="entry_type_door_sweep">ドア下隙間</string>
+    <string name="entry_type_roof_vent">屋根通気口</string>
+    <string name="entry_repaired_label">侵入経路シール済み</string>
+
+    <!-- Sticky EPA Tank-Mix Dose Drawer -->
+    <string name="drawer_handle_title">EPA タンク混合液調製ドロワー</string>
+    <string name="drawer_expand_desc">EPA用量ドロワーの切り替え</string>
+    <string name="preset_label">EPA 製剤プリセット</string>
+    <string name="rig_label">噴霧機器</string>
+    <string name="rig_bg_1gal">1 gal B&amp;G 噴霧器</string>
+    <string name="rig_backpack_4gal">4 gal バックパック</string>
+    <string name="rig_truck_50gal">50 gal トラック</string>
+    <string name="rig_power_100gal">100 gal パワー</string>
+    <string name="rig_trench_linear">トレンチ直線フィート</string>
+    <string name="rate_mode_label">希釈率モード</string>
+    <string name="rate_mode_fl_oz_1000">fl oz / 1,000 sq ft</string>
+    <string name="rate_mode_fl_oz_gal">fl oz / gal</string>
+    <string name="rate_mode_pct_spray" formatted="false">有効成分(AI)割合 %</string>
+    <string name="rate_mode_trench">直線フィート トレンチ</string>
+    <string name="input_tank_gallons">タンク容量 (gal)</string>
+    <string name="input_rate_value">目標希釈率</string>
+    <string name="input_linear_feet">トレンチ長 (直線 ft)</string>
+    <string name="input_active_pct" formatted="false">有効成分 %</string>
+    <string name="input_epa_reg">EPA 登録番号</string>
+    <string name="input_lot_batch">ロット / バッチ番号</string>
+    <string name="input_target_pest">対象害虫</string>
+    <string name="result_concentrate_label">原液用量</string>
+    <string name="result_water_fill_label">注水量</string>
+    <string name="result_finished_ai_label">混合液 AI</string>
+    <string name="result_coverage_label">カバー範囲</string>
+    <string name="compliance_within_label">EPAラベルの範囲内</string>
+    <string name="compliance_below_min">ラベル最小値未満</string>
+    <string name="compliance_exceeds_max">ラベル最大値超過</string>
+    <string name="cta_log_epa_treatment">EPA施工を記録</string>
+    <string name="toast_treatment_logged">EPA施工をコンプライアンス台帳に記録しました</string>
+
+    <!-- Compliance Logbook & Export -->
+    <string name="logbook_title">コンプライアンス台帳と分析</string>
+    <string name="logbook_empty_title">EPA施工の記録はありません</string>
+    <string name="logbook_empty_body">EPA用量ドロワーでタンク混合液を設定し、[EPA施工を記録] をタップして施用を記録します。</string>
+    <string name="logbook_share_csv">CSVを共有</string>
+    <string name="logbook_share_map">サイトマップを共有</string>
+    <string name="logbook_export_pdf">PDFレポート (Pro)</string>
+    <string name="logbook_backup_json">JSONエクスポート</string>
+    <string name="logbook_restore_json">JSONインポート</string>
+    <string name="heatmap_title">商業ベイト消費ヒートマップ</string>
+    <string name="inventory_alerts_title">薬剤在庫アラート</string>
+    <string name="inventory_low_badge">在庫僅少</string>
+    <string name="export_pro_locked_msg">州コンプライアンスPDFレポートをエクスポートするには、設定でBaitLog Proをアンロックしてください。</string>
+
+    <!-- AI Label & Pest Evidence Scanner -->
+    <string name="ai_scanner_title">AI EPAラベル &amp; 害虫証拠スキャナー</string>
+    <string name="ai_scanner_subtitle" formatted="false">Gemini 2.5 Flashを使用して、容器ラベルや害虫の証拠写真からEPA登録番号、有効成分%、希釈限界を抽出します。</string>
+    <string name="ai_take_photo">写真を撮影</string>
+    <string name="ai_pick_image">写真を選択</string>
+    <string name="ai_sample_label">サンプル容器ラベルをスキャン</string>
+    <string name="ai_sample_evidence">サンプル証拠を分析</string>
+    <string name="ai_analyzing">Gemini 2.5 Flashで分析中…</string>
+    <string name="ai_apply_to_drawer">混合液ドロワーに適用</string>
+    <string name="ai_pro_gate_title">Pro機能: AI EPAラベルOCR</string>
+    <string name="ai_pro_gate_body">BaitLog Proにアップグレード（または設定でProプレビューを有効化）すると、Gemini 2.5 Flashによる容器ラベルOCRと害虫証拠抽出が即座にご利用いただけます。</string>
+
+    <!-- Settings, Play Billing Pro & Cloud Sync -->
+    <string name="settings_title">テクニシャンプロフィール、Pro &amp; 同期</string>
+    <string name="tech_profile_section">施工者資格情報</string>
+    <string name="tech_name_label">テクニシャン氏名</string>
+    <string name="tech_license_label">州施工者ライセンス番号</string>
+    <string name="tech_company_label">ペストコントロール会社</string>
+    <string name="save_profile_cta">資格情報を保存</string>
+    <string name="pro_section_title">BaitLog Pro</string>
+    <string name="pro_active_badge">PRO有効</string>
+    <string name="pro_plan_monthly">月額 · $5.99/月</string>
+    <string name="pro_plan_yearly">年間 · $39.99/年 (最得)</string>
+    <string name="pro_plan_lifetime">買い切り · $69.99 一回払い</string>
+    <string name="pro_restore_cta">購入を復元</string>
+    <string name="pro_preview_toggle">Proプレビュー テスト / デバッグ</string>
+    <string name="pro_preview_hint">Play StoreサーバーなしでPro PDF、ヒートマップ、AI機能をテストするためのオフラインE2Eプレイスイッチ。</string>
+    <string name="cloud_sync_section">オプションのマルチデバイスクラウド同期</string>
+    <string name="cloud_sign_in_google">Googleでサインイン</string>
+    <string name="cloud_sign_out">サインアウト</string>
+    <string name="cloud_sync_now">今すぐレコードを同期</string>
+    <string name="cloud_offline_status">ローカルオフラインモード (ログイン不要)</string>
+    <string name="dynamic_color_toggle">Material You ダイナミックカラー</string>
+    <string name="privacy_policy_link">プライバシーポリシー</string>
+    <string name="close_cta">閉じる</string>
+    <string name="cancel_cta">キャンセル</string>
+    <string name="retry_cta">再試行</string>
+
+    <!-- Dynamic App Shortcuts -->
+    <string name="shortcut_termiticide_short">シロアリ剤</string>
+    <string name="shortcut_termiticide_long">シロアリトレンチ混合液</string>
+    <string name="shortcut_bifenthrin_short">ビフェントリン</string>
+    <string name="shortcut_bifenthrin_long">外周ビフェントリン混合液</string>
+    <string name="shortcut_gel_short">室内用ジェル</string>
+    <string name="shortcut_gel_long">室内用ジェルベイトログ</string>
+</resources>

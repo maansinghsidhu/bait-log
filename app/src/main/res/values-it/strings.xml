@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_name">Riepilogo Stazioni BaitLog</string>
+    <string name="widget_description">Conteggi dello stato delle stazioni di esca perimetrali e telemetria del sito attivo.</string>
+
+    <!-- Top Precision Header & Site Switcher -->
+    <string name="header_ai_scan_desc">Scansiona etichetta EPA o prova</string>
+    <string name="header_logbook_desc">Registro di conformità ed esportazione</string>
+    <string name="header_settings_desc">Impostazioni e sincronizzazione Pro</string>
+    <string name="site_switcher_title">Siti di servizio</string>
+    <string name="site_add_cta">Aggiungi sito</string>
+    <string name="site_name_label">Nome proprietà / account</string>
+    <string name="site_address_label">Indirizzo civico</string>
+    <string name="site_create_confirm">Crea sito</string>
+    <string name="site_summary_counts">%1$d stazioni · %2$d parziali · %3$d vuote</string>
+
+    <!-- Canvas Modes & Actions -->
+    <string name="canvas_mode_pin">Posiziona esca</string>
+    <string name="canvas_mode_cycle">Cambia stato</string>
+    <string name="canvas_mode_entry">Segna accesso</string>
+    <string name="canvas_mode_wall">Disegna muro</string>
+    <string name="canvas_reset_zoom">Ripristina vista</string>
+    <string name="canvas_drop_station_btn">+ Posiziona pin</string>
+    <string name="canvas_clear_wall_hint">Tocca due punti sulla planimetria per disegnare un muro perimetrale</string>
+    <string name="canvas_empty_hint">Tocca la planimetria o + Posiziona pin per posizionare le stazioni di esca per roditori</string>
+    <string name="station_status_intact">Intatta</string>
+    <string name="station_status_partial">Consumo parziale</string>
+    <string name="station_status_empty">Vuota</string>
+    <string name="station_status_damaged">Danneggiata</string>
+    <string name="station_inspector_title">Stazione %1$s</string>
+    <string name="station_cycle_cta">Cambia stato</string>
+    <string name="station_delete_cta">Rimuovi pin</string>
+    <string name="station_notes_label">Note di ispezione</string>
+    <string name="entry_type_foundation_gap">Fessura fondazione</string>
+    <string name="entry_type_utility_conduit">Condotto impianti</string>
+    <string name="entry_type_door_sweep">Guarnizione porta</string>
+    <string name="entry_type_roof_vent">Sfiato tetto</string>
+    <string name="entry_repaired_label">Esclusione sigillata</string>
+
+    <!-- Sticky EPA Tank-Mix Dose Drawer -->
+    <string name="drawer_handle_title">Cassetto dosaggio miscela serbatoio EPA</string>
+    <string name="drawer_expand_desc">Attiva cassetto dosaggio EPA</string>
+    <string name="preset_label">Preimpostazione formulazione EPA</string>
+    <string name="rig_label">Attrezzatura di spruzzatura</string>
+    <string name="rig_bg_1gal">B&amp;G da 1 gal</string>
+    <string name="rig_backpack_4gal">Zaino da 4 gal</string>
+    <string name="rig_truck_50gal">Autocarro da 50 gal</string>
+    <string name="rig_power_100gal">Motopompa da 100 gal</string>
+    <string name="rig_trench_linear">Trincea lineare-ft</string>
+    <string name="rate_mode_label">Modalità tasso di diluizione</string>
+    <string name="rate_mode_fl_oz_1000">fl oz / 1.000 sq ft</string>
+    <string name="rate_mode_fl_oz_gal">fl oz / gal</string>
+    <string name="rate_mode_pct_spray" formatted="false">% IA finito</string>
+    <string name="rate_mode_trench">Trincea lineare-Ft</string>
+    <string name="input_tank_gallons">Volume serbatoio (gal)</string>
+    <string name="input_rate_value">Tasso obiettivo</string>
+    <string name="input_linear_feet">Lunghezza trincea (ft lineari)</string>
+    <string name="input_active_pct" formatted="false">% Ingrediente attivo</string>
+    <string name="input_epa_reg">N. Reg. EPA</string>
+    <string name="input_lot_batch">N. Lotto / Batch</string>
+    <string name="input_target_pest">Parassita bersaglio</string>
+    <string name="result_concentrate_label">Dose concentrato</string>
+    <string name="result_water_fill_label">Riempimento acqua</string>
+    <string name="result_finished_ai_label">IA finito</string>
+    <string name="result_coverage_label">Copertura</string>
+    <string name="compliance_within_label">ENTRO ETICHETTA EPA</string>
+    <string name="compliance_below_min">SOTTO IL MINIMO DELL\'ETICHETTA</string>
+    <string name="compliance_exceeds_max">SUPERA IL MASSIMO DELL\'ETICHETTA</string>
+    <string name="cta_log_epa_treatment">Registra trattamento EPA</string>
+    <string name="toast_treatment_logged">Trattamento EPA registrato nel libro di conformità</string>
+
+    <!-- Compliance Logbook & Export -->
+    <string name="logbook_title">Registro di conformità e analisi</string>
+    <string name="logbook_empty_title">Nessun trattamento EPA registrato</string>
+    <string name="logbook_empty_body">Configura una miscela nel cassetto dosaggio EPA e tocca Registra trattamento EPA per registrare un\'applicazione.</string>
+    <string name="logbook_share_csv">Condividi CSV</string>
+    <string name="logbook_share_map">Condividi mappa del sito</string>
+    <string name="logbook_export_pdf">Report PDF (Pro)</string>
+    <string name="logbook_backup_json">Esporta JSON</string>
+    <string name="logbook_restore_json">Importa JSON</string>
+    <string name="heatmap_title">Mappa di calore consumo esche commerciali</string>
+    <string name="inventory_alerts_title">Esaurimento inventario chimico</string>
+    <string name="inventory_low_badge">SCorte BASSE</string>
+    <string name="export_pro_locked_msg">Sblocca BaitLog Pro nelle impostazioni per esportare i report PDF di conformità statale.</string>
+
+    <!-- AI Label & Pest Evidence Scanner -->
+    <string name="ai_scanner_title">Scanner IA etichetta EPA e parassiti</string>
+    <string name="ai_scanner_subtitle" formatted="false">Estrai numero di registrazione EPA, % di ingrediente attivo e limiti di diluizione da etichette di taniche o foto di prove di parassiti usando Gemini 2.5 Flash.</string>
+    <string name="ai_take_photo">Scatta foto</string>
+    <string name="ai_pick_image">Scegli foto</string>
+    <string name="ai_sample_label">Scansiona etichetta campione</string>
+    <string name="ai_sample_evidence">Analizza prova campione</string>
+    <string name="ai_analyzing">Analisi in corso con Gemini 2.5 Flash…</string>
+    <string name="ai_apply_to_drawer">Applica al cassetto miscela</string>
+    <string name="ai_pro_gate_title">Funzione Pro: OCR etichetta EPA con IA</string>
+    <string name="ai_pro_gate_body">Aggiorna a BaitLog Pro (o attiva l\'anteprima Pro nelle impostazioni) per l\'OCR istantaneo di etichette con Gemini 2.5 Flash.</string>
+
+    <!-- Settings, Play Billing Pro & Cloud Sync -->
+    <string name="settings_title">Profilo tecnico, Pro e Sincronizzazione</string>
+    <string name="tech_profile_section">Credenziali applicatore</string>
+    <string name="tech_name_label">Nome tecnico</string>
+    <string name="tech_license_label">N. licenza statale applicatore</string>
+    <string name="tech_company_label">Azienda disinfestazione</string>
+    <string name="save_profile_cta">Salva credenziali</string>
+    <string name="pro_section_title">BaitLog Pro</string>
+    <string name="pro_active_badge">PRO ATTIVO</string>
+    <string name="pro_plan_monthly">Mensile · $5,99/mese</string>
+    <string name="pro_plan_yearly">Annuale · $39,99/anno (Miglior valore)</string>
+    <string name="pro_plan_lifetime">A vita · $69,99 una tantum</string>
+    <string name="pro_restore_cta">Ripristina acquisti</string>
+    <string name="pro_preview_toggle">Test / Debug anteprima Pro</string>
+    <string name="pro_preview_hint">Interruttore di anteprima offline E2E per verificare PDF Pro, mappa di calore e funzioni IA senza server Play Store.</string>
+    <string name="cloud_sync_section">Sincronizzazione cloud multi-dispositivo opzionale</string>
+    <string name="cloud_sign_in_google">Accedi con Google</string>
+    <string name="cloud_sign_out">Disconnetti</string>
+    <string name="cloud_sync_now">Sincronizza registri ora</string>
+    <string name="cloud_offline_status">Modalità offline locale (Nessun accesso richiesto)</string>
+    <string name="dynamic_color_toggle">Colore dinamico Material You</string>
+    <string name="privacy_policy_link">Informativa sulla privacy</string>
+    <string name="close_cta">Chiudi</string>
+    <string name="cancel_cta">Annulla</string>
+    <string name="retry_cta">Riprova</string>
+
+    <!-- Dynamic App Shortcuts -->
+    <string name="shortcut_termiticide_short">Antitermiti</string>
+    <string name="shortcut_termiticide_long">Miscela trincea antitermiti</string>
+    <string name="shortcut_bifenthrin_short">Bifentrin</string>
+    <string name="shortcut_bifenthrin_long">Miscela perimetrale Bifentrin</string>
+    <string name="shortcut_gel_short">Gel interno</string>
+    <string name="shortcut_gel_long">Registro esca gel interno</string>
+</resources>

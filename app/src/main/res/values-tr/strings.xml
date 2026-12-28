@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">BaitLog</string>
+    <string name="widget_name">BaitLog Saha Özeti</string>
+    <string name="widget_description">Canlı çevre yem istasyonu durum sayımları ve aktif saha telemetrisi.</string>
+
+    <!-- Top Precision Header & Site Switcher -->
+    <string name="header_ai_scan_desc">EPA Etiketi veya Kanıt Tara</string>
+    <string name="header_logbook_desc">Uyumluluk Günlüğü ve Dışa Aktar</string>
+    <string name="header_settings_desc">Ayarlar ve Pro Senkronizasyon</string>
+    <string name="site_switcher_title">Hizmet Sahaları</string>
+    <string name="site_add_cta">Site Ekle</string>
+    <string name="site_name_label">Mülk / Hesap Adı</string>
+    <string name="site_address_label">Sokak Adresi</string>
+    <string name="site_create_confirm">Site Oluştur</string>
+    <string name="site_summary_counts">%1$d istasyon · %2$d kısmi · %3$d boş</string>
+
+    <!-- Canvas Modes & Actions -->
+    <string name="canvas_mode_pin">Yem Sabitle</string>
+    <string name="canvas_mode_cycle">Durumu Döngüye Al</string>
+    <string name="canvas_mode_entry">Girişi İşaretle</string>
+    <string name="canvas_mode_wall">Duvar Çiz</string>
+    <string name="canvas_reset_zoom">Görünümü Sıfırla</string>
+    <string name="canvas_drop_station_btn">+ İğne Bırak</string>
+    <string name="canvas_clear_wall_hint">Çevre duvarı çizmek için mavi kopya üzerine iki nokta dokunun</string>
+    <string name="canvas_empty_hint">Kemirgen yem istasyonları yerleştirmek için mavi kopyaya veya + İğne Bırak düğmesine dokunun</string>
+    <string name="station_status_intact">Sağlam</string>
+    <string name="station_status_partial">Kısmi Yemlenme</string>
+    <string name="station_status_empty">Boş</string>
+    <string name="station_status_damaged">Hasarlı</string>
+    <string name="station_inspector_title">İstasyon %1$s</string>
+    <string name="station_cycle_cta">Durumu Döngüye Al</string>
+    <string name="station_delete_cta">İğneyi Kaldır</string>
+    <string name="station_notes_label">İnceleme Notları</string>
+    <string name="entry_type_foundation_gap">Temel Boşluğu</string>
+    <string name="entry_type_utility_conduit">Tesisat Kanalı</string>
+    <string name="entry_type_door_sweep">Kapı Altı Fırçası</string>
+    <string name="entry_type_roof_vent">Çatı Havalandırması</string>
+    <string name="entry_repaired_label">Giriş Kapatıldı</string>
+
+    <!-- Sticky EPA Tank-Mix Dose Drawer -->
+    <string name="drawer_handle_title">EPA Tank Karışım Doz Çekmecesi</string>
+    <string name="drawer_expand_desc">EPA Doz Çekmecesini Aç/Kapat</string>
+    <string name="preset_label">EPA Formülasyon Ön Ayarı</string>
+    <string name="rig_label">Ekipman Donanımı</string>
+    <string name="rig_bg_1gal">1 gal B&amp;G</string>
+    <string name="rig_backpack_4gal">4 gal Sırt Püskürtücü</string>
+    <string name="rig_truck_50gal">50 gal Kamyon</string>
+    <string name="rig_power_100gal">100 gal Motorlu</string>
+    <string name="rig_trench_linear">Doğrusal Fitre Hendek</string>
+    <string name="rate_mode_label">Seyreltme Oranı Modu</string>
+    <string name="rate_mode_fl_oz_1000">fl oz / 1.000 sq ft</string>
+    <string name="rate_mode_fl_oz_gal">fl oz / gal</string>
+    <string name="rate_mode_pct_spray" formatted="false">% Finished AI</string>
+    <string name="rate_mode_trench">Doğrusal Fitre Hendek</string>
+    <string name="input_tank_gallons">Tank Hacmi (gal)</string>
+    <string name="input_rate_value">Hedef Oran</string>
+    <string name="input_linear_feet">Hendek Uzunluğu (doğrusal ft)</string>
+    <string name="input_active_pct" formatted="false">Aktif Madde %</string>
+    <string name="input_epa_reg">EPA Reg #</string>
+    <string name="input_lot_batch">Parti / Lot #</string>
+    <string name="input_target_pest">Hedef Zararlı</string>
+    <string name="result_concentrate_label">Konsantre Dozu</string>
+    <string name="result_water_fill_label">Su Dolumu</string>
+    <string name="result_finished_ai_label">Hazır AI</string>
+    <string name="result_coverage_label">Kapsama</string>
+    <string name="compliance_within_label">EPA ETİKETİ İÇİNDE</string>
+    <string name="compliance_below_min">ETİKET MİNİMUMUNUN ALTINDA</string>
+    <string name="compliance_exceeds_max">EPA MAKSİMUMUNU AŞIYOR</string>
+    <string name="cta_log_epa_treatment">EPA Uygulamasını Günlüğe Kaydet</string>
+    <string name="toast_treatment_logged">EPA uygulaması uyumluluk kitabına kaydedildi</string>
+
+    <!-- Compliance Logbook & Export -->
+    <string name="logbook_title">Uyumluluk Günlüğü ve Analiz</string>
+    <string name="logbook_empty_title">Henüz Kaydedilen EPA Uygulaması Yok</string>
+    <string name="logbook_empty_body">EPA Doz Çekmecesinden tank karışımı yapılandırın ve uygulama kaydetmek için EPA Uygulamasını Günlüğe Kaydet düğmesine dokunun.</string>
+    <string name="logbook_share_csv">CSV Paylaş</string>
+    <string name="logbook_share_map">Saha Haritasını Paylaş</string>
+    <string name="logbook_export_pdf">PDF Raporu (Pro)</string>
+    <string name="logbook_backup_json">JSON Dışa Aktar</string>
+    <string name="logbook_restore_json">JSON İçe Aktar</string>
+    <string name="heatmap_title">Ticari Yem Tüketim Isı Haritası</string>
+    <string name="inventory_alerts_title">Kimyasal Envanter Tükenmesi</string>
+    <string name="inventory_low_badge">DÜŞÜK STOK</string>
+    <string name="export_pro_locked_msg">Devlet Uyumluluk PDF raporlarını dışa aktarmak için Ayarlardan BaitLog Pro\'nun kilidini açın.</string>
+
+    <!-- AI Label & Pest Evidence Scanner -->
+    <string name="ai_scanner_title">AI EPA Etiketi ve Zararlı Kanıtı Çıkarıcı</string>
+    <string name="ai_scanner_subtitle" formatted="false">Gemini 2.5 Flash kullanarak bidon etiketlerinden veya zararlı kanıtı fotoğraflarından EPA Reg #, aktif madde % ve seyreltme sınırlarını çıkarın.</string>
+    <string name="ai_take_photo">Fotoğraf Çek</string>
+    <string name="ai_pick_image">Fotoğraf Seç</string>
+    <string name="ai_sample_label">Örnek Bidon Etiketini Tara</string>
+    <string name="ai_sample_evidence">Örnek Kanıtı Analiz Et</string>
+    <string name="ai_analyzing">Gemini 2.5 Flash ile analiz ediliyor…</string>
+    <string name="ai_apply_to_drawer">Tank Karışım Çekmecesine Uygula</string>
+    <string name="ai_pro_gate_title">Pro Özellik: AI EPA Etiketi OCR</string>
+    <string name="ai_pro_gate_body">Anında Gemini 2.5 Flash bidon etiketi OCR ve zararlı kanıtı çıkarımı için BaitLog Pro\'ya yükseltin (veya Ayarlardan Pro Önizlemesini etkinleştirin).</string>
+
+    <!-- Settings, Play Billing Pro & Cloud Sync -->
+    <string name="settings_title">Teknisyen Profili, Pro ve Senkronizasyon</string>
+    <string name="tech_profile_section">Uygulayıcı Bilgileri</string>
+    <string name="tech_name_label">Teknisyen Adı</string>
+    <string name="tech_license_label">Devlet Uygulayıcı Lisans #</string>
+    <string name="tech_company_label">İlaçlama Şirketi</string>
+    <string name="save_profile_cta">Bilgileri Kaydet</string>
+    <string name="pro_section_title">BaitLog Pro</string>
+    <string name="pro_active_badge">PRO AKTİF</string>
+    <string name="pro_plan_monthly">Aylık · 5,99 $/ay</string>
+    <string name="pro_plan_yearly">Yıllık · 39,99 $/yıl (En İyi Değer)</string>
+    <string name="pro_plan_lifetime">Ömür Boyu · 69,99 $ Tek Seferlik</string>
+    <string name="pro_restore_cta">Satın Alımları Geri Yükle</string>
+    <string name="pro_preview_toggle">Test / Hata Ayıklama Pro Önizlemesi</string>
+    <string name="pro_preview_hint">Play Store sunucuları olmadan Pro PDF, ısı haritası ve AI özelliklerini doğrulamak için çevrimdışı E2E önizleme anahtarı.</string>
+    <string name="cloud_sync_section">İsteğe Bağlı Çoklu Cihaz Bulut Senkronizasyonu</string>
+    <string name="cloud_sign_in_google">Google ile Oturum Aç</string>
+    <string name="cloud_sign_out">Oturumu Kapat</string>
+    <string name="cloud_sync_now">Kayıtları Şimdi Eşitle</string>
+    <string name="cloud_offline_status">Yerel Çevrimdışı Mod (Giriş yapılması gerekmez)</string>
+    <string name="dynamic_color_toggle">Material You Dinamik Renk</string>
+    <string name="privacy_policy_link">Gizlilik Politikası</string>
+    <string name="close_cta">Kapat</string>
+    <string name="cancel_cta">İptal</string>
+    <string name="retry_cta">Tekrar Dene</string>
+
+    <!-- Dynamic App Shortcuts -->
+    <string name="shortcut_termiticide_short">Termit İlacı</string>
+    <string name="shortcut_termiticide_long">Termit İlacı Hendek Karışımı</string>
+    <string name="shortcut_bifenthrin_short">Bifenthrin</string>
+    <string name="shortcut_bifenthrin_long">Çevre Bifenthrin Karışımı</string>
+    <string name="shortcut_gel_short">İç Mekan Jeli</string>
+    <string name="shortcut_gel_long">İç Mekan Jel Yem Günlüğü</string>
+</resources>

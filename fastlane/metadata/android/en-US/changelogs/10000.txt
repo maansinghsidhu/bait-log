@@ -1,0 +1,5 @@
+Initial commercial release of BaitLog v1.0.0:
+- Offline EPA tank-mix dilution calculator (B&G 1-gal, Backpack 4-gal, Truck 50/100-gal, Linear-Ft Trench)
+- Interactive pan/zoom perimeter site map with numbered bait-station pins and entry-point markers
+- EPA Reg #, Lot/Batch #, and target pest compliance logbook with CSV and site map export
+- BaitLog Pro: Gemini 2.5 Flash EPA label OCR, compliance PDF reports, heatmaps, and optional cloud sync

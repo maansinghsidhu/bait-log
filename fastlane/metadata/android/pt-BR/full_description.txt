@@ -1,0 +1,16 @@
+O BaitLog foi desenvolvido para técnicos de controle pragas que atuam em porões, espaços confinados, armazéns e perímetros comerciais onde aplicativos dependentes de nuvem perdem sinal.
+
+FERRAMENTAS DE CAMPO 100% OFFLINE (GRATIS, SEM LOGIN OBRIGATÓRIO):
+• Motor de diluição de caldas EPA: Calcule concentrado em fl oz / mL, carga de água, % de ingrediente ativo final e conformidade de rótulo em pulverizadores B&G de 1 galão, costais de 4 galões, equipamentos de caminhonete de 50/100 galões e valas termiticidas lineares.
+• Mapa perimetral espacial com zoom: Coloque pins numerados de estações de roedores (S-01, S-02...), alterne o status de consumo (Intacta, Parcial, Vazia, Danificada) com um toque, marque pontos de entrada/exclusão (E-01) e desenhe muros perimetrais.
+• Diário de conformidade EPA: Registre N.º de reg. EPA, lote, % de ingrediente ativo, praga alvo e método de aplicação. Exporte relatórios CSV seguros, mapas de atividade e backups JSON sem barreiras de conta.
+• Atalhos de aplicativo dinâmicos: Acesse diretamente valas termiticidas, bifentrina perimetral ou gel interno direto da tela inicial do Android.
+
+BAITLOG PRO (ASSINATURA OPCIONAL OU DESBLOQUEIO VITALÍCIO):
+• Scanner de rótulos e evidências com Gemini 2.5 Flash IA: Extraia N.º de reg. EPA, % de IA e limites de diluição de fotos de rótulos ou analise evidências de pragas para notas de tratamento estruturadas.
+• Relatórios PDF de conformidade estadual: Gere relatórios profissionais em PDF com número de licença do aplicador e linha de assinatura.
+• Mapas de calor de consumo comercial e alertas de estoque: Identifique zonas de alta pressão de roedores e baixo estoque químico antes de ir a campo.
+• Sincronização em nuvem opcional: Login Google isolado por tenant e backup seguro no Cloud Firestore.
+
+Política de privacidade: https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#bait-log
+Suporte: maanindersinghsidhu@gmail.com

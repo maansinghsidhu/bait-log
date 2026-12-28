@@ -1,0 +1,10 @@
+BaitLog, bodrumlarda, garajlarda ve ticari çevrelerde çalışan haşere kontrol teknisyenleri için tasarlanmıştır.
+
+TEMEL ÇEVRİMDIŞI SAHA ARAÇLARI (ÜCRETSİZ, GİRİŞ GEREKSİZ):
+• EPA Tank Karışım Seyreltme Motoru: B&amp;G püskürtücüler ve motorlu rigler için konsantre ve su dolumunu hesaplayın.
+• Uzamsal Çevre Saha Haritası: Numaralandırılmış kemirgen yem istasyonu iğneleri bırakın ve durumları döngüye alın.
+• EPA Uyumluluk Günlüğü: EPA Reg #, aktif madde ve hedef zararlıyı kaydedin.
+
+BAITLOG PRO:
+• Gemini 2.5 Flash AI Etiket Tarayıcı: Bidon etiketlerinden EPA Reg # ve seyreltme sınırlarını çıkarın.
+• Devlet Uyumluluk PDF Raporları ve Ticari Isı Haritaları.

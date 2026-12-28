@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">BaitLog</string>
+    <string name="widget_name">Ringkasan Situs BaitLog</string>
+    <string name="widget_description">Penghitungan status stasiun umpan perimeter langsung dan telemetri situs aktif.</string>
+
+    <!-- Top Precision Header & Site Switcher -->
+    <string name="header_ai_scan_desc">Pindai Label EPA atau Bukti</string>
+    <string name="header_logbook_desc">Buku Catatan Kepatuhan &amp; Ekspor</string>
+    <string name="header_settings_desc">Pengaturan &amp; Sinkronisasi Pro</string>
+    <string name="site_switcher_title">Situs Layanan</string>
+    <string name="site_add_cta">Tambah Situs</string>
+    <string name="site_name_label">Nama Properti / Akun</string>
+    <string name="site_address_label">Alamat Jalan</string>
+    <string name="site_create_confirm">Buat Situs</string>
+    <string name="site_summary_counts">%1$d stasiun · %2$d sebagian · %3$d kosong</string>
+
+    <!-- Canvas Modes & Actions -->
+    <string name="canvas_mode_pin">Sematkan Umpan</string>
+    <string name="canvas_mode_cycle">Siklus Status</string>
+    <string name="canvas_mode_entry">Tandai Pintu Masuk</string>
+    <string name="canvas_mode_wall">Gambar Dinding</string>
+    <string name="canvas_reset_zoom">Atur Ulang Tampilan</string>
+    <string name="canvas_drop_station_btn">+ Letakkan Pin</string>
+    <string name="canvas_clear_wall_hint">Ketuk dua titik pada cetak biru untuk menggambar dinding perimeter</string>
+    <string name="canvas_empty_hint">Ketuk cetak biru atau + Letakkan Pin untuk menempatkan stasiun umpan tikus</string>
+    <string name="station_status_intact">Utuh</string>
+    <string name="station_status_partial">Umpan Sebagian</string>
+    <string name="station_status_empty">Kosong</string>
+    <string name="station_status_damaged">Rusak</string>
+    <string name="station_inspector_title">Stasiun %1$s</string>
+    <string name="station_cycle_cta">Siklus Status</string>
+    <string name="station_delete_cta">Hapus Pin</string>
+    <string name="station_notes_label">Catatan Inspeksi</string>
+    <string name="entry_type_foundation_gap">Celah Pondasi</string>
+    <string name="entry_type_utility_conduit">Konduit Utilitas</string>
+    <string name="entry_type_door_sweep">Sapu Pintu</string>
+    <string name="entry_type_roof_vent">Ventilasi Atap</string>
+    <string name="entry_repaired_label">Pengecualian Disegel</string>
+
+    <!-- Sticky EPA Tank-Mix Dose Drawer -->
+    <string name="drawer_handle_title">Laci Dosis Campuran Tangki EPA</string>
+    <string name="drawer_expand_desc">Alihkan Laci Dosis EPA</string>
+    <string name="preset_label">Prasetel Formulasi EPA</string>
+    <string name="rig_label">Rig Peralatan</string>
+    <string name="rig_bg_1gal">1 gal B&amp;G</string>
+    <string name="rig_backpack_4gal">Ransel 4 gal</string>
+    <string name="rig_truck_50gal">Truk 50 gal</string>
+    <string name="rig_power_100gal">Daya 100 gal</string>
+    <string name="rig_trench_linear">Parit Kaki-Linier</string>
+    <string name="rate_mode_label">Mode Laju Pengenceran</string>
+    <string name="rate_mode_fl_oz_1000">fl oz / 1.000 sq ft</string>
+    <string name="rate_mode_fl_oz_gal">fl oz / gal</string>
+    <string name="rate_mode_pct_spray" formatted="false">% Finished AI</string>
+    <string name="rate_mode_trench">Parit Kaki-Linier</string>
+    <string name="input_tank_gallons">Volume Tangki (gal)</string>
+    <string name="input_rate_value">Laju Target</string>
+    <string name="input_linear_feet">Panjang Parit (kaki linier)</string>
+    <string name="input_active_pct" formatted="false">Bahan Aktif %</string>
+    <string name="input_epa_reg">EPA Reg #</string>
+    <string name="input_lot_batch">Lot / Batch #</string>
+    <string name="input_target_pest">Hama Sasaran</string>
+    <string name="result_concentrate_label">Dosis Konsentrat</string>
+    <string name="result_water_fill_label">Pengisian Air</string>
+    <string name="result_finished_ai_label">AI Selesai</string>
+    <string name="result_coverage_label">Cakupan</string>
+    <string name="compliance_within_label">DALAM LABEL EPA</string>
+    <string name="compliance_below_min">DI BAWAH MINIMUM LABEL</string>
+    <string name="compliance_exceeds_max">MELEBIHI MAKSIMUM EPA</string>
+    <string name="cta_log_epa_treatment">Catat Perawatan EPA</string>
+    <string name="toast_treatment_logged">Perawatan EPA dicatat ke buku kepatuhan</string>
+
+    <!-- Compliance Logbook & Export -->
+    <string name="logbook_title">Buku Catatan Kepatuhan &amp; Analisis</string>
+    <string name="logbook_empty_title">Belum Ada Perawatan EPA yang Dicatat</string>
+    <string name="logbook_empty_body">Konfigurasikan campuran tangki di Laci Dosis EPA dan ketuk Catat Perawatan EPA untuk merekam aplikasi.</string>
+    <string name="logbook_share_csv">Bagikan CSV</string>
+    <string name="logbook_share_map">Bagikan Peta Situs</string>
+    <string name="logbook_export_pdf">Laporan PDF (Pro)</string>
+    <string name="logbook_backup_json">Ekspor JSON</string>
+    <string name="logbook_restore_json">Impor JSON</string>
+    <string name="heatmap_title">Peta Panas Konsumsi Umpan Komersial</string>
+    <string name="inventory_alerts_title">Penurunan Persediaan Bahan Kimia</string>
+    <string name="inventory_low_badge">STOK RENDAH</string>
+    <string name="export_pro_locked_msg">Buka Kunci BaitLog Pro di Pengaturan untuk mengekspor laporan PDF Kepatuhan Negara.</string>
+
+    <!-- AI Label & Pest Evidence Scanner -->
+    <string name="ai_scanner_title">Ekstraktor Label &amp; Bukti Hama AI EPA</string>
+    <string name="ai_scanner_subtitle" formatted="false">Ekstrak EPA Reg #, bahan aktif %, dan batas pengenceran dari label galon atau foto bukti hama menggunakan Gemini 2.5 Flash.</string>
+    <string name="ai_take_photo">Ambil Foto</string>
+    <string name="ai_pick_image">Pilih Foto</string>
+    <string name="ai_sample_label">Pindai Contoh Label Galon</string>
+    <string name="ai_sample_evidence">Analisis Contoh Bukti</string>
+    <string name="ai_analyzing">Menganalisis dengan Gemini 2.5 Flash…</string>
+    <string name="ai_apply_to_drawer">Terapkan ke Laci Campuran Tangki</string>
+    <string name="ai_pro_gate_title">Fitur Pro: OCR Label AI EPA</string>
+    <string name="ai_pro_gate_body">Tingkatkan ke BaitLog Pro (atau aktifkan Pratinjau Pro di Pengaturan) untuk OCR label galon Gemini 2.5 Flash instan dan ekstraksi bukti hama.</string>
+
+    <!-- Settings, Play Billing Pro & Cloud Sync -->
+    <string name="settings_title">Profil Teknisi, Pro &amp; Sinkronisasi</string>
+    <string name="tech_profile_section">Kredensial Aplikator</string>
+    <string name="tech_name_label">Nama Teknisi</string>
+    <string name="tech_license_label">Nomor Lisensi Aplikator Negara</string>
+    <string name="tech_company_label">Perusahaan Pengendalian Hama</string>
+    <string name="save_profile_cta">Simpan Kredensial</string>
+    <string name="pro_section_title">BaitLog Pro</string>
+    <string name="pro_active_badge">PRO AKTIF</string>
+    <string name="pro_plan_monthly">Bulanan · $5,99/bln</string>
+    <string name="pro_plan_yearly">Tahunan · $39,99/thn (Nilai Terbaik)</string>
+    <string name="pro_plan_lifetime">Seumur Hidup · $69,99 Sekali Bayar</string>
+    <string name="pro_restore_cta">Pulihkan Pembelian</string>
+    <string name="pro_preview_toggle">Uji / Debug Pratinjau Pro</string>
+    <string name="pro_preview_hint">Sakelar pratinjau E2E offline untuk memverifikasi PDF Pro, peta panas &amp; fitur AI tanpa server Play Store.</string>
+    <string name="cloud_sync_section">Sinkronisasi Cloud Multi-Perangkat Opsional</string>
+    <string name="cloud_sign_in_google">Masuk dengan Google</string>
+    <string name="cloud_sign_out">Keluar</string>
+    <string name="cloud_sync_now">Sinkronkan Catatan Sekarang</string>
+    <string name="cloud_offline_status">Mode Offline Lokal (Tidak perlu login)</string>
+    <string name="dynamic_color_toggle">Warna Dinamis Material You</string>
+    <string name="privacy_policy_link">Kebijakan Privasi</string>
+    <string name="close_cta">Tutup</string>
+    <string name="cancel_cta">Batal</string>
+    <string name="retry_cta">Coba Lagi</string>
+
+    <!-- Dynamic App Shortcuts -->
+    <string name="shortcut_termiticide_short">Termitisida</string>
+    <string name="shortcut_termiticide_long">Campuran Parit Termitisida</string>
+    <string name="shortcut_bifenthrin_short">Bifenthrin</string>
+    <string name="shortcut_bifenthrin_long">Campuran Bifenthrin Perimeter</string>
+    <string name="shortcut_gel_short">Gel Interior</string>
+    <string name="shortcut_gel_long">Catatan Umpan Gel Interior</string>
+</resources>

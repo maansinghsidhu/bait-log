@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">BaitLog</string>
+    <string name="widget_name">ملخص محطة BaitLog</string>
+    <string name="widget_description">عدد حالات محطات الطعم المحيطية المباشرة وقياسات الموقع النشطة.</string>
+
+    <!-- Top Precision Header & Site Switcher -->
+    <string name="header_ai_scan_desc">مسح ملصق EPA أو الأدلة</string>
+    <string name="header_logbook_desc">سجل الامتثال والتصدير</string>
+    <string name="header_settings_desc">الإعدادات ومزامنة Pro</string>
+    <string name="site_switcher_title">مواقع الخدمة</string>
+    <string name="site_add_cta">إضافة موقع</string>
+    <string name="site_name_label">اسم العقار / الحساب</string>
+    <string name="site_address_label">عنوان الشارع</string>
+    <string name="site_create_confirm">إنشاء موقع</string>
+    <string name="site_summary_counts">%1$d محطة · %2$d جزئي · %3$d فارغ</string>
+
+    <!-- Canvas Modes & Actions -->
+    <string name="canvas_mode_pin">تثبيت الطعم</string>
+    <string name="canvas_mode_cycle">دورة الحالة</string>
+    <string name="canvas_mode_entry">تحديد المدخل</string>
+    <string name="canvas_mode_wall">رسم جدار</string>
+    <string name="canvas_reset_zoom">إعادة ضبط العرض</string>
+    <string name="canvas_drop_station_btn">+ إسقاط دبوس</string>
+    <string name="canvas_clear_wall_hint">انقر فوق نقطتين على المخطط لرسم جدار محيطي</string>
+    <string name="canvas_empty_hint">انقر على المخطط أو + إسقاط دبوس لوضع محطات طعم القوارض</string>
+    <string name="station_status_intact">سليم</string>
+    <string name="station_status_partial">تغذية جزئية</string>
+    <string name="station_status_empty">فارغ</string>
+    <string name="station_status_damaged">تالف</string>
+    <string name="station_inspector_title">المحطة %1$s</string>
+    <string name="station_cycle_cta">دورة الحالة</string>
+    <string name="station_delete_cta">إزالة الدبوس</string>
+    <string name="station_notes_label">ملاحظات التفتيش</string>
+    <string name="entry_type_foundation_gap">فجوة الأساس</string>
+    <string name="entry_type_utility_conduit">أنبوب المرافق</string>
+    <string name="entry_type_door_sweep">مسح الباب</string>
+    <string name="entry_type_roof_vent">فتحة سقف</string>
+    <string name="entry_repaired_label">تم ختم الاستثناء</string>
+
+    <!-- Sticky EPA Tank-Mix Dose Drawer -->
+    <string name="drawer_handle_title">درج جرعات خلط خزان EPA</string>
+    <string name="drawer_expand_desc">تبديل درج جرعات EPA</string>
+    <string name="preset_label">إعداد تركيبات EPA</string>
+    <string name="rig_label">معدات الرش</string>
+    <string name="rig_bg_1gal">1 غالون B&amp;G</string>
+    <string name="rig_backpack_4gal">حقيبة ظهر 4 غالون</string>
+    <string name="rig_truck_50gal">شاحنة 50 غالون</string>
+    <string name="rig_power_100gal">طاقة 100 غالون</string>
+    <string name="rig_trench_linear">خندق قدم خطي</string>
+    <string name="rate_mode_label">وضع معدل التخفيف</string>
+    <string name="rate_mode_fl_oz_1000">fl oz / 1,000 sq ft</string>
+    <string name="rate_mode_fl_oz_gal">fl oz / gal</string>
+    <string name="rate_mode_pct_spray" formatted="false">% Finished AI</string>
+    <string name="rate_mode_trench">خندق قدم خطي</string>
+    <string name="input_tank_gallons">حجم الخزان (غالون)</string>
+    <string name="input_rate_value">المعدل المستهدف</string>
+    <string name="input_linear_feet">طول الخندق (قدم خطي)</string>
+    <string name="input_active_pct" formatted="false">المادة الفعالة %</string>
+    <string name="input_epa_reg">EPA Reg #</string>
+    <string name="input_lot_batch">رقم الدفعة / التشغيلة</string>
+    <string name="input_target_pest">الآفة المستهدفة</string>
+    <string name="result_concentrate_label">جرعة المركز</string>
+    <string name="result_water_fill_label">تعبئة الماء</string>
+    <string name="result_finished_ai_label">المادة الفعالة النهائية</string>
+    <string name="result_coverage_label">التغطية</string>
+    <string name="compliance_within_label">ضمن ملصق EPA</string>
+    <string name="compliance_below_min">أقل من حد EPA الأدنى</string>
+    <string name="compliance_exceeds_max">يتجاوز حد EPA الأقصى</string>
+    <string name="cta_log_epa_treatment">تسجيل معالجة EPA</string>
+    <string name="toast_treatment_logged">تم تسجيل معالجة EPA في سجل الامتثال</string>
+
+    <!-- Compliance Logbook & Export -->
+    <string name="logbook_title">سجل الامتثال والتحليلات</string>
+    <string name="logbook_empty_title">لم يتم تسجيل معالجات EPA بعد</string>
+    <string name="logbook_empty_body">قم بتكوين خلطة الخزان في درج جرعات EPA وانقر فوق تسجيل معالجة EPA لتسجيل التطبيق.</string>
+    <string name="logbook_share_csv">مشاركة CSV</string>
+    <string name="logbook_share_map">مشاركة خريطة الموقع</string>
+    <string name="logbook_export_pdf">تقرير PDF (Pro)</string>
+    <string name="logbook_backup_json">تصدير JSON</string>
+    <string name="logbook_restore_json">استيراد JSON</string>
+    <string name="heatmap_title">خريطة حرارية لاستهلاك الطعم التجاري</string>
+    <string name="inventory_alerts_title">نفاذ مخزون المواد الكيميائية</string>
+    <string name="inventory_low_badge">مخزون منخفض</string>
+    <string name="export_pro_locked_msg">قم بترقية BaitLog Pro في الإعدادات لتصدير تقارير PDF لامتثال الولاية.</string>
+
+    <!-- AI Label & Pest Evidence Scanner -->
+    <string name="ai_scanner_title">ماسح ملصقات وأدلة الآفات AI EPA</string>
+    <string name="ai_scanner_subtitle" formatted="false">استخراج رقم تسسجيل EPA ومسبة المادة الفعالة وحدود التخفيف من ملصقات العبوات أو صور أدلة الآفات باستخدام Gemini 2.5 Flash.</string>
+    <string name="ai_take_photo">التقاط صورة</string>
+    <string name="ai_pick_image">اختيار صورة</string>
+    <string name="ai_sample_label">مسح ملصق عبوة عينة</string>
+    <string name="ai_sample_evidence">تحليل عينة الأدلة</string>
+    <string name="ai_analyzing">جارٍ التحليل باستخدام Gemini 2.5 Flash…</string>
+    <string name="ai_apply_to_drawer">تطبيق على درج خلط الخزان</string>
+    <string name="ai_pro_gate_title">ميزة Pro: OCR لملصقات AI EPA</string>
+    <string name="ai_pro_gate_body">الترقية إلى BaitLog Pro (أو تمكين معاينة Pro في الإعدادات) للحصول على OCR لملصقات العبوات واستخراج أدلة الآفات فورياً.</string>
+
+    <!-- Settings, Play Billing Pro & Cloud Sync -->
+    <string name="settings_title">ملف الفني، Pro والمزامنة</string>
+    <string name="tech_profile_section">بيانات اعتماد المطبق</string>
+    <string name="tech_name_label">اسم الفني</string>
+    <string name="tech_license_label">رقم رخصة المطبق بالولاية</string>
+    <string name="tech_company_label">شرطة مكافحة الآفات</string>
+    <string name="save_profile_cta">حفظ بيانات الاعتماد</string>
+    <string name="pro_section_title">BaitLog Pro</string>
+    <string name="pro_active_badge">PRO نشط</string>
+    <string name="pro_plan_monthly">شهري · 5.99 دولار/شهر</string>
+    <string name="pro_plan_yearly">سنوي · 39.99 دولار/سنة (أفضل قيمة)</string>
+    <string name="pro_plan_lifetime">مدى الحياة · 69.99 دولار مرة واحدة</string>
+    <string name="pro_restore_cta">استعادة المشتريات</string>
+    <string name="pro_preview_toggle">اختبار / تصحيح معاينة Pro</string>
+    <string name="pro_preview_hint">مفتاح معاينة E2E غير متصل بالإنترنت التحقق من ملفات PDF والخرائط الحرارية وميزات AI دون خوادم Play Store.</string>
+    <string name="cloud_sync_section">مزامنة سحابية اختيارية لأجهزة متعددة</string>
+    <string name="cloud_sign_in_google">تسجيل الدخول باستخدام Google</string>
+    <string name="cloud_sign_out">تسجيل الخروج</string>
+    <string name="cloud_sync_now">مزامنة السجلات الآن</string>
+    <string name="cloud_offline_status">وضع عدم الاتصال المحلي (لا يلزم تسجيل الدخول)</string>
+    <string name="dynamic_color_toggle">لون Material You الديناميكي</string>
+    <string name="privacy_policy_link">سياسة الخصوصية</string>
+    <string name="close_cta">إغلاق</string>
+    <string name="cancel_cta">إلغاء</string>
+    <string name="retry_cta">إعادة المحاولة</string>
+
+    <!-- Dynamic App Shortcuts -->
+    <string name="shortcut_termiticide_short">مبيد النمل الأبيض</string>
+    <string name="shortcut_termiticide_long">خلاطة خندق مبيد النمل الأبيض</string>
+    <string name="shortcut_bifenthrin_short">بايفينثرين</string>
+    <string name="shortcut_bifenthrin_long">خليط بايفينثرين المحيطي</string>
+    <string name="shortcut_gel_short">جل داخلي</string>
+    <string name="shortcut_gel_long">سجل طعم الجل الداخلي</string>
+</resources>

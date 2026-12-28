@@ -1,7 +1,6 @@
 package com.northfield.baitlog
 
 import androidx.compose.ui.test.assertIsDisplayed
-import androidx.compose.ui.test.isOn
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onAllNodesWithText
@@ -76,7 +75,7 @@ class BaitLogUiTest {
         }
         composeRule.onNodeWithTag("tag_switch_pro_preview").performScrollTo().performClick()
         composeRule.waitUntil(timeoutMillis = 5_000) {
-            composeRule.onAllNodes(isOn()).fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllNodesWithTag("tag_pro_active_badge").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithTag("tag_btn_close_settings").performClick()
         composeRule.waitUntil(timeoutMillis = 5_000) {
